@@ -1005,6 +1005,15 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 .po-row{display:grid;grid-template-columns:auto 88px 1fr;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;cursor:pointer}.po-row:hover{background:var(--hover,rgba(127,127,127,.08))}
 .po-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.po-point .po-txt{font-weight:700}.po-sub{padding-left:26px}.po-sub .po-tag{font-weight:500}
 @media(max-width:600px){.po-meta{grid-template-columns:1fr}.po-row{grid-template-columns:auto 1fr}.po-tag{grid-column:2}.po-txt{grid-column:2}}
+/* 📡 Holyrics */
+.holy-modes{display:grid;gap:8px;margin:6px 0 12px}.holy-mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.holy-mode:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.holy-grid{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;align-items:center;margin:8px 0}.holy-out{min-height:20px;margin-top:8px}
+@media(max-width:600px){.holy-grid{grid-template-columns:1fr}}
+.holy-host{position:relative}.holy-send{position:absolute;right:-6px;top:-6px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;cursor:pointer;opacity:.75;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.holy-send:hover{opacity:1}.holy-send.busy{animation:spin 1s linear infinite}.holy-send.sent{opacity:1;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.pzp-holy{font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pzp-holy.ok{background:color-mix(in srgb,#107c10 18%,transparent)}.pzp-holy.err{background:color-mix(in srgb,#d13438 18%,transparent)}.pzp-holy.busy{opacity:.7}
 </style>
 </head>
 <body>
@@ -1217,7 +1226,7 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.55", "code": "c4bf6b", "at": "01/12 16:53", "notes": [{"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.45", "d": "11/27/2026", "items": ["Entrar pelo Church2all: pastores e editores de igrejas que usam o Church2all abrem o SmartSower direto do painel da igreja, já conectados, sem criar senha. Cada igreja fica separada: essas contas não veem a equipe do SmartSower nem os cadernos dela, e só compartilham cadernos com pessoas da mesma igreja.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.44", "d": "11/26/2026", "items": ["Apresentar: as anotações do pregador agora vêm formatadas (negrito, itálico, realce, cores, listas), com o tipo do bloco em destaque (ILUSTRAÇÃO, APLICAÇÃO…), e não mais como texto corrido."]}]};
+<script>window.SS_BUILD = {"version": "3.12.56", "code": "94b482", "at": "01/12 17:04", "notes": [{"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.45", "d": "11/27/2026", "items": ["Entrar pelo Church2all: pastores e editores de igrejas que usam o Church2all abrem o SmartSower direto do painel da igreja, já conectados, sem criar senha. Cada igreja fica separada: essas contas não veem a equipe do SmartSower nem os cadernos dela, e só compartilham cadernos com pessoas da mesma igreja.", "Para quem já usa o SmartSower, nada muda."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2469,6 +2478,7 @@ const App = {
       el('button', { class: 'icon-btn sm', title: 'Mover para baixo', text: '↓', onclick: () => this.moveBlock(b.id, 1) }),
       el('button', { class: 'icon-btn sm', title: 'Marcações (Alt+1…9)', text: '🏷', onclick: e => Marks.menu(b, e.currentTarget) }),
       el('button', { class: 'icon-btn sm', title: 'Mudar tipo', text: '⇄', onclick: e => this.typeMenu(b, e.currentTarget) }),
+      Holy.ready() && Holy.item(b) ? el('button', { class: 'icon-btn sm', title: Holy.cfg().mode === 'operator' ? 'Mandar para o operador do Holyrics' : 'Mostrar no telão (Holyrics)', text: Holy.cfg().mode === 'operator' ? '📨' : '📡', onclick: () => Holy.sendBlock(b) }) : null,
       el('button', { class: 'icon-btn sm', title: 'Excluir bloco', text: '✕', onclick: () => this.removeBlock(b.id) }));
     const mg = Marks.gutter(b); if (mg) { wrap.append(mg); wrap.classList.add('has-marks'); }
     wrap.append(el('div', { class: 'b-tag', text: b.type === 'mind' ? Mind.label(b.mind) : b.type === 'subhead' && Notes.simple(this.cur) ? 'Título' : T.label }), tools);
@@ -3077,7 +3087,7 @@ const Reader = {
       C.append(el('h1', { class: 'r-h1', text: this.s.title }));
       if (this.s.passage) C.append(el('div', { class: 'r-passage', text: this.s.passage }));
     }
-    for (const b of list) { const n = this.blockEl(b, numbers.get(b.id)); const ms = Marks.strip(b, 30); if (ms && n.prepend) { ms.classList.add('r-marks'); n.prepend(ms); } C.append(n); }
+    for (const b of list) { const n = this.blockEl(b, numbers.get(b.id)); const ms = Marks.strip(b, 30); if (ms && n.prepend) { ms.classList.add('r-marks'); n.prepend(ms); } if (b.type !== 'text' && b.type !== 'subhead') Holy.decorate(n, b); C.append(n); }
     if (st.mode === 'scroll') C.append(el('div', { class: 'r-end', text: '— fim —' }));
     linkifyRefs(C); ensureContrast(C);
     $('#r-scroll').scrollTop = 0; this.pos = 0;
@@ -9779,7 +9789,7 @@ const Present = {
       const t = T(b.html), last = S[S.length - 1];
       if (b.type === 'point' && t) S.push({ k: 'point', lab: `Ponto ${++pn}`, t, notes: [] });
       else if (b.type === 'subhead' && t) S.push({ k: 'point', t, notes: [] });
-      else if (b.type === 'verse' && (t || b.ref)) S.push({ k: 'verse', t, ref: [b.ref, ver(b)].filter(Boolean).join(' · '), notes: [] });
+      else if (b.type === 'verse' && (t || b.ref)) S.push({ k: 'verse', t, r: b.ref, ref: [b.ref, ver(b)].filter(Boolean).join(' · '), notes: [] });
       else if (b.type === 'quote' && t) S.push({ k: 'quote', t, notes: [] });
       else if (b.type === 'image' && b.src) S.push({ k: 'img', src: b.src, notes: t ? [{ html: sanitizeHTML(b.html) }] : [] });
       else if (b.type === 'mind' && b.mind) S.push({ k: 'img', src: Mind.png(b.mind, 1800).src, notes: [] });
@@ -9838,15 +9848,19 @@ const Present = {
     $('.mk-menu')?.remove();
     const box = el('div', { class: 'mk-menu pr-menu' },
       el('button', { class: 'mk-item', onclick: () => { box.remove(); App.cur && Reader.open(App.cur); } }, el('span', { class: 'pk-ic', text: '▶' }), el('span', { class: 'mk-l', text: 'Pregar neste dispositivo' }), el('kbd', { text: 'teleprompter' })),
-      el('button', { class: 'mk-item', onclick: () => { box.remove(); this.start(); } }, el('span', { class: 'pk-ic', text: '📺' }), el('span', { class: 'mk-l', text: 'Apresentar em tela externa' }), el('kbd', { text: 'slides no telão + painel aqui' })));
+      el('button', { class: 'mk-item', onclick: () => { box.remove(); this.start(); } }, el('span', { class: 'pk-ic', text: '📺' }), el('span', { class: 'mk-l', text: 'Apresentar em tela externa' }), el('kbd', { text: 'slides no telão + painel aqui' })),
+      el('button', { class: 'mk-item', onclick: () => { box.remove(); Holy.ready() ? this.start({ holy: true }) : Holy.settings(() => this.start({ holy: true })); } }, el('span', { class: 'pk-ic', text: '📡' }), el('span', { class: 'mk-l', text: 'Comandar o Holyrics' }), el('kbd', { text: Holy.ready() ? (Holy.cfg().mode === 'operator' ? 'mandar ao operador' : 'eu comando') : 'configurar' })),
+      Holy.ready() ? el('button', { class: 'mk-item', onclick: () => { box.remove(); App.cur && Holy.sendAll(App.cur); } }, el('span', { class: 'pk-ic', text: '📨' }), el('span', { class: 'mk-l', text: 'Mensagem toda na playlist do Holyrics' }), el('kbd', { text: 'preparar o culto' })) : null,
+      Holy.ready() ? el('button', { class: 'mk-item', onclick: () => { box.remove(); Holy.settings(); } }, el('span', { class: 'pk-ic', text: '⚙' }), el('span', { class: 'mk-l', text: 'Holyrics: configurações' })) : null);
     document.body.append(box); const r = anchor.getBoundingClientRect();
     box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.right - box.offsetWidth)) + 'px'; box.style.top = (r.bottom + 4) + 'px';
     setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
   },
-  async start() {
+  async start(o = {}) {
     const s = App.cur; if (!s) return; App.flush();
-    this.s = s; this.withText = localStorage.getItem('ss-pz-text') === '1'; this.theme = localStorage.getItem('ss-pz-theme') || 'dark';
+    this.s = s; this.holy = !!o.holy; this.holyOn = this.holy; this._hsent = 0; this.w = null; this.ext = false; this.withText = localStorage.getItem('ss-pz-text') === '1'; this.theme = localStorage.getItem('ss-pz-theme') || 'dark';
     this.S = this.build(s, this.withText); this.i = 0; this.black = false; this.t0 = Date.now();
+    if (this.holy) { this.panel(); this.show(); UI.toast(Holy.cfg().mode === 'operator' ? '📨 Cada item que você escolher vai para a playlist do operador.' : '📡 Toque num slide ou em Próximo: aparece no telão do Holyrics.'); return; }
     // abre a janela já na outra tela, quando o navegador deixa (Chrome/Edge: “Gerenciamento de janelas”)
     let feat = 'width=1280,height=720';
     try {
@@ -9889,7 +9903,10 @@ const Present = {
     this.blackB = B('⬛ Tela preta', 'Apaga o telão (B)', () => this.toggleBlack());
     const textCk = el('label', { class: 'pzp-ck', title: 'Projetar também os textos (introdução, ilustrações etc.), não só pontos e versículos' }, el('input', { type: 'checkbox', checked: this.withText, onchange: e => { this.withText = e.target.checked; localStorage.setItem('ss-pz-text', this.withText ? '1' : '0'); const at = this.S[this.i]; this.S = this.build(this.s, this.withText); this.i = Math.max(0, this.S.findIndex(x => x.t === at.t && x.k === at.k)); this.show(); } }), ' Projetar textos');
     P.append(
-      el('div', { class: 'pzp-top' }, el('b', { text: '📺 ' + (this.s.title || 'Apresentação') }), this.pos, this.clock, el('span', { class: 'pzp-sp' }), textCk,
+      el('div', { class: 'pzp-top' }, el('b', { text: (this.holy ? (Holy.cfg().mode === 'operator' ? '📨 ' : '📡 ') : '📺 ') + (this.s.title || 'Apresentação') }), this.pos, this.clock, (this.hst = Holy.ready() ? el('span', { class: 'pzp-holy', text: this.holyOn ? (Holy.cfg().mode === 'operator' ? '📨 operador' : '📡 Holyrics') : '' }) : null), el('span', { class: 'pzp-sp' }),
+        Holy.ready() && !this.holy ? el('label', { class: 'pzp-ck', title: 'Enviar também ao Holyrics cada slide que você passar' }, el('input', { type: 'checkbox', checked: this.holyOn, onchange: e => { this.holyOn = e.target.checked; this.hst.textContent = this.holyOn ? '📡 Holyrics' : ''; if (this.holyOn) { this._hforce = true; this.show(); } } }), ' 📡 Holyrics') : null,
+        this.holyOn ? B('📡 Reenviar', 'Mandar de novo o slide atual para o Holyrics', () => { this._hforce = true; this.show(); }) : null,
+        textCk,
         B(this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro', 'Trocar o fundo dos slides', e => { this.theme = this.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('ss-pz-theme', this.theme); e.target.textContent = this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro'; this.show(); }),
         this.blackB, B('⟳ Atualizar', 'Recarregar os slides com as últimas alterações da página', () => { const at = this.i; this.S = this.build(App.sermons.get(this.s.id) || this.s, this.withText); this.i = Math.min(at, this.S.length - 1); this.show(); UI.toast('Slides atualizados'); }),
         B('✕ Encerrar', 'Fechar a apresentação (Esc)', () => this.stop(), 'danger')),
@@ -9913,11 +9930,20 @@ const Present = {
     for (const n of sl.notes) this.notes.append(typeof n === 'string' ? el('p', { text: n }) : el('div', { class: 'pzp-note' }, n.lab ? el('div', { class: 'pzp-nl', text: n.lab }) : null, el('div', { class: 'pzp-nh', html: n.html })));
     this.pos.textContent = `${this.i + 1} / ${this.S.length}`;
     this.strip.innerHTML = '';
-    this.S.forEach((x, j) => { const t = el('button', { class: 'pzp-th' + (j === this.i ? ' on' : ''), title: x.t || x.ref || x.k, onclick: () => { this.i = j; this.show(); } }, el('span', { text: String(j + 1) }), el('span', { class: 'pzp-tt', text: { title: '🏷', point: '●', verse: '📖', quote: '❝', img: '🖼', text: '¶' }[x.k] + ' ' + (x.t || x.ref || '').slice(0, 26) })); this.strip.append(t); if (j === this.i) setTimeout(() => t.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); });
+    this.S.forEach((x, j) => { const t = el('button', { class: 'pzp-th' + (j === this.i ? ' on' : ''), title: x.t || x.ref || x.k, onclick: () => { this.i = j; this._hforce = true; this.show(); } }, el('span', { text: String(j + 1) }), el('span', { class: 'pzp-tt', text: { title: '🏷', point: '●', verse: '📖', quote: '❝', img: '🖼', text: '¶' }[x.k] + ' ' + (x.t || x.ref || '').slice(0, 26) })); this.strip.append(t); if (j === this.i) setTimeout(() => t.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); });
     this.paintWin();
+    if (this.holyOn && (this.i !== this._hsent || this._hforce)) { this._hforce = false; this._hsent = this.i; this.holySend(sl); }
+  },
+  async holySend(sl) {
+    const st = this.hst; if (st) { st.className = 'pzp-holy busy'; st.textContent = '📡 enviando…'; }
+    const it = Holy.item(sl), ok = it ? await Holy.send(it, { quiet: true }) : null;
+    if (!st) return;
+    st.className = 'pzp-holy ' + (ok ? 'ok' : ok === false ? 'err' : '');
+    st.textContent = ok ? (Holy.cfg().mode === 'operator' ? '📨 com o operador' : '📡 no Holyrics') : ok === false ? '⚠ ' + (Holy.lastErr || 'falhou') : '— imagem: só no SmartSower';
+    st.title = Holy.lastErr || '';
   },
   go(d) { if (!this.S) return; const j = Math.max(0, Math.min(this.S.length - 1, this.i + d)); if (j === this.i) return; this.i = j; this.black = false; this.blackB?.classList.remove('on'); this.show(); },
-  toggleBlack() { this.black = !this.black; this.blackB.classList.toggle('on', this.black); this.show(); },
+  toggleBlack() { this.black = !this.black; this.blackB.classList.toggle('on', this.black); if (this.holyOn) { if (this.black) Holy.clear(); else this._hforce = true; } this.show(); },
   key(e) {
     const k = e.key;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); e.stopPropagation(); this.go(1); }
@@ -10196,6 +10222,137 @@ Responda SOMENTE com JSON válido: {"title":"","passage":"","blocks":[{"type":"p
       pickBtns, thumbs, el('div', { class: 'po-go' }, chips, go), status, prev);
     body.addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (fs.length) { e.preventDefault(); addFiles(fs); } });
     const m = UI.modal({ title: '📷 Esboço em papel → página', body, wide: true });
+  },
+};
+
+/* ===== 📡 Holyrics: comandar a projeção pela internet (API Server do Holyrics)
+   Dois jeitos: "Eu comando" (mostra direto no telão) ou "Mandar para o operador" (entra na playlist de mídia
+   do Holyrics e o operador projeta). Verso vai como referência (o Holyrics usa a própria Bíblia e o tema dele);
+   pontos e textos vão como apresentação rápida (ou item de texto na playlist). Chaves ficam só neste aparelho. ===== */
+const Holy = {
+  K: 'ss-holy', BASE: 'https://api.holyrics.com.br',
+  cfg() { try { return { key: '', token: '', mode: 'direct', theme: '', version: '', via: '', ...JSON.parse(localStorage.getItem(this.K) || '{}') }; } catch (e) { return { key: '', token: '', mode: 'direct', theme: '', version: '', via: '' }; } },
+  save(c) { localStorage.setItem(this.K, JSON.stringify(c)); App.cur && App.renderEditor?.(); },
+  ready() { const c = this.cfg(); return !!(c.key && c.token); },
+  proxyURL() { const u = (window.SMARTSOWER_CONFIG?.supabaseUrl || '').replace(/\/+$/, ''); return u ? u + '/functions/v1/holyrics' : ''; },
+
+  /* Transporte. O servidor do Holyrics não libera cabeçalhos próprios para sites (CORS), então tentamos:
+     1) direto, como "pedido simples" (chave na URL); 2) pela função do SmartSower no Supabase (repasse). */
+  async call(action, data = {}, wait = false, c = this.cfg()) {
+    const kind = wait ? 'request' : 'send', body = JSON.stringify(data);
+    const direct = async () => {
+      const r = await fetch(`${this.BASE}/${kind}/${action}?api_key=${encodeURIComponent(c.key)}&token=${encodeURIComponent(c.token)}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
+      return r.json();
+    };
+    const proxy = async () => {
+      const u = this.proxyURL(); if (!u) throw new Error('sem servidor de repasse');
+      const k = window.SMARTSOWER_CONFIG?.supabaseAnonKey || '';
+      const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: k }, body: JSON.stringify({ kind, action, data, key: c.key, token: c.token }) });
+      if (r.status === 404) throw new Error('função “holyrics” ainda não instalada no Supabase');
+      return r.json();
+    };
+    const order = c.via === 'proxy' ? [proxy, direct] : [direct, proxy];
+    let last;
+    for (const f of order) {
+      let j;
+      try { j = await f(); } catch (e) { last = e.name === 'TypeError' ? new Error('sem conexão com o servidor do Holyrics') : e; continue; }   // caminho indisponível: tenta o outro
+      if (j?.status === 'ok') {
+        if (wait && j.response_status && j.response_status !== 'ok') throw new Error(this.why(j.response?.error?.key, j.response?.error?.message || 'o Holyrics recusou o pedido'));
+        return wait ? j.response : j;
+      }
+      const k = j?.error?.key || '';
+      last = new Error(this.why(k, j?.error?.message || k || 'resposta inesperada'));
+      if (k !== 'invalid_api_key' && k !== 'invalid_token') throw last;   // erro “de verdade” (ex.: Holyrics fechado): o outro caminho não resolve
+    }
+    throw last;
+  },
+  why(k, msg) {
+    return ({ invalid_api_key: 'API_KEY não aceita — confira em Holyrics › Arquivo › Configurações › API Server', invalid_token: 'token não aceito — confira em API Server › Gerenciar permissões', device_disconnected: 'o Holyrics não está aberto (ou sem internet) no computador da projeção', permission_denied: 'o token não tem permissão para esta ação (API Server › Gerenciar permissões)' })[k] || msg;
+  },
+
+  /* ---------- o que enviar ---------- */
+  item(x) {   // x: slide do Present ({k,t,ref,r,html,sub,lab}) ou bloco ({type,html,ref})
+    const T = h => htmlToText(h || '').trim();
+    if (x.type) {   // bloco do editor/leitura
+      if (x.type === 'verse') return x.ref ? { verse: x.ref } : null;
+      const t = T(x.html); if (!t) return null;
+      return { text: t, name: (BLOCK_TYPES[x.type]?.label || 'Texto') + ': ' + t.slice(0, 40) };
+    }
+    if (x.k === 'verse') return x.r || x.ref ? { verse: x.r || String(x.ref).split(' · ')[0] } : null;
+    if (x.k === 'img') return null;
+    if (x.k === 'title') return { text: [x.t, x.sub].filter(Boolean).join('\n'), name: 'Título: ' + (x.t || '') };
+    const t = x.t || T(x.html); if (!t) return null;
+    return { text: t, name: (x.lab ? x.lab + ': ' : '') + t.slice(0, 40) };
+  },
+  async send(it, { quiet } = {}) {
+    if (!it) { quiet || UI.toast('Este item não vai para o Holyrics (imagens e desenhos ficam só no SmartSower).'); return false; }
+    const c = this.cfg(); if (!this.ready()) { this.settings(); return false; }
+    try {
+      if (c.mode === 'operator') {
+        const add = it.verse ? { type: 'verse', references: it.verse, ...(c.version ? { version: c.version } : {}) } : { type: 'plain_text', name: it.name || 'SmartSower', text: it.text };
+        await this.call('AddToPlaylist', { items: [add] });
+        quiet || UI.toast('📡 Enviado para o operador: ' + (it.verse || it.name));
+      } else if (it.verse) {
+        await this.call('ShowVerse', { references: it.verse, ...(c.version ? { version: c.version } : {}) });
+        quiet || UI.toast('📡 No telão: ' + it.verse);
+      } else {
+        await this.call('ShowQuickPresentation', { text: it.text, ...(c.theme ? { theme: { name: c.theme } } : {}) });
+        quiet || UI.toast('📡 No telão: ' + it.text.slice(0, 50));
+      }
+      this.lastErr = ''; return true;
+    } catch (e) { this.lastErr = e.message; UI.toast('📡 Holyrics: ' + e.message); return false; }
+  },
+  sendBlock(b) { return this.send(this.item(b)); },
+  async clear() { if (this.cfg().mode === 'operator') return; try { await this.call('CloseCurrentQuickPresentation'); } catch (e) { } try { await this.call('CloseCurrentPresentation'); UI.toast('📡 Telão do Holyrics limpo.'); } catch (e) { UI.toast('📡 Holyrics: ' + e.message); } },
+  /* a mensagem inteira para a playlist do operador (título + pontos + versículos + frases) */
+  async sendAll(s) {
+    if (!this.ready()) return this.settings();
+    App.flush(); const c = this.cfg(), S = Present.build(s, false);
+    const items = [{ type: 'title', name: s.title || 'Ministração', background_color: '7719AA' }];
+    for (const sl of S) { const it = this.item(sl); if (!it) continue; items.push(it.verse ? { type: 'verse', references: it.verse, ...(c.version ? { version: c.version } : {}) } : { type: 'plain_text', name: it.name, text: it.text }); }
+    try { await this.call('AddToPlaylist', { items }); UI.toast(`📡 ${items.length - 1} itens de “${s.title}” na playlist do Holyrics.`); }
+    catch (e) { UI.toast('📡 Holyrics: ' + e.message); }
+  },
+  /* botão 📡 nos blocos do modo leitura (Pregar no dispositivo) */
+  decorate(n, b) {
+    if (!this.ready() || !n?.append || !this.item(b)) return;
+    const op = this.cfg().mode === 'operator';
+    const btn = el('button', { class: 'holy-send', title: op ? 'Mandar para o operador do Holyrics' : 'Mostrar no telão (Holyrics)', text: op ? '📨' : '📡' });
+    btn.onclick = async e => { e.stopPropagation(); btn.classList.add('busy'); const ok = await this.sendBlock(b); btn.classList.remove('busy'); if (ok) { $$('.holy-send.sent').forEach(x => x.classList.remove('sent')); btn.classList.add('sent'); } };
+    n.classList.add('holy-host'); n.append(btn);
+  },
+
+  /* ---------- configuração ---------- */
+  settings(after) {
+    const c = this.cfg();
+    const key = el('input', { class: 'inp', type: 'password', value: c.key, placeholder: 'API_KEY', autocomplete: 'off' });
+    const tok = el('input', { class: 'inp', type: 'password', value: c.token, placeholder: 'token', autocomplete: 'off' });
+    const theme = el('input', { class: 'inp', value: c.theme, placeholder: 'opcional — nome do tema do Holyrics para pontos e textos' });
+    const ver = el('input', { class: 'inp', value: c.version, placeholder: 'opcional — ex.: NVI, ARA, NAA (senão usa a do Holyrics)' });
+    const mode = c.mode;
+    const radio = (v, t, d) => el('label', { class: 'holy-mode' }, el('input', { type: 'radio', name: 'holy-mode', value: v, checked: mode === v }), el('div', {}, el('b', { text: t }), el('div', { class: 'muted small', text: d })));
+    const modes = el('div', { class: 'holy-modes' },
+      radio('direct', '📡 Eu comando', 'O que você escolher aparece direto no telão. Para quando não tem operador.'),
+      radio('operator', '📨 Mandar para o operador', 'Cada item entra na playlist de mídia do Holyrics; o operador decide quando projetar.'));
+    const out = el('div', { class: 'small holy-out' });
+    const val = () => ({ ...this.cfg(), key: key.value.trim(), token: tok.value.trim(), theme: theme.value.trim(), version: ver.value.trim(), mode: modes.querySelector('input:checked')?.value || 'direct' });
+    const test = async () => {
+      const v = val(); if (!v.key || !v.token) { out.textContent = 'Preencha a API_KEY e o token.'; return; }
+      out.textContent = '⏳ Testando…';
+      for (const via of ['direct', 'proxy']) {
+        try { const r = await this.call('GetTokenInfo', {}, true, { ...v, via }); v.via = via; localStorage.setItem(this.K, JSON.stringify(v)); out.innerHTML = ''; out.append(el('b', { text: '✓ Conectado ao Holyrics' }), ` (${via === 'direct' ? 'direto' : 'via servidor do SmartSower'})` + (r?.data?.version ? ' · versão ' + r.data.version : '')); return; }
+        catch (e) { out.textContent = '✗ ' + e.message; if (!/API_KEY|token|sem conexão|não instalada|sem servidor/.test(e.message)) return; }
+      }
+    };
+    const m = UI.modal({ title: '📡 Holyrics — comandar a projeção', wide: true, body: el('div', { class: 'holy-set' },
+      el('p', { class: 'small', html: 'No computador da projeção, no Holyrics: <b>Arquivo › Configurações › API Server</b>.' }),
+      el('ol', { class: 'steps small', html: '<li>Ative o acesso pela <b>internet</b> e copie a <b>API_KEY</b>.</li><li>Em <b>Gerenciar permissões</b>, crie um token (ex.: “SmartSower”) e libere: <b>ShowVerse, ShowQuickPresentation, CloseCurrentPresentation, CloseCurrentQuickPresentation, AddToPlaylist, GetTokenInfo</b>.</li><li>Cole os dois aqui e toque em Testar. As chaves ficam só neste aparelho.</li>' }),
+      el('div', { class: 'holy-grid' }, el('label', { class: 'lbl', text: 'API_KEY' }), key, el('label', { class: 'lbl', text: 'Token' }), tok),
+      el('div', { class: 'lbl', text: 'Quem projeta?' }), modes,
+      el('div', { class: 'holy-grid' }, el('label', { class: 'lbl', text: 'Tema' }), theme, el('label', { class: 'lbl', text: 'Versão da Bíblia' }), ver),
+      out),
+      actions: [{ label: 'Testar', onClick: () => { test(); return false; } }, { label: 'Salvar', primary: true, onClick: () => { const v = val(); const o = this.cfg(); if (o.key === v.key && o.token === v.token) v.via = o.via; this.save(v); UI.toast('📡 Holyrics configurado.'); after && after(); } }] });
+    return m;
   },
 };
 
