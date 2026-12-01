@@ -995,6 +995,16 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 .spa-load{display:flex;align-items:center;gap:10px;padding:24px 8px;color:var(--muted)}
 .spa-spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex:none}
 #split-pane.loading{cursor:progress}#split-pane.loading .split-body{opacity:.55;transition:opacity .1s}
+/* 📷 esboço em papel */
+.po-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.po-th{position:relative;width:96px;height:120px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.po-th img{width:100%;height:100%;object-fit:cover}.po-th .icon-btn{position:absolute;top:2px;right:2px;background:var(--bg)}.po-n{position:absolute;left:4px;bottom:3px;font-size:11px;font-weight:700;background:var(--bg);border-radius:6px;padding:0 5px}
+.po-go{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}.po-prov{display:flex;align-items:center;gap:6px}.po-prov .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.po-status{display:flex;align-items:center;gap:8px;min-height:22px}.po-h{margin:14px 0 6px}.po-meta{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+.po-warn{background:color-mix(in srgb,#d83b01 10%,transparent);border-radius:8px;padding:8px 10px;margin:6px 0}
+.po-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:8px}
+.po-row{display:grid;grid-template-columns:auto 88px 1fr;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;cursor:pointer}.po-row:hover{background:var(--hover,rgba(127,127,127,.08))}
+.po-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.po-point .po-txt{font-weight:700}.po-sub{padding-left:26px}.po-sub .po-tag{font-weight:500}
+@media(max-width:600px){.po-meta{grid-template-columns:1fr}.po-row{grid-template-columns:auto 1fr}.po-tag{grid-column:2}.po-txt{grid-column:2}}
 </style>
 </head>
 <body>
@@ -1080,6 +1090,7 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
     </div>
     <div class="rgroup" id="rg-custom"></div>
     <div class="rgroup">
+      <button class="rb" title="Fotografe o esboço no papel: a IA monta os pontos, tópicos e versículos" onclick="PhotoOutline.open()">📷 Esboço da foto</button>
       <button data-insert="ink" class="rb t-ink">✎ Desenho</button>
       <button data-insert="mind" class="rb t-mind" title="Mapa mental: tema no centro e ideias em galhos">🧠 Mapa mental</button>
       <button class="rb t-mind" title="Organograma: de cima para baixo" onclick="Mind.insert('org')">🏢 Organograma</button>
@@ -1206,7 +1217,7 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.54", "code": "dd5a9f", "at": "01/12 13:17", "notes": [{"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.45", "d": "11/27/2026", "items": ["Entrar pelo Church2all: pastores e editores de igrejas que usam o Church2all abrem o SmartSower direto do painel da igreja, já conectados, sem criar senha. Cada igreja fica separada: essas contas não veem a equipe do SmartSower nem os cadernos dela, e só compartilham cadernos com pessoas da mesma igreja.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.44", "d": "11/26/2026", "items": ["Apresentar: as anotações do pregador agora vêm formatadas (negrito, itálico, realce, cores, listas), com o tipo do bloco em destaque (ILUSTRAÇÃO, APLICAÇÃO…), e não mais como texto corrido."]}, {"v": "3.12.43", "d": "11/26/2026", "items": ["Apresentar: pontos escritos dentro do texto viram slide. Além do bloco Ponto, agora entram os títulos e as linhas inteiras em negrito dentro do texto (como “1. O cativeiro mata os sonhos”, muito comum no que veio do OneNote). O texto entre um ponto e outro vai para as suas anotações no painel."]}]};
+<script>window.SS_BUILD = {"version": "3.12.55", "code": "c4bf6b", "at": "01/12 16:53", "notes": [{"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.45", "d": "11/27/2026", "items": ["Entrar pelo Church2all: pastores e editores de igrejas que usam o Church2all abrem o SmartSower direto do painel da igreja, já conectados, sem criar senha. Cada igreja fica separada: essas contas não veem a equipe do SmartSower nem os cadernos dela, e só compartilham cadernos com pessoas da mesma igreja.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.44", "d": "11/26/2026", "items": ["Apresentar: as anotações do pregador agora vêm formatadas (negrito, itálico, realce, cores, listas), com o tipo do bloco em destaque (ILUSTRAÇÃO, APLICAÇÃO…), e não mais como texto corrido."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3675,6 +3686,9 @@ const Porter = {
   importDialog() {
     const paste = el('div', { class: 'paste-area', contenteditable: 'true', 'data-ph': 'Ou cole aqui uma página copiada do OneNote (Ctrl+A, Ctrl+C no OneNote → Ctrl+V aqui)' });
     const body = el('div', { class: 'imp' },
+      el('div', { class: 'imp-card hl' }, el('h4', { text: '📷 Esboço em papel (foto)' }),
+        el('p', { class: 'muted', text: 'Fotografe o esboço escrito à mão ou impresso: a IA identifica pontos, tópicos e versículos e monta a página.' }),
+        el('button', { class: 'btn primary', text: 'Ler esboço da foto…', onclick: () => { m.close(); PhotoOutline.open(); } })),
       el('div', { class: 'imp-card hl' }, el('h4', { text: 'Direto do OneNote (conta Microsoft)' }),
         el('p', { class: 'muted', text: 'Entre com sua conta e traga cadernos inteiros — seções, páginas, imagens e anotações à mão. Ideal para trazer muita coisa de uma vez.' }),
         el('button', { class: 'btn primary', text: 'Conectar ao OneNote…', onclick: () => { m.close(); OneNoteUI.open(); } })),
@@ -10063,6 +10077,125 @@ const DriveBackup = {
     if (st.snooze && Date.now() < st.snooze) return;
     UI.toast(st.last ? `☁ Último backup no Drive: ${Recent.ago(st.last)}. Hora de fazer outro.` : '☁ Que tal guardar um backup de segurança no Google Drive?', { label: 'Fazer agora', fn: () => this.run() });
     this.save({ snooze: Date.now() + 864e5 });
+  },
+};
+
+/* ===== 📷 Esboço em papel → ministração: foto(s) do esboço, a IA lê e monta os blocos ===== */
+const PhotoOutline = {
+  TYPES: { title: 'Título', intro: 'Introdução', point: 'Ponto', sub: 'Tópico', text: 'Texto', verse: 'Versículo', illus: 'Ilustração', app: 'Aplicação', quote: 'Frase-chave', concl: 'Conclusão' },
+  system() {
+    return `Você recebe FOTOS de um esboço de sermão escrito à mão ou impresso, em português (pode ter abreviações, setas, numeração, sublinhados e anotações nas margens).
+Tarefa: TRANSCREVER fielmente e ESTRUTURAR. Não invente conteúdo, não complete ideias, não corrija a teologia; só arrume pontuação e abreviações óbvias.
+Identifique:
+- "title": título da mensagem (se houver);
+- "passage": texto-base (referência bíblica principal, ex.: "Jo 3:16-18"), se houver;
+- "blocks": na ordem em que aparecem, cada um { "type", "text", "ref" }:
+  - "intro" introdução; "point" cada ponto principal (I, II, 1., A…: só o enunciado do ponto, sem o número);
+  - "sub" cada tópico/subponto de um ponto (a, b, -, •), um por bloco, logo depois do seu ponto;
+  - "verse" cada referência bíblica citada: "ref" no formato "Livro cap:vers" abreviado em português (Gn, Êx, Sl, Pv, Is, Mt, Mc, Lc, Jo, At, Rm, 1Co, 2Co, Gl, Ef, Fp, Cl, Hb, Tg, 1Pe, Ap…) e "text" vazio — a não ser que o versículo esteja escrito por extenso na folha;
+  - "illus" ilustração/história; "app" aplicação prática; "quote" frase de efeito; "concl" conclusão/apelo; "text" qualquer outra anotação.
+- "unclear": lista curta de trechos que você NÃO conseguiu ler com segurança (use [?] no texto nesses pontos).
+Se houver várias fotos, são páginas em sequência do MESMO esboço.
+Responda SOMENTE com JSON válido: {"title":"","passage":"","blocks":[{"type":"point","text":"","ref":""}],"unclear":[]}`;
+  },
+  /* reduz a foto (celular manda 4000px): menos custo e mais rápido, ainda legível */
+  async shrink(f, max = 1800) {
+    const url = URL.createObjectURL(f);
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.85);
+    } finally { URL.revokeObjectURL(url); }
+  },
+  async read(prov, imgs) {
+    const sys = this.system(), say = `Leia ${imgs.length > 1 ? `estas ${imgs.length} fotos (em ordem)` : 'esta foto'} e devolva o JSON.`;
+    const b64 = d => d.split(',')[1];
+    const c = AI.cfg();
+    let out;
+    if (prov === 'gemini') {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.geminiModel || 'gemini-flash-latest')}:generateContent`, {
+        method: 'POST', headers: { 'x-goog-api-key': c.geminiKey, 'content-type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [...imgs.map(d => ({ inline_data: { mime_type: 'image/jpeg', data: b64(d) } })), { text: say }] }], generationConfig: { responseMimeType: 'application/json' } })
+      });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('Gemini: ' + (j.error?.message || 'erro ' + r.status));
+      out = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('');
+    } else {
+      out = await AI.claude(sys, [...imgs.map(d => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64(d) } })), { type: 'text', text: say }], { maxTokens: 8000 });
+    }
+    const r = AI.parseJSON(out); r.blocks = (r.blocks || []).filter(b => b && (b.text || b.ref)).map(b => ({ ...b, type: this.TYPES[b.type] ? b.type : 'text' }));
+    return r;
+  },
+  /* JSON da IA → blocos do SmartSower (tópicos viram lista logo abaixo do ponto; versículos já com o texto da Bíblia baixada) */
+  async toBlocks(r, keep, photos) {
+    const out = []; let subs = [];
+    const flushSubs = () => { if (subs.length) { out.push({ id: uid(), type: 'text', html: '<ul>' + subs.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' }); subs = []; } };
+    for (const [i, b] of r.blocks.entries()) {
+      if (!keep.has(i)) continue;
+      const t = (b.text || '').trim();
+      if (b.type === 'sub') { subs.push(t); continue; }
+      flushSubs();
+      if (b.type === 'title') { out.push({ id: uid(), type: 'text', html: `<div><b>${esc(t)}</b></div>` }); continue; }
+      if (b.type === 'verse') {
+        const ref = (b.ref || t).trim(); let html = t && t !== ref ? esc(t) : '', label = ref, version;
+        if (!html) { try { const v = await Bible.lookup(ref); if (!v.error) { html = Bible.versesHTML(v.verses); label = v.label; version = v.version; } } catch (e) { } }
+        out.push({ id: uid(), type: 'verse', ref: label, version, html }); continue;
+      }
+      out.push({ id: uid(), type: BLOCK_TYPES[b.type] ? b.type : 'text', html: esc(t) });
+    }
+    flushSubs();
+    for (const p of photos || []) out.push({ id: uid(), type: 'image', src: p, html: '', alt: 'Esboço original (foto)' });
+    return out;
+  },
+  open() {
+    const provs = ['claude', 'gemini'].filter(p => AI.has(p));
+    let prov = provs[0], imgs = [], res = null;
+    const thumbs = el('div', { class: 'po-thumbs' }), status = el('div', { class: 'po-status muted small' }), prev = el('div', { class: 'po-prev' });
+    const addFiles = async fs => {
+      status.textContent = 'Preparando fotos…';
+      for (const f of fs) { if (imgs.length >= 6) { UI.toast('Até 6 fotos por esboço.'); break; } try { imgs.push(await this.shrink(f)); } catch (e) { UI.toast('Não consegui abrir “' + f.name + '”.'); } }
+      status.textContent = ''; drawThumbs(); go.disabled = !imgs.length || !prov;
+    };
+    const drawThumbs = () => { thumbs.innerHTML = ''; imgs.forEach((d, i) => thumbs.append(el('div', { class: 'po-th' }, el('img', { src: d, alt: '' }), el('button', { class: 'icon-btn sm', title: 'Tirar', text: '✕', onclick: () => { imgs.splice(i, 1); drawThumbs(); go.disabled = !imgs.length; } }), el('span', { class: 'po-n', text: i + 1 })))); };
+    const camera = el('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, onchange: e => { addFiles([...e.target.files]); e.target.value = ''; } });
+    const pickBtns = el('div', { class: 'row-btns' },
+      el('button', { class: 'btn', text: '🖼 Escolher fotos…', onclick: async () => { const fs = await pickFiles('image/*', true); if (fs.length) addFiles(fs); } }),
+      el('button', { class: 'btn', text: '📷 Tirar foto', title: 'No celular/tablet abre a câmera', onclick: () => camera.click() }), camera);
+    const chips = el('div', { class: 'po-prov' }, el('span', { class: 'muted small', text: 'Ler com:' }), ...provs.map(p => el('button', { class: 'chip' + (p === prov ? ' on' : ''), text: p === 'claude' ? 'Claude' : 'Gemini', onclick: e => { prov = p; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.currentTarget)); } })));
+    const go = el('button', { class: 'btn primary', text: '✦ Ler o esboço', disabled: true, onclick: async () => {
+      go.disabled = true; prev.innerHTML = ''; status.innerHTML = ''; status.append(el('span', { class: 'spa-spin' }), ` Lendo ${imgs.length > 1 ? imgs.length + ' fotos' : 'a foto'} com ${prov === 'claude' ? 'Claude' : 'Gemini'}… (uns 15–40 segundos)`);
+      try { res = await this.read(prov, imgs); status.textContent = ''; drawPrev(); }
+      catch (e) { status.textContent = '⚠ ' + e.message; }
+      go.disabled = false; go.textContent = '↻ Ler de novo';
+    } });
+    const keep = new Set();
+    const drawPrev = () => {
+      prev.innerHTML = ''; keep.clear(); res.blocks.forEach((_, i) => keep.add(i));
+      const title = el('input', { class: 'inp', value: res.title || '', placeholder: 'Título', oninput: e => res.title = e.target.value });
+      const pass = el('input', { class: 'inp', value: res.passage || '', placeholder: 'Texto-base (ex.: Jo 3:16)', oninput: e => res.passage = e.target.value });
+      prev.append(el('div', { class: 'po-h' }, el('b', { text: 'Confira antes de criar' }), el('span', { class: 'muted small', text: ` · ${res.blocks.length} blocos — desmarque o que não quiser; ajuste o texto depois no editor` })),
+        el('div', { class: 'po-meta' }, title, pass));
+      if (res.unclear?.length) prev.append(el('div', { class: 'po-warn small' }, el('b', { text: '⚠ Trechos incertos: ' }), res.unclear.join(' · ')));
+      const list = el('div', { class: 'po-list' });
+      res.blocks.forEach((b, i) => {
+        const ck = el('input', { type: 'checkbox', checked: true, onchange: e => e.target.checked ? keep.add(i) : keep.delete(i) });
+        const col = b.type === 'verse' ? blockColor('verse') : isCallout(b.type) ? blockColor(b.type) : '';
+        list.append(el('label', { class: 'po-row po-' + b.type }, ck, el('span', { class: 'po-tag', style: col ? { color: col } : null, text: this.TYPES[b.type] || 'Texto' }),
+          el('span', { class: 'po-txt', text: b.type === 'verse' ? '📖 ' + (b.ref || b.text) + (b.text && b.ref ? ' — ' + b.text : '') : b.text })));
+      });
+      const attach = el('input', { type: 'checkbox', checked: true });
+      prev.append(list, el('label', { class: 'sl-ck small' }, attach, ' Guardar a foto original no fim da página (para conferir depois)'),
+        el('div', { class: 'row-btns' },
+          el('button', { class: 'btn primary', text: '＋ Criar nova página', onclick: async () => { const bl = await this.toBlocks(res, keep, attach.checked ? imgs : []); m.close(); const nb = Book.nbOf(App.meta.currentSec); App.newSermon({ title: res.title || 'Esboço', passage: res.passage || '', blocks: bl, ...(Book.isNb(nb) || Notes.isNb(nb) ? {} : { kind: 'sermao' }) }); UI.toast(`📷 Esboço transformado em ${bl.length} blocos.`); } }),
+          App.cur && !Book.is(App.cur) && Shared.canEdit(App.cur) ? el('button', { class: 'btn', text: '⤓ Inserir nesta página', onclick: async () => { const bl = await this.toBlocks(res, keep, attach.checked ? imgs : []); m.close(); App.flush(); await History.snap(App.cur, 'antes do esboço da foto'); bl.forEach(b => { const c = { ...b }; delete c.id; App.insertBlock(c.type, c); }); UI.toast(`📷 ${bl.length} blocos inseridos.`); } }) : null));
+    };
+    const body = el('div', { class: 'po' },
+      el('p', { class: 'muted', text: 'Tire foto do seu esboço no papel (pode ser à mão). A IA identifica título, texto-base, pontos, tópicos, versículos, ilustrações e aplicação, e monta a página. Os versículos já vêm com o texto da sua Bíblia baixada.' }),
+      provs.length ? null : el('p', { class: 'po-warn' }, 'Para ler fotos é preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => AI.settings(() => { m.close(); this.open(); }) })),
+      pickBtns, thumbs, el('div', { class: 'po-go' }, chips, go), status, prev);
+    body.addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (fs.length) { e.preventDefault(); addFiles(fs); } });
+    const m = UI.modal({ title: '📷 Esboço em papel → página', body, wide: true });
   },
 };
 
