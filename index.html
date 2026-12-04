@@ -577,6 +577,7 @@ body.in-book #nb-pane{background:color-mix(in srgb,#8e562e 7%,var(--panel2))}bod
 .fb-sw{min-width:22px;width:22px;height:22px;border-radius:50%;margin:0 2px;border:1px solid rgba(0,0,0,.15)}.fb-sw.none{background:var(--panel2);font-size:12px}
 .fb-col{min-width:24px;font-weight:800;font-family:inherit}
 .fb-sep{width:1px;height:22px;background:var(--line);margin:0 3px;flex-shrink:0}
+body.reading .fbar{display:none}
 @media print{.fbar{display:none}}
 
 /* Lista de cadernos: coluna fixa ou menu flutuante */
@@ -1014,6 +1015,20 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 .holy-send:hover{opacity:1}.holy-send.busy{animation:spin 1s linear infinite}.holy-send.sent{opacity:1;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
 .pzp-holy{font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pzp-holy.ok{background:color-mix(in srgb,#107c10 18%,transparent)}.pzp-holy.err{background:color-mix(in srgb,#d13438 18%,transparent)}.pzp-holy.busy{opacity:.7}
+/* ☑ Checklist (lista de verificação) */
+ul.cl{list-style:none;padding-left:1.65em;margin:.25em 0;--cl-fg:var(--text);--cl-mut:var(--muted)}
+ul.cl ul{margin:.15em 0}
+ul.cl>li{position:relative;margin:.2em 0;color:var(--cl-fg,inherit)}
+ul.cl>li::before{content:"";position:absolute;left:-1.42em;top:.24em;width:1.05em;height:1.05em;border:1.8px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:.26em;background:transparent center/76% no-repeat;box-sizing:border-box;transition:background-color .12s,border-color .12s}
+body:not(.page-ro) #blocks ul.cl>li::before{cursor:pointer}
+body:not(.page-ro) #blocks ul.cl>li:hover::before{border-color:var(--accent)}
+ul.cl>li.done{color:var(--cl-mut,var(--muted))}
+ul.cl>li.done:not(:has(li:not(.done))){text-decoration:line-through;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:var(--cl-c,var(--accent));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3l3.1 3.1 6.5-6.7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#reader ul.cl{--cl-fg:var(--rfg);--cl-mut:var(--rmuted);--cl-c:#9b4dca}
+#reader[data-theme=light] ul.cl,#reader[data-theme=sepia] ul.cl{--cl-c:#7719aa}
+.pz ul.cl{--cl-fg:var(--pz-fg);--cl-mut:var(--pz-mut);--cl-c:#8b2fc0}.pz.light ul.cl{--cl-c:#7719aa}
+@media print{#print-area ul.cl{--cl-fg:#000;--cl-mut:#555;--cl-c:#7719aa}}
 </style>
 </head>
 <body>
@@ -1066,6 +1081,7 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
     <div class="rgroup">
       <button data-cmd="insertUnorderedList" class="rb" title="Marcadores">• Lista</button>
       <button data-cmd="insertOrderedList" class="rb" title="Numeração">1. Lista</button>
+      <button id="rb-check" class="rb" title="Lista de verificação / checklist (Ctrl+Shift+L)">☑ Checklist</button>
       <button id="rb-out" class="rb" title="Diminuir recuo (Shift+Tab)">⇤</button>
       <button id="rb-in" class="rb" title="Aumentar recuo / subitem (Tab)">⇥</button>
       <span class="rb-sep"></span>
@@ -1226,7 +1242,7 @@ html.c2a .topbar,html.c2a[data-theme=dark] .topbar{background:#1F4E9C;box-shadow
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.56", "code": "94b482", "at": "01/12 17:04", "notes": [{"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.45", "d": "11/27/2026", "items": ["Entrar pelo Church2all: pastores e editores de igrejas que usam o Church2all abrem o SmartSower direto do painel da igreja, já conectados, sem criar senha. Cada igreja fica separada: essas contas não veem a equipe do SmartSower nem os cadernos dela, e só compartilham cadernos com pessoas da mesma igreja.", "Para quem já usa o SmartSower, nada muda."]}]};
+<script>window.SS_BUILD = {"version": "3.12.57", "code": "0ba91c", "at": "04/12 12:12", "notes": [{"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}, {"v": "3.12.47", "d": "11/28/2026", "items": ["Publicar no Church2all: quem entra pelo Church2all ganha o caderno ⛪ Conteúdos Church2All, da igreja, com as seções Sermões, Devocionais e Cursos e Escola. Todos da igreja escrevem juntos ali.", "Nas páginas de Sermões e Devocionais, o botão ⛪ Publicar no Church2all manda o texto para o app e o site da igreja. No sermão você escolhe quem vê: aberto a todos, só membros ou só arquivo. Publicar de novo atualiza o mesmo conteúdo.", "Agendar: na janela de publicar, escolha “Agendar para” um dia e hora (por exemplo, os devocionais da semana, um por dia). Nada vai sem você clicar em Publicar; editar a página depois não muda o publicado até publicar de novo.", "Os cadernos pessoais continuam só seus. Para quem já usa o SmartSower, nada muda."]}, {"v": "3.12.46", "d": "11/28/2026", "items": ["Pelo Church2all: quem entra pela igreja vê o SmartSower com as cores do Church2all e uma faixa com o nome da igreja. Em “O que vai para o Church2all?”, um aviso explica que os cadernos pessoais continuam só seus e que só vai para a igreja o que for publicado.", "Para quem já usa o SmartSower, nada muda."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2129,7 +2145,7 @@ const App = {
     Search.init();
     $('#page-select').onclick = () => { this.selMode = !this.selMode; this.sel = new Set(); this.renderPages(); };
     $('#toggle-nav').onclick = () => document.body.classList.toggle('nav-collapsed');
-    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
+    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
     this.safe('Updater', () => { Updater.checkSeen(); Updater.initPoll(); }); this.safe('versão', () => { const v = $('#app-ver'); if (v) { v.textContent = 'SmartSower ' + Updater.ver(); v.onclick = () => Updater.notes(); } const g = $('#app-guide'); if (g) g.onclick = () => Tour.start(); Tour.maybeStart(); });
     $('#editor').addEventListener('pointerdown', () => { if (window.innerWidth < 980) document.body.classList.add('nav-collapsed'); });
     if (window.innerWidth < 980) document.body.classList.add('nav-collapsed');
@@ -2575,7 +2591,7 @@ const App = {
   bindEditable(body, b) {
     body.spellcheck = Spell.live(); body.lang = LANGS[App.cur?.lang]?.lt || 'pt-BR';
     const fixC = debounce(() => { if (ensureContrast(body)) { b.html = body.innerHTML; this.touch(); } }, 250);
-    body.addEventListener('input', () => { b.html = body.innerHTML === '<br>' ? '' : body.innerHTML; if (b.by && this.cur && Shared.isAuthor(this.cur) && b.by !== Shared.myEmail()) { delete b.by; body.closest('.block')?.querySelector('.by-tag')?.remove(); } this.touch(); fixC(); });
+    body.addEventListener('input', e => { Checklist.onInput(body, e); b.html = body.innerHTML === '<br>' ? '' : body.innerHTML; if (b.by && this.cur && Shared.isAuthor(this.cur) && b.by !== Shared.myEmail()) { delete b.by; body.closest('.block')?.querySelector('.by-tag')?.remove(); } this.touch(); fixC(); });
     requestAnimationFrame(() => { if (body.isConnected && ensureContrast(body)) { b.html = body.innerHTML; this.touch(b === this.cur?.blocks.find(x => x.id === b.id) ? this.cur : undefined); } });
     body.addEventListener('paste', e => {
       const img = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/'));
@@ -2586,6 +2602,8 @@ const App = {
       document.execCommand('insertHTML', false, sanitizeHTML(html, b.type === 'point'));
     });
     body.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && Checklist.toggleCurrent()) { e.preventDefault(); return; }
+      Checklist.beforeEnter(e);
       /* Tab / Shift+Tab: recuo de listas e parágrafos (como no Word/OneNote) */
       if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey && !['point', 'subhead'].includes(b.type)) {
         e.preventDefault(); indentSel(e.shiftKey ? -1 : 1); return;
@@ -2705,6 +2723,17 @@ function placeCaretEnd(node) { try { const r = document.createRange(); r.selectN
 /* ===== Sanitização de HTML colado/importado ===== */
 function sanitizeHTML(html, inlineOnly = false) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  if (!inlineOnly) {
+    doc.querySelectorAll('li').forEach(li => {
+      const inp = li.querySelector(':scope > input[type="checkbox"], :scope > p > input[type="checkbox"], :scope > label > input[type="checkbox"]');
+      const tag = li.getAttribute('data-tag') || '';
+      if (inp || /^to-do/i.test(tag)) {
+        const ul = li.parentElement; if (ul && ul.tagName === 'UL') ul.classList.add('cl');
+        if ((inp && (inp.checked || inp.hasAttribute('checked'))) || /completed/i.test(tag)) li.classList.add('done');
+        if (inp) { const nx = inp.nextSibling; if (nx?.nodeType === 3) nx.data = nx.data.replace(/^\s+/, ''); inp.remove(); }
+      }
+    });
+  }
   const allowed = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'P', 'DIV', 'UL', 'OL', 'LI', 'SPAN', 'MARK', 'SUP', 'SUB', 'S']);
   const walk = node => {
     for (const c of [...node.childNodes]) {
@@ -2724,7 +2753,11 @@ function sanitizeHTML(html, inlineOnly = false) {
       const color = st.match(/(?:^|;)\s*color:\s*([^;]+)/i), bg = st.match(/background(?:-color)?:\s*([^;]+)/i);
       const fnNote = c.tagName === 'SUP' && c.classList.contains('fn') ? c.getAttribute('data-note') : null;
       const align = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(c.tagName) && (st.match(/text-align:\s*(center|right|justify)/i) || [])[1];
+      const isCl = !inlineOnly && c.tagName === 'UL' && c.classList.contains('cl');
+      const isDone = !inlineOnly && c.tagName === 'LI' && c.classList.contains('done') && c.parentElement?.classList.contains('cl');
       [...c.attributes].forEach(a => c.removeAttribute(a.name));
+      if (isCl) c.className = 'cl';
+      if (isDone) c.className = 'done';
       if (fnNote != null) { c.className = 'fn'; c.setAttribute('data-note', fnNote); c.setAttribute('contenteditable', 'false'); c.textContent = ''; }
       if (c.tagName === 'SPAN' || c.tagName === 'MARK') {
         if (color && !/windowtext|black|#000000|rgb\(0,\s*0,\s*0\)/i.test(color[1])) keep.color = color[1];
@@ -2802,8 +2835,11 @@ const Ribbon = {
   bind() {
     $$('.rtab').forEach(t => t.onclick = () => { if (t.dataset.tab === 'find') return FindView.show(); $$('.rtab').forEach(x => x.classList.toggle('on', x === t)); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab); FindView.hide(); });
     // Não roubar o foco do texto ao tocar nos botões de formatação
-    $$('.ribbon-body button, .ribbon-body .no-focus').forEach(b => b.addEventListener('pointerdown', e => { if (!b.matches('select,input')) e.preventDefault(); }));
-    $$('[data-cmd]').forEach(b => b.onclick = () => { document.execCommand('styleWithCSS', false, b.dataset.css === '1'); document.execCommand(b.dataset.cmd, false, b.dataset.val || null); });
+    $$('.ribbon-body button, .ribbon-body .no-focus').forEach(b => { b.addEventListener('pointerdown', e => { if (!b.matches('select,input')) e.preventDefault(); }); b.addEventListener('mousedown', e => { if (!b.matches('select,input')) e.preventDefault(); }); });
+    $$('[data-cmd]').forEach(b => b.onclick = () => {
+      if (b.dataset.cmd === 'insertUnorderedList' || b.dataset.cmd === 'insertOrderedList') return Checklist.apply(b.dataset.cmd === 'insertOrderedList' ? 'ol' : 'ul');
+      document.execCommand('styleWithCSS', false, b.dataset.css === '1'); document.execCommand(b.dataset.cmd, false, b.dataset.val || null);
+    });
     $$('[data-insert]').forEach(b => b.onclick = () => b.dataset.insert === 'image' ? this.insertImage() : App.insertBlock(b.dataset.insert));
     $$('[data-color]').forEach(b => b.onclick = () => { document.execCommand('styleWithCSS', false, true); document.execCommand('foreColor', false, b.dataset.color); });
     $$('[data-hl]').forEach(b => b.onclick = () => { document.execCommand('styleWithCSS', false, true); document.execCommand('hiliteColor', false, b.dataset.hl); });
@@ -3013,20 +3049,284 @@ const Search = {
 
 /* recuo: dentro de lista cria/desfaz subitem; fora de lista, recua o parágrafo */
 function indentSel(dir) {
-  const sel = getSelection(); if (!sel.rangeCount) return;
-  const n = sel.anchorNode; const elx = n && (n.nodeType === 1 ? n : n.parentElement);
-  const li = elx?.closest('li'), body = elx?.closest('.b-body');
-  if (dir < 0) { document.execCommand('outdent'); return; }
+  const elx = Checklist.nodeAtSel(); if (!elx) return;
+  const li = elx.closest('li'), body = elx.closest('.b-body');
+  if (dir < 0) {
+    Checklist.withoutDone(body, () => document.execCommand('outdent'));
+    Checklist.clean(body);
+    body?.dispatchEvent(new Event('input', { bubbles: true }));
+    Checklist.syncUI();
+    return;
+  }
   if (li) {
     /* o primeiro item da lista não tem "pai" para virar subitem: o navegador criaria uma lista vazia */
     if (!li.previousElementSibling) { UI.toast('O primeiro item não pode virar subitem. Use Tab a partir do segundo.'); return; }
-    document.execCommand('indent'); return;
+    const wasCl = !!li.parentElement?.classList.contains('cl'), wasDone = li.classList.contains('done');
+    Checklist.withoutDone(body, () => document.execCommand('indent'));
+    if (wasCl) {
+      const nLi = Checklist.nodeAtSel()?.closest('li'), c2 = nLi?.closest('ul');
+      if (c2 && body?.contains(c2)) { c2.classList.add('cl'); if (wasDone) nLi.classList.add('done'); }
+    }
+    body?.dispatchEvent(new Event('input', { bubbles: true }));
+    Checklist.syncUI();
+    return;
   }
   document.execCommand('indent');
   /* o navegador recua com <blockquote>; deixamos discreto e sem a margem da direita */
   body?.querySelectorAll('blockquote').forEach(q => { q.style.margin = '0 0 0 2em'; q.style.border = '0'; q.style.padding = '0'; });
   body?.dispatchEvent(new Event('input', { bubbles: true }));
 }
+
+/* ===== Lista de verificação (checklist): <ul class="cl"> com <li class="done"> ===== */
+const Checklist = {
+  _enter: null, _down: null, _just: 0,
+  kindOf(list) { return !list ? null : list.tagName === 'OL' ? 'ol' : list.classList.contains('cl') ? 'cl' : 'ul'; },
+  withoutDone(body, fn, skip = null) {
+    const saved = body ? [...body.querySelectorAll('ul.cl > li.done')].filter(x => !skip?.has(x)) : [];
+    if (skip) skip.forEach(x => x.classList.remove('done'));
+    saved.forEach(x => x.classList.remove('done'));
+    try { return fn(); } finally { saved.forEach(x => { if (x.isConnected && x.matches('ul.cl > li')) x.classList.add('done'); }); }
+  },
+  nodeAtSel() {
+    const sel = getSelection(); if (!sel.rangeCount) return null;
+    let n = sel.anchorNode; if (!n) return null;
+    if (n.nodeType === 1 && n.childNodes.length) {
+      const ch = n.childNodes[Math.min(sel.anchorOffset, n.childNodes.length - 1)];
+      if (ch && ch.nodeType === 1 && /^(UL|OL|LI)$/.test(ch.tagName)) n = ch.querySelector('li') || ch;
+    }
+    return n.nodeType === 1 ? n : n.parentElement;
+  },
+  curKind() {
+    const e = this.nodeAtSel();
+    const body = e?.closest?.('#blocks .b-body[contenteditable="true"]'); if (!body) return null;
+    const list = e.closest('ul, ol');
+    return list && body.contains(list) ? this.kindOf(list) : null;
+  },
+  ensureEditable() {
+    if (!App.cur || (typeof Shared !== 'undefined' && !Shared.canEdit(App.cur))) return null;
+    const sel = getSelection();
+    if (sel.rangeCount) {
+      const n = sel.anchorNode, e = n && (n.nodeType === 1 ? n : n.parentElement);
+      const body = e?.closest?.('#blocks .b-body[contenteditable="true"]');
+      if (body) {
+        const t = body.closest('.block')?.dataset.type;
+        if (!['point', 'subhead'].includes(t)) return body;
+        const id = body.closest('.block')?.dataset.id, idx = App.blockIndex(id);
+        const nx = App.cur.blocks[idx + 1];
+        if (nx && !['point', 'subhead', 'ink', 'mind', 'image', 'verse'].includes(nx.type) && !htmlToText(nx.html)) {
+          const nb = $(`#blocks .block[data-id="${nx.id}"] .b-body`);
+          if (nb) { nb.focus(); placeCaretEnd(nb); return nb; }
+        }
+        const created = App.insertBlock('text', {}, idx + 1);
+        return created && $(`#blocks .block[data-id="${created.id}"] .b-body`);
+      }
+    }
+    if (App.focusId) {
+      const fb = $(`#blocks .block[data-id="${App.focusId}"]`);
+      if (fb && !['point', 'subhead', 'ink', 'mind', 'image'].includes(fb.dataset.type)) {
+        const bd = fb.querySelector('.b-body[contenteditable="true"]');
+        if (bd) { bd.focus(); placeCaretEnd(bd); return bd; }
+      }
+    }
+    const created = App.insertBlock('text', {});
+    return created && $(`#blocks .block[data-id="${created.id}"] .b-body`);
+  },
+  swapTag(list, tag, cls = '') {
+    const sel = getSelection(), save = sel.rangeCount ? { a: sel.anchorNode, ao: sel.anchorOffset, f: sel.focusNode, fo: sel.focusOffset } : null;
+    const n = document.createElement(tag); if (cls) n.className = cls;
+    while (list.firstChild) { const ch = list.firstChild; if (cls !== 'cl' && ch.nodeType === 1) ch.classList.remove('done'); n.append(ch); }
+    list.replaceWith(n);
+    if (save?.a?.isConnected && save?.f?.isConnected) { try { sel.setBaseAndExtent(save.a, save.ao, save.f, save.fo); } catch (e) { } }
+    return n;
+  },
+  apply(target) {
+    let body = (() => {
+      const e = this.nodeAtSel();
+      const b = e?.closest?.('#blocks .b-body[contenteditable="true"]');
+      return b && !['point', 'subhead'].includes(b.closest('.block')?.dataset.type) ? b : null;
+    })();
+    if (!body) body = this.ensureEditable();
+    if (!body) return;
+    const sel = getSelection(); if (!sel.rangeCount) return;
+    const r = sel.getRangeAt(0);
+    const anchorEl = this.nodeAtSel();
+    const anchorList = anchorEl?.closest('ul, ol');
+    const inBodyList = anchorList && body.contains(anchorList) ? anchorList : null;
+    const selLis = !sel.isCollapsed ? [...body.querySelectorAll('li')].filter(li => r.intersectsNode(li)) : [];
+    const lists = selLis.length ? [...new Set(selLis.map(li => li.parentElement).filter(l => l && body.contains(l)))] : (inBodyList ? [inBodyList] : []);
+
+    if (!lists.length) {
+      if (target === 'ol') this.withoutDone(body, () => document.execCommand('insertOrderedList'));
+      else {
+        const wantCl = target === 'cl';
+        const otherLis = new Set([...body.querySelectorAll(wantCl ? 'ul:not(.cl) > li' : 'ul.cl > li')]);
+        const oldUls = new Set(body.querySelectorAll('ul'));
+        this.withoutDone(body, () => document.execCommand('insertUnorderedList'));
+        const newUls = [...body.querySelectorAll('ul')].filter(u => !oldUls.has(u));
+        if (wantCl) newUls.forEach(u => u.classList.add('cl'));
+        const curUl = this.nodeAtSel()?.closest('ul');
+        if (curUl && body.contains(curUl) && (wantCl ? !curUl.classList.contains('cl') : curUl.classList.contains('cl'))) {
+          const kids = [...curUl.children];
+          const fresh = kids.filter(li => !otherLis.has(li));
+          if (fresh.length && fresh.length < kids.length) {
+            const sep = document.createElement('ul'); if (wantCl) sep.className = 'cl';
+            const atStart = kids[0] === fresh[0];
+            const saveN = sel.anchorNode, saveO = sel.anchorOffset;
+            if (atStart) curUl.before(sep); else curUl.after(sep);
+            fresh.forEach(li => sep.append(li));
+            if (saveN?.isConnected) { try { const nr = document.createRange(); nr.setStart(saveN, saveO); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr); } catch (e) { } }
+          } else if (wantCl) curUl.classList.add('cl');
+          else { curUl.classList.remove('cl'); kids.forEach(li => li.classList.remove('done')); }
+        }
+      }
+      if (sel.anchorNode === body) { const li0 = body.querySelector('ul > li, ol > li'); if (li0) { const nr = document.createRange(); nr.setStart(li0, 0); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr); } }
+    } else if (lists.every(l => this.kindOf(l) === target)) {
+      const hitLis = new Set(selLis.length ? selLis : [anchorEl?.closest('li')].filter(Boolean));
+      this.withoutDone(body, () => document.execCommand(target === 'ol' ? 'insertOrderedList' : 'insertUnorderedList'), hitLis);
+    } else if (sel.isCollapsed || lists.every(l => [...l.children].every(li => selLis.includes(li)))) {
+      /* cursor na lista (ou lista inteira selecionada): converte a lista inteira para o novo tipo */
+      const wantTag = target === 'ol' ? 'ol' : 'ul', wantCls = target === 'cl' ? 'cl' : '';
+      lists.forEach(l => this.swapTag(l, wantTag, wantCls));
+    } else {
+      /* seleção parcial de alguns itens: converte apenas os itens selecionados */
+      const save = { a: sel.anchorNode, ao: sel.anchorOffset, f: sel.focusNode, fo: sel.focusOffset };
+      const wantTag = target === 'ol' ? 'ol' : 'ul', wantCls = target === 'cl' ? 'cl' : '';
+      for (const l of lists) {
+        const kids = [...l.children], picked = kids.filter(li => selLis.includes(li));
+        if (!picked.length) continue;
+        if (picked.length === kids.length) { this.swapTag(l, wantTag, wantCls); continue; }
+        const firstIdx = kids.indexOf(picked[0]), lastIdx = kids.indexOf(picked[picked.length - 1]);
+        const before = kids.slice(0, firstIdx), after = kids.slice(lastIdx + 1);
+        const mid = document.createElement(wantTag); if (wantCls) mid.className = wantCls;
+        picked.forEach(li => { if (wantCls !== 'cl') li.classList.remove('done'); mid.append(li); });
+        if (!before.length) { l.before(mid); }
+        else if (!after.length) { l.after(mid); }
+        else {
+          const tail = document.createElement(l.tagName); if (l.className) tail.className = l.className;
+          after.forEach(li => tail.append(li));
+          l.after(mid, tail);
+        }
+      }
+      if (save.a?.isConnected && save.f?.isConnected) { try { sel.setBaseAndExtent(save.a, save.ao, save.f, save.fo); } catch (e) { } }
+    }
+    this.clean(body);
+    body.dispatchEvent(new Event('input', { bubbles: true }));
+    this.syncUI();
+  },
+  clean(body) {
+    if (!body) return;
+    body.querySelectorAll('.done').forEach(x => { if (!x.matches('ul.cl > li')) x.classList.remove('done'); });
+  },
+  beforeEnter(e) {
+    if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+    const li = this.nodeAtSel()?.closest('ul.cl > li');
+    if (!li || !li.classList.contains('done')) { this._enter = null; return; }
+    const sel = getSelection(); let empty = !li.textContent.trim(), atStart = false;
+    if (!empty && sel.rangeCount) {
+      const pre = document.createRange(); pre.selectNodeContents(li); pre.setEnd(sel.anchorNode, sel.anchorOffset);
+      atStart = !pre.toString().length;
+    }
+    /* tira .done antes do Enter para o navegador não copiar o riscado/cor para o novo item */
+    li.classList.remove('done');
+    this._enter = { li, empty, atStart };
+    setTimeout(() => { if (this._enter?.li === li) { if (!empty && li.isConnected && li.matches('ul.cl > li')) li.classList.add('done'); this._enter = null; } }, 0);
+  },
+  onInput(body, e) {
+    if (this._enter) {
+      const { li, empty, atStart } = this._enter; this._enter = null;
+      if (!empty) {
+        const cur = this.nodeAtSel()?.closest('ul.cl > li');
+        const keep = atStart ? cur : li;
+        if (keep?.isConnected && keep.matches('ul.cl > li')) keep.classList.add('done');
+      }
+    }
+    this.clean(body);
+    if (e?.data === ' ' && !['point', 'subhead'].includes(body.closest('.block')?.dataset.type)) {
+      const sel = getSelection();
+      if (sel.rangeCount && sel.isCollapsed && sel.anchorNode?.nodeType === 3) {
+        const tn = sel.anchorNode, before = tn.data.slice(0, sel.anchorOffset);
+        const m = before.match(/^\[([ xX]?)\]\s$/);
+        if (m && !tn.previousSibling) {
+          const line = tn.parentElement;
+          const okLine = line === body || ((line?.tagName === 'DIV' || line?.tagName === 'P') && line.parentElement === body);
+          if (okLine) {
+            const checked = /x/i.test(m[1]);
+            tn.deleteData(0, sel.anchorOffset);
+            this.apply('cl');
+            if (checked) {
+              const c2 = this.nodeAtSel()?.closest('ul.cl > li');
+              if (c2) c2.classList.add('done');
+            }
+          }
+        }
+      }
+    }
+  },
+  toggleCurrent() {
+    const li = this.nodeAtSel()?.closest('#blocks .b-body[contenteditable="true"] ul.cl > li');
+    if (!li) return false;
+    this.toggleItem(li); return true;
+  },
+  toggleItem(li) {
+    const body = li?.closest('#blocks .b-body[contenteditable="true"]');
+    if (!body || (typeof Shared !== 'undefined' && !Shared.canEdit(App.cur))) return;
+    li.classList.toggle('done');
+    const id = body.closest('.block')?.dataset.id, b = App.cur?.blocks.find(x => x.id === id);
+    if (b) {
+      b.html = body.innerHTML;
+      if (typeof Shared !== 'undefined' && Shared.inShared(App.cur) && !Shared.isAuthor(App.cur)) { b.by = Shared.myEmail(); b.at = Date.now(); }
+      App.touch();
+    }
+  },
+  hitLi(e) {
+    if (document.body.classList.contains('page-ro') || (typeof Shared !== 'undefined' && !Shared.canEdit(App.cur))) return null;
+    const t = e.target; if (!t?.closest) return null;
+    const body = t.closest('#blocks .b-body[contenteditable="true"]'); if (!body) return null;
+    const cands = [];
+    if (t.matches?.('ul.cl')) cands.push(...t.querySelectorAll(':scope > li'));
+    const direct = t.closest('ul.cl > li'); if (direct && body.contains(direct)) cands.push(direct);
+    const x = e.clientX, y = e.clientY;
+    for (const li of cands) {
+      const r = li.getBoundingClientRect(), cs = getComputedStyle(li);
+      const fs = parseFloat(cs.fontSize) || 17, lh = parseFloat(cs.lineHeight) || fs * 1.6;
+      if (x >= r.left - fs * 1.95 && x <= r.left + 2 && y >= r.top - 4 && y <= r.top + lh + 4) return li;
+    }
+    return null;
+  },
+  syncUI() {
+    const k = this.curKind();
+    $('[data-cmd="insertUnorderedList"]')?.classList.toggle('on', k === 'ul');
+    $('[data-cmd="insertOrderedList"]')?.classList.toggle('on', k === 'ol');
+    $('#rb-check')?.classList.toggle('on', k === 'cl');
+  },
+  init() {
+    const rb = $('#rb-check'); if (rb) rb.onclick = () => this.apply('cl');
+    const sync = debounce(() => this.syncUI(), 80);
+    document.addEventListener('selectionchange', sync);
+    document.addEventListener('pointerdown', e => {
+      if (e.button && e.button !== 0) return;
+      const li = this.hitLi(e); if (!li) return;
+      e.preventDefault(); e.stopPropagation();
+      this._down = { li, id: e.pointerId, x: e.clientX, y: e.clientY };
+    }, true);
+    document.addEventListener('pointerup', e => {
+      if (!this._down || this._down.id !== e.pointerId) return;
+      const d = this._down; this._down = null;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 14 && this.hitLi(e) === d.li) {
+        e.preventDefault(); e.stopPropagation();
+        this.toggleItem(d.li); this._just = Date.now();
+      }
+    }, true);
+    document.addEventListener('click', e => {
+      if (Date.now() - this._just < 400 && this.hitLi(e)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'l') {
+        if ($('#editor')?.offsetParent && !$('.modal-back')) { e.preventDefault(); this.apply('cl'); }
+      }
+    });
+  }
+};
 
 /* ===== Modo leitura / pregação ===== */
 const Reader = {
@@ -3622,7 +3922,7 @@ const DocxWriter = {
     const media = []; let imgN = 0;
     const X = t => esc(t);
     const run = (text, f = {}) => {
-      const pr = [f.b && '<w:b/>', f.i && '<w:i/>', f.u && '<w:u w:val="single"/>', f.color && `<w:color w:val="${f.color}"/>`, f.hl && '<w:highlight w:val="yellow"/>', f.sz && `<w:sz w:val="${f.sz}"/>`, f.sup && '<w:vertAlign w:val="superscript"/>'].filter(Boolean).join('');
+      const pr = [f.b && '<w:b/>', f.i && '<w:i/>', f.u && '<w:u w:val="single"/>', f.s && '<w:strike/>', f.color && `<w:color w:val="${f.color}"/>`, f.hl && '<w:highlight w:val="yellow"/>', f.sz && `<w:sz w:val="${f.sz}"/>`, f.sup && '<w:vertAlign w:val="superscript"/>'].filter(Boolean).join('');
       return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${X(text)}</w:t></w:r>`;
     };
     const para = (runs, o = {}) => {
@@ -3641,20 +3941,32 @@ const DocxWriter = {
     const htmlParas = (html, o = {}, extraFmt = {}) => {
       const d = document.createElement('div'); d.innerHTML = html || '';
       const out = []; let runs = '';
-      const end = () => { if (runs) out.push(para(runs, o)); runs = ''; };
-      const walk = (n, f, prefix) => {
+      const end = (ind = o.ind) => { if (runs) out.push(para(runs, ind ? { ...o, ind } : o)); runs = ''; };
+      const walk = (n, f, ind = o.ind || 0, listMode = false) => {
         for (const c of n.childNodes) {
           if (c.nodeType === 3) { if (c.nodeValue) runs += run(c.nodeValue, f); continue; }
           if (c.nodeType !== 1) continue;
           const t = c.tagName, nf = { ...f };
           if (t === 'BR') { runs += '<w:r><w:br/></w:r>'; continue; }
-          if (t === 'B' || t === 'STRONG') nf.b = 1; if (t === 'I' || t === 'EM') nf.i = 1; if (t === 'U') nf.u = 1; if (t === 'SUP') nf.sup = 1; if (t === 'MARK') nf.hl = 1;
+          if (t === 'B' || t === 'STRONG') nf.b = 1; if (t === 'I' || t === 'EM') nf.i = 1; if (t === 'U') nf.u = 1; if (t === 'S' || t === 'STRIKE') nf.s = 1; if (t === 'SUP') nf.sup = 1; if (t === 'MARK') nf.hl = 1;
           const st = c.getAttribute('style') || '';
-          if (/font-weight:\s*(bold|[6-9]00)/.test(st)) nf.b = 1; if (/italic/.test(st)) nf.i = 1; if (/underline/.test(st)) nf.u = 1; if (/background-color/.test(st)) nf.hl = 1;
+          if (/font-weight:\s*(bold|[6-9]00)/.test(st)) nf.b = 1; if (/italic/.test(st)) nf.i = 1; if (/underline/.test(st)) nf.u = 1; if (/line-through/.test(st)) nf.s = 1; if (/background-color/.test(st)) nf.hl = 1;
           const cm = st.match(/(?:^|;)\s*color:\s*([^;]+)/); if (cm) { const hex = cssToHex(cm[1]); if (hex) nf.color = hex; }
-          if (t === 'UL' || t === 'OL') { end(); let k = 0; for (const li of c.children) { runs = run(t === 'OL' ? `${++k}. ` : '•  ', nf); walk(li, nf); out.push(para(runs, { ...o, ind: (o.ind || 0) + 360 })); runs = ''; } continue; }
-          if (t === 'DIV' || t === 'P' || t === 'LI') { end(); walk(c, nf); end(); continue; }
-          walk(c, nf);
+          if (t === 'UL' || t === 'OL') {
+            end(ind);
+            let k = 0; const cl = c.classList.contains('cl'), liInd = ind + 360;
+            const baseF = nf._clDone ? { ...nf, s: 0, color: nf._origColor, _clDone: 0 } : nf;
+            for (const li of c.children) {
+              if (li.tagName !== 'LI') continue;
+              const done = cl && li.classList.contains('done');
+              runs = run(t === 'OL' ? `${++k}. ` : cl ? (done ? '☑  ' : '☐  ') : '•  ', done ? { ...baseF, color: baseF.color || '69676A' } : baseF);
+              walk(li, done ? { ...baseF, s: 1, color: baseF.color || '69676A', _clDone: 1, _origColor: baseF.color } : baseF, liInd, true);
+              end(liInd);
+            }
+            continue;
+          }
+          if (t === 'DIV' || t === 'P' || t === 'LI') { if (!listMode) end(ind); walk(c, nf, ind); if (!listMode) end(ind); continue; }
+          walk(c, nf, ind, listMode);
         }
       };
       walk(d, extraFmt); end();
@@ -4894,14 +5206,14 @@ const C2aPublish = {
       if (n.nodeType !== 1) return '';
       const t = n.tagName;
       if (t === 'SCRIPT' || t === 'STYLE' || (t === 'SUP' && n.classList.contains('fn'))) return '';
-      const kids = () => [...n.childNodes].map(x => walk(x, t === 'UL' || t === 'OL' ? t : inList)).join('');
+      const kids = () => [...n.childNodes].map(x => walk(x, t === 'UL' ? (n.classList.contains('cl') ? 'CL' : 'UL') : t === 'OL' ? 'OL' : inList)).join('');
       if (t === 'BR') return '\n';
       if (t === 'B' || t === 'STRONG') return wrap('**', kids());
       if (t === 'I' || t === 'EM') return wrap('*', kids());
       if (t === 'S' || t === 'STRIKE' || t === 'DEL') return wrap('~~', kids());
       if (t === 'MARK' || ((t === 'SPAN' || t === 'FONT') && /background(-color)?:/i.test(n.getAttribute('style') || ''))) return wrap('==', kids());
       if (t === 'A') { const v = kids().trim(), h = n.getAttribute('href') || ''; return /^https:\/\//.test(h) && v ? `[${v.replace(/[[\]]/g, '')}](${h})` : v; }
-      if (t === 'LI') return '\n' + (inList === 'OL' ? '1. ' : '- ') + kids().trim().replace(/\n+/g, ' ');
+      if (t === 'LI') { const v = kids().trim().replace(/\n+/g, ' '); return '\n' + (inList === 'OL' ? '1. ' : inList === 'CL' ? (n.classList.contains('done') ? '- ☑ ' + wrap('~~', v) : '- ☐ ' + v) : '- ' + v); }
       if (t === 'UL' || t === 'OL') return '\n' + kids() + '\n\n';
       if (/^(P|DIV|H[1-6]|BLOCKQUOTE)$/.test(t)) return '\n' + kids() + '\n';
       if (t === 'IMG') return '';
@@ -6313,20 +6625,25 @@ const Share = {
   /* Texto com a formatação do WhatsApp (*negrito*, _itálico_, > citação) */
   whatsapp(s) {
     const wa = html => { // converte o HTML do editor para o estilo do WhatsApp
-      const d = document.createElement('template'); d.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '$&\n');
-      const walk = n => [...n.childNodes].map(c => {
+      const d = document.createElement('template'); d.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<(ul|ol)\b/gi, '\n<$1').replace(/<\/(div|p|li)>/gi, '$&\n');
+      const walk = (n, depth = 0) => [...n.childNodes].map(c => {
         if (c.nodeType === 3) return c.nodeValue;
         if (c.nodeType !== 1) return '';
-        const t = walk(c), tag = c.tagName; const st = c.getAttribute('style') || '';
+        const tag = c.tagName, nextD = tag === 'UL' || tag === 'OL' ? depth + 1 : depth;
+        const t = walk(c, nextD), st = c.getAttribute('style') || '';
         const wrap = (m, x) => { const tt = x.trim(); return tt ? x.replace(tt, m + tt + m) : x; };
         if (tag === 'B' || tag === 'STRONG' || /font-weight:\s*(bold|[6-9]00)/.test(st)) return wrap('*', t);
         if (tag === 'I' || tag === 'EM' || /italic/.test(st)) return wrap('_', t);
         if (tag === 'S' || tag === 'STRIKE') return wrap('~', t);
-        if (tag === 'LI') return '• ' + t;
+        if (tag === 'LI') {
+          const p = c.parentElement, ind = '   '.repeat(Math.max(0, depth - 1));
+          const pre = p?.tagName === 'OL' ? `${[...p.children].indexOf(c) + 1}. ` : p?.classList.contains('cl') ? (c.classList.contains('done') ? '☑ ' : '☐ ') : '• ';
+          return ind + pre + t.replace(/^\s+/, '');
+        }
         if (tag === 'SUP') return t + ' ';
         return t;
       }).join('');
-      return walk(d.content).replace(/[ \t ]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      return walk(d.content).replace(/[ \t\u00a0]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     };
     const out = [`*${s.title}*`];
     const meta = [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', s.passage ? '📖 ' + s.passage : ''].filter(Boolean).join(' · ');
@@ -6366,7 +6683,9 @@ const Share = {
   },
   async copyText(t) { try { await navigator.clipboard.writeText(t); UI.toast('Copiado! É só colar no WhatsApp.'); } catch (e) { UI.toast('Não consegui copiar automaticamente'); } },
   async copyRich(s) {
-    const html = `<div style="font-family:Calibri,Segoe UI,sans-serif">${this.html(s)}</div>`.replace(/<blockquote class="verse">/g, '<blockquote style="border-left:3px solid #0f6cbd;margin:8px 0;padding-left:10px;font-style:italic">').replace(/<div class="ref">/g, '<div style="font-weight:bold;font-style:normal;color:#0f6cbd">');
+    const tmp = document.createElement('div'); tmp.innerHTML = this.html(s);
+    tmp.querySelectorAll('ul.cl').forEach(u => { u.setAttribute('style', 'list-style:none;padding-left:1.4em'); [...u.children].forEach(li => { if (li.tagName !== 'LI') return; const d = li.classList.contains('done'); if (d) li.setAttribute('style', 'color:#69676a;text-decoration:line-through'); li.prepend(d ? '☑ ' : '☐ '); }); });
+    const html = `<div style="font-family:Calibri,Segoe UI,sans-serif">${tmp.innerHTML}</div>`.replace(/<blockquote class="verse">/g, '<blockquote style="border-left:3px solid #0f6cbd;margin:8px 0;padding-left:10px;font-style:italic">').replace(/<div class="ref">/g, '<div style="font-weight:bold;font-style:normal;color:#0f6cbd">');
     try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([this.whatsapp(s)], { type: 'text/plain' }) })]); UI.toast('Copiado com formatação (Word, e-mail, Google Docs).'); }
     catch (e) { this.copyText(this.whatsapp(s)); }
   },
@@ -7203,13 +7522,24 @@ const FloatBar = {
       ...this.HL.map(c => B('', 'Marca-texto', () => this.exec('hiliteColor', c, true), 'fb-sw').tap(x => x.style.background = c)),
       B('⌀', 'Tirar marca-texto', () => this.exec('hiliteColor', 'transparent', true), 'fb-sw none'), sep(),
       ...this.COL.map(c => B('A', 'Cor do texto', () => this.exec('foreColor', c, true), 'fb-col').tap(x => x.style.color = c)), sep(),
-      B('•', 'Lista com marcadores', () => this.exec('insertUnorderedList')), B('1.', 'Lista numerada', () => this.exec('insertOrderedList')),
+      B('•', 'Lista com marcadores', () => { Checklist.apply('ul'); this.paintState(); }, 'st-ul'), B('1.', 'Lista numerada', () => { Checklist.apply('ol'); this.paintState(); }, 'st-ol'), B('☑', 'Checklist (Ctrl+Shift+L)', () => { Checklist.apply('cl'); this.paintState(); }, 'st-cl'),
       B('⇤', 'Diminuir recuo (Shift+Tab)', () => indentSel(-1)), B('⇥', 'Aumentar recuo / subitem (Tab)', () => indentSel(1)),
       B('¹', 'Nota de rodapé no fim da seleção (Ctrl+Alt+N)', () => { const s = getSelection(); if (s.rangeCount) { const r = s.getRangeAt(0); r.collapse(false); s.removeAllRanges(); s.addRange(r); } this.hide(); Footnotes.insert(); }),
       B('⨯', 'Limpar formatação', () => this.exec('removeFormat')));
     document.body.append(bar); return bar;
   },
-  paintState() { if (!this.bar) return; for (const c of ['bold', 'italic', 'underline', 'strikeThrough']) { try { this.bar.querySelector('.st-' + c)?.classList.toggle('on', document.queryCommandState(c)); } catch (e) { } } },
+  paintState() {
+    if (!this.bar) return;
+    const ae = typeof Checklist !== 'undefined' ? Checklist.nodeAtSel() : null, inDone = !!ae?.closest?.('ul.cl > li.done');
+    for (const c of ['bold', 'italic', 'underline', 'strikeThrough']) {
+      try {
+        const on = c === 'strikeThrough' && inDone ? !!ae.closest('s, strike, [style*="line-through"]') : document.queryCommandState(c);
+        this.bar.querySelector('.st-' + c)?.classList.toggle('on', on);
+      } catch (e) { }
+    }
+    const lk = typeof Checklist !== 'undefined' ? Checklist.curKind() : null;
+    for (const k of ['ul', 'ol', 'cl']) this.bar.querySelector('.st-' + k)?.classList.toggle('on', lk === k);
+  },
   hide() { if (this.bar) { this.bar.classList.remove('show', 'ctx'); this.ctxBox?.remove(); this.ctxBox = null; } },
   /* clique direito no texto: sugestões do corretor + recortar/copiar/colar + formatação (Shift+clique direito = menu do navegador) */
   context(e, body) {
@@ -8389,7 +8719,7 @@ const BookExport = {
   /* ---------- Word ---------- */
   async docx(nb, o) {
     const F = this.front(nb), X = t => esc(t), notes = [], media = []; let imgN = 0;
-    const run = (t, f = {}) => { const pr = [f.b && '<w:b/>', f.i && '<w:i/>', f.u && '<w:u w:val="single"/>', f.sup && '<w:vertAlign w:val="superscript"/>', f.caps && '<w:caps/>', f.sz && `<w:sz w:val="${f.sz}"/>`].filter(Boolean).join(''); return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`; };
+    const run = (t, f = {}) => { const pr = [f.b && '<w:b/>', f.i && '<w:i/>', f.u && '<w:u w:val="single"/>', f.s && '<w:strike/>', f.sup && '<w:vertAlign w:val="superscript"/>', f.caps && '<w:caps/>', f.sz && `<w:sz w:val="${f.sz}"/>`].filter(Boolean).join(''); return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`; };
     const P = (runs, st = 'Normal', extra = '') => `<w:p><w:pPr><w:pStyle w:val="${st}"/>${extra}</w:pPr>${runs}</w:p>`;
     const br = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
     const fnRef = text => { notes.push(text); return `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteReference w:id="${notes.length}"/></w:r>`; };
@@ -8401,9 +8731,9 @@ const BookExport = {
         const t = c.tagName, nf = { ...f };
         if (t === 'SUP' && c.classList.contains('fn')) { runs += fnRef(c.getAttribute('data-note') || ''); continue; }
         if (t === 'BR') { runs += '<w:r><w:br/></w:r>'; continue; }
-        if (t === 'B' || t === 'STRONG') nf.b = 1; if (t === 'I' || t === 'EM') nf.i = 1; if (t === 'U') nf.u = 1; if (t === 'SUP') nf.sup = 1;
+        if (t === 'B' || t === 'STRONG') nf.b = 1; if (t === 'I' || t === 'EM') nf.i = 1; if (t === 'U') nf.u = 1; if (t === 'S' || t === 'STRIKE') nf.s = 1; if (t === 'SUP') nf.sup = 1;
         const st = c.getAttribute('style') || ''; if (/bold|[6-9]00/.test(st)) nf.b = 1; if (/italic/.test(st)) nf.i = 1;
-        if (t === 'UL' || t === 'OL') { end(); let k = 0; for (const li of c.children) { runs = run(t === 'OL' ? `${++k}. ` : '•  ', nf); walk(li, nf); end('Lista'); } continue; }
+        if (t === 'UL' || t === 'OL') { end('Lista'); let k = 0; const cl = c.classList.contains('cl'), bf = nf._clDone ? { ...nf, s: 0, _clDone: 0 } : nf; for (const li of c.children) { if (li.tagName !== 'LI') continue; const done = cl && li.classList.contains('done'); runs = run(t === 'OL' ? `${++k}. ` : cl ? (done ? '☑  ' : '☐  ') : '•  ', bf); walk(li, done ? { ...bf, s: 1, _clDone: 1 } : bf); end('Lista'); } continue; }
         if (t === 'DIV' || t === 'P' || t === 'LI') { end(); walk(c, nf); const al = (c.style?.textAlign || '').toLowerCase(); end(undefined, { center: 'center', right: 'right', justify: 'both', left: 'left' }[al]); continue; }
         walk(c, nf);
       } };
@@ -8517,7 +8847,7 @@ figure{margin:1.2em 0;text-align:center}figure img{max-width:100%}figcaption{fon
 sup a{text-decoration:none}.notas{margin-top:2.5em;border-top:1px solid #999;padding-top:.6em;font-size:.85em}.notas aside{margin:.3em 0}.notas h4{font-size:.9em;text-transform:uppercase;letter-spacing:.1em}
 .rosto{text-align:center;margin-top:30%}.rosto h1{font-size:2.2em}.rosto .sub{font-style:italic;font-size:1.2em}.rosto .autor{margin-top:3em;text-transform:uppercase;letter-spacing:.1em}
 .ded,.epi{margin:40% 0 0 40%;font-style:italic;text-align:right}.epi .ref{font-style:normal;font-size:.9em;margin-top:.6em}.direitos{font-size:.8em;text-align:left;white-space:pre-wrap}
-.refs p{text-indent:0;text-align:left;margin:0 0 .8em}.toc ol{list-style:none;padding:0}.toc li{margin:.3em 0}`,
+.refs p{text-indent:0;text-align:left;margin:0 0 .8em}.toc ol{list-style:none;padding:0}.toc li{margin:.3em 0}ul.cl{list-style:none;padding-left:1.5em}ul.cl>li::before{content:"☐ "}ul.cl>li.done{text-decoration:line-through;color:#666}ul.cl>li.done::before{content:"☑ "}`,
 
   /* ---------- EPUB ---------- */
   async epub(nb, o) {
@@ -8888,7 +9218,7 @@ const Notes = {
   },
   blank(kind) {
     if (kind === 'projeto') return [{ id: uid(), type: 'subhead', html: 'Visão geral' }, { id: uid(), type: 'text', html: '' }];
-    if (kind === 'reuniao') return [{ id: uid(), type: 'subhead', html: 'Pauta' }, { id: uid(), type: 'text', html: '<ul><li><br></li></ul>' }, { id: uid(), type: 'subhead', html: 'Decisões' }, { id: uid(), type: 'text', html: '' }, { id: uid(), type: 'subhead', html: 'Próximos passos' }, { id: uid(), type: 'text', html: '' }];
+    if (kind === 'reuniao') return [{ id: uid(), type: 'subhead', html: 'Pauta' }, { id: uid(), type: 'text', html: '<ul><li><br></li></ul>' }, { id: uid(), type: 'subhead', html: 'Decisões' }, { id: uid(), type: 'text', html: '' }, { id: uid(), type: 'subhead', html: 'Próximos passos' }, { id: uid(), type: 'text', html: '<ul class="cl"><li><br></li></ul>' }];
     return [{ id: uid(), type: 'text', html: '' }];
   },
   paint(s) {
@@ -9775,6 +10105,7 @@ const Present = {
   .pz .vr{font-size:.46em;font-weight:700;color:var(--pz-acc);margin-top:.6em}
   .pz .qt{font-size:.95em;font-weight:700;line-height:1.25}.pz .qt:before{content:"“";color:var(--pz-acc)}.pz .qt:after{content:"”";color:var(--pz-acc)}
   .pz .tx{font-size:.6em;line-height:1.45;text-align:left;max-width:30em}.pz .tx p,.pz .tx div{margin:0 0 .5em}
+  .pz ul.cl{list-style:none;padding-left:1.6em;margin:.2em 0}.pz ul.cl>li{position:relative;margin:.2em 0}.pz ul.cl>li::before{content:"";position:absolute;left:-1.4em;top:.22em;width:1em;height:1em;border:2px solid var(--pz-mut);border-radius:.25em;background:transparent center/76% no-repeat;box-sizing:border-box}.pz ul.cl>li.done{color:var(--pz-mut);text-decoration:line-through}.pz ul.cl>li.done::before{background-color:var(--pz-acc);border-color:var(--pz-acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3l3.1 3.1 6.5-6.7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
   .pz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;min-height:0}
   .pz.k-img{padding:3%}.pz.k-img .pz-in{height:100%}
   .pz.black{background:#000!important}.pz.black>*{visibility:hidden}
