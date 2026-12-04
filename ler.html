@@ -34,6 +34,8 @@ body.locked img{pointer-events:none}
 @media print{body.locked *{display:none!important}body.locked:after{content:"A impressão deste conteúdo foi desativada pelo autor.";display:block;padding:40px;font-size:18px}}
 .mk-t{display:inline-block;min-width:1.35em;text-align:center;color:#fff;border-radius:1em;font-weight:700;font-size:.8em;margin-right:.3em;font-style:normal;padding:0 .2em}.mk-important{background:#d13438}.mk-star{background:#e8a400}.mk-question{background:#0f6cbd}.mk-pray{background:#7719aa}.mk-heart{background:#e3008c}.mk-people{background:#107c10}.mk-idea{background:#ca5010}.mk-screen{background:#3a5f8f}.mk-music{background:#4f52b2}.mk-pause{background:#038387}.mk-optional{background:#69707d}.mk-warning{background:#b7791f}
 [style*="background-color"]:not([style*=" color"]):not([style^="color"]):not([style*=";color"]){color:#1b1b1b}
+body[data-theme=dark] [style*="--dk:"]{color:var(--dk)!important}
+body[data-theme=dark] a{color:#8cc4ff}
 ul.cl{list-style:none;padding-left:1.65em;margin:.25em 0;--cl-c:#7719aa}body[data-theme=dark] ul.cl{--cl-c:#9b4dca}
 ul.cl>li{position:relative;margin:.2em 0;color:var(--fg)}
 ul.cl>li::before{content:"";position:absolute;left:-1.42em;top:.24em;width:1.05em;height:1.05em;border:1.8px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:.26em;background:transparent center/76% no-repeat;box-sizing:border-box}
@@ -77,6 +79,20 @@ ul.cl>li.done::before{background-color:var(--cl-c);border-color:var(--cl-c);back
     })(root);
     return root.innerHTML;
   }
+  function dkContrast(root) {
+    function lum(r, g, b) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
+    root.querySelectorAll('[style*="color"]').forEach(function (e) {
+      if (!e.style.color) return;
+      var bg = (getComputedStyle(e).backgroundColor || '').match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/);
+      if (bg && (bg[4] == null ? 1 : +bg[4]) >= 0.3) return;
+      var m = e.style.color.match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/); if (!m) return;
+      var r = +m[1], g = +m[2], b = +m[3]; if (lum(r, g, b) >= 0.26) return;
+      if (Math.max(r, g, b) - Math.min(r, g, b) <= 28) { e.style.setProperty('--dk', 'inherit'); return; }
+      var lo = 0, hi = 1;
+      for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; if (lum(r + (255 - r) * mid, g + (255 - g) * mid, b + (255 - b) * mid) < 0.30) lo = mid; else hi = mid; }
+      e.style.setProperty('--dk', 'rgb(' + Math.round(r + (255 - r) * hi) + ',' + Math.round(g + (255 - g) * hi) + ',' + Math.round(b + (255 - b) * hi) + ')');
+    });
+  }
   var id = new URLSearchParams(location.search).get('id');
   if (!id || !cfg.supabaseUrl) return msg('Link inválido.');
   var last = null, locked = false, first = true;
@@ -95,6 +111,7 @@ ul.cl>li.done::before{background-color:var(--cl-c);border-color:var(--cl-c);back
         var sc = document.scrollingElement || document.documentElement, ratio = sc.scrollHeight > innerHeight ? sc.scrollTop / (sc.scrollHeight - innerHeight) : 0, keepTop = sc.scrollTop;
         document.title = j.data.title + ' — SmartSower';
         C.innerHTML = clean(j.data.html || '');
+        dkContrast(C);
         if (!first) { sc.scrollTop = keepTop || ratio * (sc.scrollHeight - innerHeight); badge(); }
         last = j.updated_at; first = false;
         if (!j.allow_copy && !locked) {
