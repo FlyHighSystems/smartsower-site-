@@ -1140,6 +1140,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
     </div>
     <div class="rgroup" id="rg-custom"></div>
     <div class="rgroup">
+      <button class="rb" title="Importar Word (.docx) ou PDF mantendo a formatação" onclick="Porter.insertDoc()">📄 Word / PDF</button>
       <button class="rb" title="Fotografe o esboço no papel: a IA monta os pontos, tópicos e versículos" onclick="PhotoOutline.open()">📷 Esboço da foto</button>
       <button data-insert="ink" class="rb t-ink">✎ Desenho</button>
       <button data-insert="mind" class="rb t-mind" title="Mapa mental: tema no centro e ideias em galhos">🧠 Mapa mental</button>
@@ -1273,7 +1274,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.65", "code": "30d061", "at": "05/12 16:20", "notes": [{"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}]};
+<script>window.SS_BUILD = {"version": "3.12.66", "code": "46518a", "at": "05/12 18:05", "notes": [{"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -4008,13 +4009,17 @@ async function docxToItems(buf) {
   const flushList = () => { if (list.length) { items.push({ kind: 'list', html: '<ul>' + list.map(l => `<li>${l}</li>`).join('') + '</ul>' }); list = []; } };
   const isOn = (rPr, tag) => { const e = rPr && rPr.getElementsByTagNameNS(W, tag)[0]; if (!e) return false; const v = e.getAttributeNS(W, 'val') ?? e.getAttribute('w:val'); return v == null || !/^(0|false|none)$/.test(v); };
   const paras = [...doc.getElementsByTagNameNS(W, 'body')[0].getElementsByTagNameNS(W, 'p')];
+  let listTag = 'ul';
+  const flushList2 = () => { if (list.length) { items.push({ kind: 'list', html: `<${listTag}>` + list.map(l => `<li>${l}</li>`).join('') + `</${listTag}>` }); list = []; } };
   for (const p of paras) {
     if (p.parentNode && p.parentNode.localName === 'txbxContent') continue;
     const pPr = p.getElementsByTagNameNS(W, 'pPr')[0];
-    if (pPr?.getElementsByTagNameNS(W, 'pageBreakBefore')[0]) { flushList(); items.push({ kind: 'break' }); }
+    if (pPr?.getElementsByTagNameNS(W, 'pageBreakBefore')[0]) { flushList2(); items.push({ kind: 'break' }); }
     let pageBreakAfter = false;
-    const style = pPr?.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttributeNS(W, 'val') || pPr?.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttribute('w:val') || '';
-    const isList = !!pPr?.getElementsByTagNameNS(W, 'numPr')[0] || /list|lista/i.test(style);
+    const style = pPr?.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttributeNS(W, 'val') || pPr?.getAttribute('w:val') || '';
+    const numPr = pPr?.getElementsByTagNameNS(W, 'numPr')[0];
+    const isList = !!numPr || /list|lista/i.test(style);
+    const wantTag = /number|enum|decimal/i.test(style) ? 'ol' : 'ul';
     let html = ''; const imgs = [];
     for (const r of p.getElementsByTagNameNS(W, 'r')) {
       const rPr = r.getElementsByTagNameNS(W, 'rPr')[0];
@@ -4031,26 +4036,102 @@ async function docxToItems(buf) {
         }
       }
       if (!t) continue;
-      if (isOn(rPr, 'b')) t = `<b>${t}</b>`; if (isOn(rPr, 'i')) t = `<i>${t}</i>`; if (isOn(rPr, 'u')) t = `<u>${t}</u>`;
+      if (isOn(rPr, 'b')) t = `<b>${t}</b>`; if (isOn(rPr, 'i')) t = `<i>${t}</i>`; if (isOn(rPr, 'u')) t = `<u>${t}</u>`; if (isOn(rPr, 'strike')) t = `<s>${t}</s>`;
+      const col = rPr?.getElementsByTagNameNS(W, 'color')[0];
+      const cv = col?.getAttributeNS(W, 'val') || col?.getAttribute('w:val');
+      if (cv && /^[0-9a-f]{6}$/i.test(cv) && !/^(000000|auto)$/i.test(cv)) t = `<span style="color:#${cv}">${t}</span>`;
       const hl = rPr?.getElementsByTagNameNS(W, 'highlight')[0]; if (hl) t = `<span style="background-color:${({ yellow: '#fff100', green: '#7fff00', cyan: '#00ffff' })[hl.getAttributeNS(W, 'val') || hl.getAttribute('w:val')] || '#fff100'}">${t}</span>`;
       html += t;
     }
     for (const target of imgs) {
       const path = target.startsWith('/') ? target.slice(1) : 'word/' + target.replace(/^\.\//, '');
       const bytes = await z.bytes(path); const ext = path.split('.').pop().toLowerCase();
-      if (bytes && /png|jpe?g|gif|webp|bmp/.test(ext)) { flushList(); items.push({ kind: 'img', src: bytesToDataURL(bytes, MIME[ext]) }); }
+      if (bytes && /png|jpe?g|gif|webp|bmp/.test(ext)) { flushList2(); items.push({ kind: 'img', src: bytesToDataURL(bytes, MIME[ext]) }); }
     }
     const text = htmlToText(html);
-    if (!text) { if (pageBreakAfter) { flushList(); items.push({ kind: 'break' }); } continue; }
-    if (isList) { list.push(html); continue; }
-    flushList();
+    if (!text) { if (pageBreakAfter) { flushList2(); items.push({ kind: 'break' }); } continue; }
+    if (isList) { if (list.length && listTag !== wantTag) flushList2(); listTag = wantTag; list.push(html); continue; }
+    flushList2();
     if (/^(title|ttulo|titulo|título)$/i.test(style)) items.push({ kind: 'title', html: esc(text) });
     else if (/heading|ttulo|titulo|título|cabe/i.test(style)) items.push({ kind: 'heading', html: esc(text) });
     else if (text.length < 70 && /^<b>.*<\/b>$/.test(html.replace(/<\/b><b>/g, '')) && !/[.;:]$/.test(text)) items.push({ kind: 'heading', html: esc(text) });
     else items.push({ kind: 'para', html });
     if (pageBreakAfter) items.push({ kind: 'break' });
   }
-  flushList();
+  flushList2();
+  return items;
+}
+async function loadPdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  await new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = base + 'pdf.min.js';
+    s.onload = res; s.onerror = () => rej(new Error('Não foi possível carregar o leitor de PDF (verifique a internet).'));
+    document.head.append(s);
+  });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+  return window.pdfjsLib;
+}
+async function pdfToItems(buf) {
+  const pdfjs = await loadPdfJs();
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+  const lines = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p), tc = await page.getTextContent(), styles = tc.styles || {};
+    const curLines = [];
+    for (const it of tc.items) {
+      if (!it.str) continue;
+      const x = it.transform[4], y = it.transform[5], h = Math.max(8, Math.hypot(it.transform[2], it.transform[3]) || Math.hypot(it.transform[0], it.transform[1]) || it.height || 12);
+      const st = styles[it.fontName] || {}, fn = (st.fontFamily || '') + ' ' + (it.fontName || '');
+      const bold = /bold|black|heavy|semibold|demi/i.test(fn), italic = /italic|oblique/i.test(fn);
+      let line = curLines.find(l => Math.abs(l.y - y) <= Math.max(l.h, h) * 0.45);
+      if (!line) { line = { y, h, runs: [], p }; curLines.push(line); }
+      line.h = Math.max(line.h, h);
+      line.runs.push({ x, str: it.str, w: it.width || 0, h, bold, italic });
+    }
+    curLines.sort((a, b) => b.y - a.y);
+    for (const l of curLines) {
+      l.runs.sort((a, b) => a.x - b.x);
+      let html = '', prevEnd = null;
+      for (const r of l.runs) {
+        if (prevEnd != null && r.x - prevEnd > r.h * 0.18 && !html.endsWith(' ')) html += ' ';
+        let t = esc(r.str);
+        if (r.bold) t = `<b>${t}</b>`; if (r.italic) t = `<i>${t}</i>`;
+        html += t; prevEnd = r.x + r.w;
+      }
+      const text = htmlToText(html).replace(/\s+/g, ' ').trim();
+      if (text) lines.push({ p, y: l.y, h: l.h, html: html.replace(/<\/b><b>/g, '').replace(/<\/i><i>/g, '').trim(), text });
+    }
+  }
+  if (!lines.length) return [];
+  const sizes = lines.map(l => Math.round(l.h)).sort((a, b) => a - b);
+  const med = sizes[Math.floor(sizes.length / 2)] || 12;
+  const items = []; let list = [], listTag = 'ul', para = [];
+  const flushPara = () => { if (para.length) { items.push({ kind: 'para', html: para.join(' ') }); para = []; } };
+  const flushList = () => { if (list.length) { items.push({ kind: 'list', html: `<${listTag}>` + list.map(x => `<li>${x}</li>`).join('') + `</${listTag}>` }); list = []; } };
+  let prev = null;
+  for (const l of lines) {
+    const isBull = /^[•●○◦▪▫‣\-–\*]\s+/.test(l.text), isNum = /^\d{1,3}[.)]\s+/.test(l.text);
+    const big = l.h >= med * 1.24, allBold = /^<b>.*<\/b>$/.test(l.html) && l.text.length < 75 && !/[.,;]$/.test(l.text);
+    if (isBull || isNum) {
+      flushPara();
+      const wt = isNum ? 'ol' : 'ul';
+      if (list.length && listTag !== wt) flushList();
+      listTag = wt;
+      list.push(l.html.replace(/^(\s*<(?:b|i)>)*\s*(?:[•●○◦▪▫‣\-–\*]|\d{1,3}[.)])\s+/, '$1'));
+      prev = l; continue;
+    }
+    flushList();
+    if (big || allBold) {
+      flushPara();
+      items.push({ kind: !items.length && l.h >= med * 1.4 ? 'title' : 'heading', html: esc(l.text) });
+      prev = l; continue;
+    }
+    const gap = prev && prev.p === l.p ? (prev.y - l.y) : med * 2;
+    if (para.length && (gap > med * 1.85 || /[.!?:]$/.test(prev.text) && prev.text.length < 55)) flushPara();
+    para.push(l.html); prev = l;
+  }
+  flushPara(); flushList();
   return items;
 }
 /* MHT/MHTML (OneNote: Exportar › Arquivo da Web de Arquivo Único) */
@@ -4259,6 +4340,11 @@ const Porter = {
   importDialog() {
     const paste = el('div', { class: 'paste-area', contenteditable: 'true', 'data-ph': 'Ou cole aqui uma página copiada do OneNote (Ctrl+A, Ctrl+C no OneNote → Ctrl+V aqui)' });
     const body = el('div', { class: 'imp' },
+      el('div', { class: 'imp-card hl' }, el('h4', { text: '📄 Importar Word (.docx) ou PDF para uma página' }),
+        el('p', { class: 'muted', text: 'Traz o documento mantendo títulos, negrito, itálico, listas, realces e imagens do Word.' }),
+        el('div', { class: 'row-btns' },
+          App.cur && el('button', { class: 'btn primary', text: 'Inserir na página atual…', onclick: () => { m.close(); this.insertDoc('current'); } }),
+          el('button', { class: 'btn' + (App.cur ? '' : ' primary'), text: 'Criar nova página…', onclick: () => { m.close(); this.insertDoc('new'); } }))),
       el('div', { class: 'imp-card hl' }, el('h4', { text: '📷 Esboço em papel (foto)' }),
         el('p', { class: 'muted', text: 'Fotografe o esboço escrito à mão ou impresso: a IA identifica pontos, tópicos e versículos e monta a página.' }),
         el('button', { class: 'btn primary', text: 'Ler esboço da foto…', onclick: () => { m.close(); PhotoOutline.open(); } })),
@@ -4268,7 +4354,7 @@ const Porter = {
       el('div', { class: 'imp-card' }, el('h4', { text: '1. Arquivo exportado do OneNote' }),
         el('p', { class: 'muted', html: 'Sem login e sem registro. No OneNote: <b>Arquivo › Exportar</b> › escolha <b>Página</b> ou <b>Seção</b> (uma seção inteira vira várias ministrações, uma por página) › formato <b>Documento do Word (*.docx)</b> ou <b>Arquivo da Web de Arquivo Único (*.mht)</b>. Depois selecione os arquivos abaixo — pode escolher vários de uma vez.' }),
         el('div', { class: 'row-btns' },
-          el('button', { class: 'btn primary', text: 'Escolher arquivos .onepkg / .docx / .mht…', onclick: async () => { const fs = await pickFiles('.onepkg,.docx,.mht,.mhtml,.html,.htm', true); if (fs.length) { m.close(); this.importFiles(fs); } } }),
+          el('button', { class: 'btn primary', text: 'Escolher arquivos .onepkg / .docx / .mht…', onclick: async () => { const fs = await pickFiles('.onepkg,.docx,.pdf,.mht,.mhtml,.html,.htm', true); if (fs.length) { m.close(); this.importFiles(fs); } } }),
           el('button', { class: 'btn', text: 'Importar caderno (várias seções)…', onclick: () => { m.close(); this.notebookImport(); } }))),
       el('div', { class: 'imp-card' }, el('h4', { text: '2. Copiar e colar' }), paste,
         el('button', { class: 'btn', text: 'Importar o conteúdo colado', onclick: () => { const items = htmlToItems(paste.innerHTML); if (!items.length) return UI.toast('Cole algo primeiro'); const r = itemsToSermon(items, 'Colado do OneNote'); App.newSermon({ title: r.title, blocks: r.blocks }); m.close(); } })),
@@ -4277,9 +4363,44 @@ const Porter = {
     paste.addEventListener('paste', e => { const h = e.clipboardData.getData('text/html'); if (h) { e.preventDefault(); paste.innerHTML = sanitizeHTML(h); } });
     const m = UI.modal({ title: 'Importar', body, wide: true });
   },
+  async insertDoc(where = 'ask') {
+    const [f] = await pickFiles('.docx,.pdf', false); if (!f) return;
+    UI.toast('Lendo ' + f.name + '…');
+    try {
+      const parsed = await this.parseFile(f);
+      const all = parsed.pages?.flatMap(p => p.items || []) || parsed.items || [];
+      if (!all.length) return UI.toast('Não encontrei texto legível neste arquivo.');
+      const r = itemsToSermon(all, f.name.replace(/\.(docx|pdf)$/i, ''));
+      const applyTo = dest => {
+        if (dest === 'current' && App.cur) {
+          const s = App.cur;
+          if (!s.title || s.title === 'Sem título') s.title = r.title;
+          const empty = s.blocks.length === 1 && !htmlToText(s.blocks[0].html || '');
+          const at = empty ? 0 : (App.focusId ? App.blockIndex(App.focusId) + 1 : s.blocks.length);
+          if (empty) s.blocks.splice(0, 1, ...r.blocks); else s.blocks.splice(at, 0, ...r.blocks);
+          App.renderBlocks(); App.touch(); $('#s-title').value = s.title;
+          UI.toast(`${r.blocks.length} bloco(s) importado(s) para esta página`);
+        } else {
+          App.newSermon({ title: r.title, blocks: r.blocks });
+          UI.toast('Página criada: ' + r.title);
+        }
+      };
+      if (where === 'current' || where === 'new' || !App.cur) return applyTo(where);
+      const m = UI.modal({
+        title: 'Importar ' + f.name,
+        body: el('p', {}, `Encontrei ${r.blocks.length} bloco(s) em “${r.title}”. Onde deseja colocar?`),
+        actions: [
+          { label: 'Cancelar' },
+          { label: 'Nova página', onClick: () => applyTo('new') },
+          { label: 'Na página atual', primary: true, onClick: () => applyTo('current') }
+        ]
+      });
+    } catch (e) { console.error(e); UI.toast('Erro ao ler arquivo: ' + e.message); }
+  },
   async parseFile(f) {
     const ext = f.name.split('.').pop().toLowerCase(); let items = [];
     if (ext === 'docx') { items = await docxToItems(await f.arrayBuffer()); return { pages: splitOneNotePages(items), items }; }
+    if (ext === 'pdf') { items = await pdfToItems(await f.arrayBuffer()); return { pages: [{ title: f.name.replace(/\.pdf$/i, ''), items }], items }; }
     if (ext === 'mht' || ext === 'mhtml') return { pages: mhtToPages(await f.text()), items };
     const h = await f.text(); const pages = oneNoteExportPages(h, {}) || splitOneNotePages(items = htmlToItems(h));
     return { pages, items };
