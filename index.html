@@ -155,10 +155,14 @@ body[data-inktool=eraser] .ink-canvas{cursor:cell}
 .empty-state{text-align:center;padding:80px 20px;color:var(--muted)}
 
 /* Bíblia */
-#bible-pane{width:380px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;flex-shrink:0}
-.bp-head,.bp-search,.bp-nav{display:flex;gap:6px;padding:8px;align-items:center}
-.bp-head select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:34px;font-weight:600}
-.bp-nav select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:34px}
+#bible-pane{width:380px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;flex-shrink:0;transition:width .15s}
+#bible-pane.cmp-side{width:min(680px,50vw)}
+.bp-head,.bp-search,.bp-nav,.bp-cmp-bar{display:flex;gap:6px;padding:8px;align-items:center}
+.bp-cmp-bar{padding-top:0;border-bottom:1px solid var(--line)}
+.bp-head select,.bp-cmp-bar select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:34px;font-weight:600;background:var(--input)}
+.btn.sm.on{background:var(--accent-l);border-color:var(--accent);color:var(--accent)}
+html[data-theme=dark] .btn.sm.on{color:#e6cdfa;border-color:var(--c-point)}
+.bp-nav select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:34px;background:var(--input)}
 .bp-nav select#bp-chapter{flex:0 0 72px}
 #bp-verses{flex:1;overflow:auto;padding:4px 14px 20px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
 .bp-title{font-family:"Segoe UI",sans-serif;margin:8px 0;color:var(--c-verse)}
@@ -166,6 +170,14 @@ body[data-inktool=eraser] .ink-canvas{cursor:cell}
 .bp-v:hover{background:var(--sel-hover)} .bp-v.sel{background:var(--sel);box-shadow:inset 3px 0 0 var(--c-verse)}
 .bp-v sup{color:var(--c-verse);font-family:"Segoe UI",sans-serif;font-weight:700;font-size:.65em;margin-right:2px}
 .bp-v mark{background:var(--mark);color:#111}
+.bp-cmp-row{padding:6px 8px;border-bottom:1px solid var(--row-line)}
+.bp-cmp-line{display:block}.bp-cmp-line+.bp-cmp-line{margin-top:4px}
+.bp-ver-tag{display:inline-block;font-family:"Segoe UI",sans-serif;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:6px;background:var(--verse-bg);color:var(--c-verse);border:1px solid var(--verse-line);vertical-align:1px}
+.bp-ver-tag.alt{background:var(--accent-l);color:var(--accent);border-color:transparent}
+html[data-theme=dark] .bp-ver-tag.alt{color:#e6cdfa}
+.bp-cmp-head2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 8px;margin-bottom:4px;border-bottom:1px solid var(--line);font-family:"Segoe UI",sans-serif;font-size:12px;font-weight:700;color:var(--c-verse);position:sticky;top:0;background:var(--panel);z-index:1}
+.bp-cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.bp-cmp-cols>div:last-child{border-left:1px solid var(--row-line);padding-left:10px}
 .bp-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:1px solid var(--line)}
 .bp-attrib{font-size:11px;color:var(--muted);padding:0 10px 8px}
 .bp-empty{text-align:center;padding:30px 10px;display:flex;flex-direction:column;gap:12px;align-items:center;font-family:"Segoe UI",sans-serif}
@@ -1205,8 +1217,14 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
   <aside id="bible-pane" hidden>
     <div class="bp-head">
       <select id="bp-version" title="Versão"></select>
+      <button class="btn sm" id="bp-cmp" title="Comparar duas versões da Bíblia">⇄ Comparar</button>
       <button class="icon-btn sm" id="bp-manage" title="Gerenciar versões">⚙</button>
       <button class="icon-btn sm" id="bp-close" title="Fechar">✕</button>
+    </div>
+    <div id="bp-cmp-bar" class="bp-cmp-bar" hidden>
+      <span class="muted small">vs</span>
+      <select id="bp-version2" title="Segunda versão para comparar"></select>
+      <button class="btn sm" id="bp-cmp-layout" title="Alternar entre versículo a versículo e lado a lado">◫ Lado a lado</button>
     </div>
     <div class="bp-search"><input id="bp-search" class="inp" placeholder="Jo 3:16, 1 Co 13 ou uma palavra"><button class="btn sm" id="bp-go">Ir</button></div>
     <div class="bp-nav">
@@ -1247,7 +1265,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.59", "code": "078d2f", "at": "05/12 10:31", "notes": [{"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}, {"v": "3.12.48", "d": "11/28/2026", "items": ["Pelo Church2all: o caderno da igreja ganhou a seção Artigos (publica como Artigo no app e no site). O botão “Adicionar seção” some nesse caderno, porque as seções dele são fixas.", "Novo conteúdo no painel do Church2all: Sermão, Devocional e Artigo abrem o SmartSower já com uma página nova na seção certa.", "A formatação vai junto ao publicar: negrito, itálico, realce, riscado, listas, links, versículos em destaque e os blocos coloridos (Introdução, Ilustração, Aplicação, Frase-chave, Conclusão). Cores de letra, desenhos e imagens ainda não vão."]}]};
+<script>window.SS_BUILD = {"version": "3.12.60", "code": "fad9ed", "at": "05/12 10:59", "notes": [{"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}, {"v": "3.12.54", "d": "12/01/2026", "items": ["Correção: capítulo com um grande espaço vazio antes do conteúdo. Ao abrir com a tela dividida, o campo de resumo media a altura enquanto a coluna estava estreita. Agora ele recalcula sempre que a largura muda.", "Proteções na tela dividida. Um erro no painel da direita não interrompe mais o carregamento da página da esquerda. Se a busca falhar, aparece \"Tentar de novo\" em vez de ficar em branco."]}, {"v": "3.12.53", "d": "12/01/2026", "items": ["Busca ao lado mais leve e com sinais de que está trabalhando."]}, {"v": "3.12.52", "d": "12/01/2026", "items": ["Procurar ao lado: filtros por caderno e por tipo de página. Os filtros 📓 Caderno e 🏷 Tipo (Sermão, Devocional, Reunião, Anotação… ou sem tipo) valem para as páginas e para os blocos. Só aparecem os cadernos e tipos que têm páginas. Com um filtro ligado e nada digitado, a lista mostra as páginas daquele caderno ou tipo."]}, {"v": "3.12.51", "d": "12/01/2026", "items": ["Tela dividida: procurar em três níveis. O painel da direita agora abre numa busca (◫ Tela dividida, ⇄ Outra página ou 🔍 no painel). O resultado vem separado em:", "Abrir uma página ao lado mostra ela inteira (com ⇇ Trazer tudo), e o 🔍 volta para a busca com o mesmo termo.", "Só blocos marcados 📚 virou um filtro opcional. Sem nada digitado, aparecem as páginas recentes."]}, {"v": "3.12.50", "d": "12/01/2026", "items": ["Tela dividida: ⇇ Trazer tudo. No painel da direita, copia todos os blocos daquela página (pontos, versículos, textos, imagens, mapas) para a página da esquerda, abaixo do cursor e na mesma ordem. A página da direita não muda. Antes de trazer, o app guarda uma versão em 🕘 Versões, caso precise desfazer."]}, {"v": "3.12.49", "d": "11/28/2026", "items": ["☁ Backup de segurança no Google Drive (⇩ Exportar › Backup no Google Drive):"]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1669,16 +1687,39 @@ const BiblePane = {
   open() { $('#bible-pane').hidden = false; document.body.classList.add('bible-open'); this.render(); },
   close() { $('#bible-pane').hidden = true; document.body.classList.remove('bible-open'); },
   toggle() { $('#bible-pane').hidden ? this.open() : this.close(); },
+  secondVersion(primary = Bible.current()) {
+    const v2 = App.meta.bibleVersion2;
+    if (v2 && v2 !== primary && Bible.has(v2)) return v2;
+    return Bible.installed.find(b => b.id !== primary)?.id || primary;
+  },
   refreshVersions() {
     const s = $('#bp-version'); if (!s) return;
     const cur = Bible.current();
-    s.innerHTML = Bible.installed.map(b => `<option value="${b.id}" ${b.id === cur ? 'selected' : ''}>${esc(b.short)} — ${esc(b.name)}</option>`).join('') || '<option value="">(nenhuma versão)</option>';
+    const opts = Bible.installed.map(b => `<option value="${b.id}">${esc(b.short)} — ${esc(b.name)}</option>`).join('') || '<option value="">(nenhuma versão)</option>';
+    s.innerHTML = opts; s.value = cur || '';
+    const s2 = $('#bp-version2');
+    if (s2) {
+      const cur2 = this.secondVersion(cur);
+      s2.innerHTML = opts; s2.value = cur2 || '';
+    }
     $$('.verse-version').forEach(sel => App.fillVersionSelect(sel, sel.value));
     if (!$('#bible-pane').hidden) this.render();
   },
   async render() {
     const box = $('#bp-verses'); const ver = Bible.current();
-    $('#bp-attrib').textContent = ver ? (Bible.info(ver)?.license || '') : '';
+    const cmp = !!App.meta.bibleCompare;
+    const layout = App.meta.bibleCmpLayout || 'stack';
+    const ver2 = cmp ? this.secondVersion(ver) : null;
+    $('#bp-cmp')?.classList.toggle('on', cmp);
+    const bar = $('#bp-cmp-bar'); if (bar) bar.hidden = !cmp;
+    $('#bible-pane')?.classList.toggle('cmp-side', cmp && layout === 'side' && Bible.installed.length >= 2);
+    const lb = $('#bp-cmp-layout');
+    if (lb) {
+      lb.classList.toggle('on', layout === 'side');
+      lb.textContent = layout === 'side' ? '☰ Linha a linha' : '◫ Lado a lado';
+    }
+    const s2 = $('#bp-version2'); if (s2 && ver2 && s2.value !== ver2) s2.value = ver2;
+    $('#bp-attrib').textContent = ver ? (cmp && ver2 && ver2 !== ver ? `${Bible.info(ver)?.short || ''} · ${Bible.info(ver)?.license || ''}  |  ${Bible.info(ver2)?.short || ''} · ${Bible.info(ver2)?.license || ''}` : (Bible.info(ver)?.license || '')) : '';
     if (!ver) {
       box.innerHTML = '';
       box.append(el('div', { class: 'bp-empty' },
@@ -1688,25 +1729,59 @@ const BiblePane = {
         el('button', { class: 'btn', text: 'Outras versões…', onclick: () => BibleManager.open() })));
       return;
     }
+    if (cmp && Bible.installed.length < 2) {
+      box.innerHTML = '';
+      box.append(el('div', { class: 'bp-empty' },
+        el('p', { text: 'Para comparar traduções, baixe ou importe pelo menos duas versões da Bíblia.' }),
+        el('button', { class: 'btn primary', text: 'Baixar / gerenciar versões', onclick: () => BibleManager.open() })));
+      return;
+    }
     const bs = $('#bp-book'), cs = $('#bp-chapter');
-    const books = await Bible.load(ver);
+    const [books, books2] = await Promise.all([Bible.load(ver), cmp && ver2 && ver2 !== ver ? Bible.load(ver2) : null]);
     const nav = App.meta.bibleNav ||= { book: 43, ch: 3 };
     if (!bs.options.length) bs.innerHTML = BOOKS.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
     bs.value = nav.book;
     const bk = books[nav.book - 1] || [];
+    const bk2 = books2 ? (books2[nav.book - 1] || []) : null;
     cs.innerHTML = bk.map((_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
     cs.value = Math.min(nav.ch, bk.length || 1);
     const ch = bk[nav.ch - 1] || [];
+    const ch2 = bk2 ? (bk2[nav.ch - 1] || []) : null;
     box.innerHTML = '';
     if (!ch.length) { box.append(el('p', { class: 'muted pad', text: 'Este livro não está nesta versão.' })); return; }
     box.append(el('h4', { class: 'bp-title', text: `${BOOKS[nav.book - 1].name} ${nav.ch}` }));
-    ch.forEach((t, i) => {
-      if (t == null) return;
-      const v = i + 1;
-      const row = el('div', { class: 'bp-v' + (this.sel.has(v) ? ' sel' : ''), 'data-v': v }, el('sup', { text: v }), document.createTextNode(' ' + t));
-      row.addEventListener('click', e => this.toggleVerse(v, e.shiftKey));
-      box.append(row);
-    });
+    if (cmp && ch2) {
+      const sh1 = Bible.info(ver)?.short || ver, sh2 = Bible.info(ver2)?.short || ver2;
+      if (layout === 'side') {
+        box.append(el('div', { class: 'bp-cmp-head2' }, el('span', { text: sh1 }), el('span', { text: sh2 })));
+      }
+      const len = Math.max(ch.length, ch2.length);
+      for (let i = 0; i < len; i++) {
+        const t1 = ch[i], t2 = ch2[i];
+        if (t1 == null && t2 == null) continue;
+        const v = i + 1;
+        let row;
+        if (layout === 'side') {
+          row = el('div', { class: 'bp-v bp-cmp-row bp-cmp-cols' + (this.sel.has(v) ? ' sel' : ''), 'data-v': v },
+            el('div', {}, el('sup', { text: v }), document.createTextNode(' ' + (t1 ?? '—'))),
+            el('div', {}, el('sup', { text: v }), document.createTextNode(' ' + (t2 ?? '—'))));
+        } else {
+          row = el('div', { class: 'bp-v bp-cmp-row' + (this.sel.has(v) ? ' sel' : ''), 'data-v': v },
+            el('div', { class: 'bp-cmp-line' }, el('sup', { text: v }), document.createTextNode(' '), el('span', { class: 'bp-ver-tag', text: sh1 }), document.createTextNode(t1 ?? '—')),
+            el('div', { class: 'bp-cmp-line' }, el('span', { class: 'bp-ver-tag alt', text: sh2 }), document.createTextNode(t2 ?? '—')));
+        }
+        row.addEventListener('click', e => this.toggleVerse(v, e.shiftKey));
+        box.append(row);
+      }
+    } else {
+      ch.forEach((t, i) => {
+        if (t == null) return;
+        const v = i + 1;
+        const row = el('div', { class: 'bp-v' + (this.sel.has(v) ? ' sel' : ''), 'data-v': v }, el('sup', { text: v }), document.createTextNode(' ' + t));
+        row.addEventListener('click', e => this.toggleVerse(v, e.shiftKey));
+        box.append(row);
+      });
+    }
     if (nav.v) { const r = box.querySelector(`[data-v="${nav.v}"]`); r && r.scrollIntoView({ block: 'center' }); nav.v = null; }
     this.updateActions();
   },
@@ -1756,6 +1831,9 @@ const BiblePane = {
   bind() {
     $('#bp-close').onclick = () => this.close();
     $('#bp-version').onchange = e => { App.meta.bibleVersion = e.target.value; App.saveMeta(); this.render(); };
+    $('#bp-cmp').onclick = () => { App.meta.bibleCompare = !App.meta.bibleCompare; App.saveMeta(); this.render(); };
+    $('#bp-version2').onchange = e => { App.meta.bibleVersion2 = e.target.value; App.saveMeta(); this.render(); };
+    $('#bp-cmp-layout').onclick = () => { App.meta.bibleCmpLayout = (App.meta.bibleCmpLayout || 'stack') === 'side' ? 'stack' : 'side'; App.saveMeta(); this.render(); };
     $('#bp-book').onchange = e => this.go(+e.target.value, 1);
     $('#bp-chapter').onchange = e => this.go(App.meta.bibleNav.book, +e.target.value);
     $('#bp-prev').onclick = () => { const n = App.meta.bibleNav; if (n.ch > 1) this.go(n.book, n.ch - 1); else if (n.book > 1) this.go(n.book - 1, 999); };
