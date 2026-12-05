@@ -163,6 +163,9 @@ body[data-inktool=eraser] .ink-canvas{cursor:cell}
 /* Bíblia */
 #bible-pane{width:380px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;flex-shrink:0;transition:width .15s}
 #bible-pane.cmp-side{width:min(680px,50vw)}
+body.bible-pop-body{margin:0;height:100vh;overflow:hidden;background:var(--panel)}
+#bible-pane.bp-popped{width:100%!important;max-width:none!important;height:100vh;border:0;position:static!important;box-shadow:none!important}
+#bible-pane.bp-float{position:fixed!important;inset:56px 24px 24px auto!important;width:min(880px,calc(100vw - 48px))!important;height:calc(100vh - 80px)!important;z-index:90!important;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .bp-head,.bp-search,.bp-nav,.bp-cmp-bar{display:flex;gap:6px;padding:8px;align-items:center}
 .bp-cmp-bar{padding-top:0;border-bottom:1px solid var(--line)}
 .bp-head select,.bp-cmp-bar select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:34px;font-weight:600;background:var(--input)}
@@ -1228,6 +1231,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
     <div class="bp-head">
       <select id="bp-version" title="Versão"></select>
       <button class="btn sm" id="bp-cmp" title="Comparar duas versões da Bíblia">⇄ Comparar</button>
+      <button class="icon-btn sm" id="bp-pop" title="Abrir em janela flutuante">⧉</button>
       <button class="icon-btn sm" id="bp-manage" title="Gerenciar versões">⚙</button>
       <button class="icon-btn sm" id="bp-close" title="Fechar">✕</button>
     </div>
@@ -1275,7 +1279,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.67", "code": "1e7079", "at": "05/12 18:13", "notes": [{"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}]};
+<script>window.SS_BUILD = {"version": "3.12.68", "code": "e36bd5", "at": "05/12 18:41", "notes": [{"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1693,43 +1697,90 @@ const Bible = {
 
 /* ===== Painel lateral da Bíblia ===== */
 const BiblePane = {
-  sel: new Set(), lastClick: null,
-  open() { $('#bible-pane').hidden = false; document.body.classList.add('bible-open'); this.render(); },
-  close() { $('#bible-pane').hidden = true; document.body.classList.remove('bible-open'); },
-  toggle() { $('#bible-pane').hidden ? this.open() : this.close(); },
+  sel: new Set(), lastClick: null, pop: null, pane: null,
+  q(s) { return (this.pane || $('#bible-pane'))?.querySelector(s) || $(s); },
+  qa(s) { return [...((this.pane || $('#bible-pane'))?.querySelectorAll(s) || $$(s))]; },
+  open() {
+    this.pane ||= $('#bible-pane');
+    if (this.pop && !this.pop.closed) { this.pop.focus(); this.render(); return; }
+    this.pane.hidden = false; document.body.classList.add('bible-open'); this.render();
+  },
+  close() {
+    this.pane ||= $('#bible-pane');
+    if (this.pop && !this.pop.closed) { this.dockBack(false); return; }
+    this.pane.classList.remove('bp-float'); this.pane.hidden = true; document.body.classList.remove('bible-open');
+  },
+  toggle() {
+    this.pane ||= $('#bible-pane');
+    if (this.pop && !this.pop.closed) { this.pop.focus(); return; }
+    this.pane.hidden ? this.open() : this.close();
+  },
+  popOut() {
+    this.pane ||= $('#bible-pane');
+    if (this.pop && !this.pop.closed) return this.dockBack(true);
+    const w = window.open('', 'ss-bible', 'width=920,height=740,resizable=yes,scrollbars=yes');
+    if (!w) {
+      const fl = this.pane.classList.toggle('bp-float');
+      const pb = this.q('#bp-pop'); if (pb) { pb.classList.toggle('on', fl); pb.textContent = fl ? '↙' : '⧉'; }
+      return;
+    }
+    this.pop = w;
+    w.document.open();
+    w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Bíblia — SmartSower</title></head><body class="bible-pop-body"></body></html>');
+    w.document.close();
+    w.document.documentElement.dataset.theme = document.documentElement.dataset.theme || 'light';
+    for (const s of document.querySelectorAll('head style, head link[rel="stylesheet"]')) w.document.head.append(w.document.importNode(s, true));
+    this.pane.classList.remove('bp-float'); this.pane.classList.add('bp-popped'); this.pane.hidden = false;
+    w.document.body.append(w.document.adoptNode(this.pane));
+    document.body.classList.remove('bible-open');
+    const pb = this.q('#bp-pop'); if (pb) { pb.classList.add('on'); pb.textContent = '↙'; pb.title = 'Encaixar de volta no SmartSower'; }
+    w.addEventListener('beforeunload', () => { if (this.pop === w) this.dockBack(false); });
+    window.addEventListener('beforeunload', () => { try { if (!w.closed) w.close(); } catch (e) { } });
+  },
+  dockBack(keepOpen = true) {
+    const w = this.pop; this.pop = null;
+    if (!this.pane) return;
+    this.pane.classList.remove('bp-popped', 'bp-float');
+    $('.main')?.append(document.adoptNode(this.pane));
+    const pb = this.q('#bp-pop'); if (pb) { pb.classList.remove('on'); pb.textContent = '⧉'; pb.title = 'Abrir em janela flutuante'; }
+    if (w && !w.closed) try { w.close(); } catch (e) { }
+    if (keepOpen) this.open();
+    else { this.pane.hidden = true; document.body.classList.remove('bible-open'); }
+  },
   secondVersion(primary = Bible.current()) {
     const v2 = App.meta.bibleVersion2;
     if (v2 && v2 !== primary && Bible.has(v2)) return v2;
     return Bible.installed.find(b => b.id !== primary)?.id || primary;
   },
   refreshVersions() {
-    const s = $('#bp-version'); if (!s) return;
+    const s = this.q('#bp-version'); if (!s) return;
     const cur = Bible.current();
     const opts = Bible.installed.map(b => `<option value="${b.id}">${esc(b.short)} — ${esc(b.name)}</option>`).join('') || '<option value="">(nenhuma versão)</option>';
     s.innerHTML = opts; s.value = cur || '';
-    const s2 = $('#bp-version2');
+    const s2 = this.q('#bp-version2');
     if (s2) {
       const cur2 = this.secondVersion(cur);
       s2.innerHTML = opts; s2.value = cur2 || '';
     }
     $$('.verse-version').forEach(sel => App.fillVersionSelect(sel, sel.value));
-    if (!$('#bible-pane').hidden) this.render();
+    if (this.pane && !this.pane.hidden) this.render();
   },
   async render() {
-    const box = $('#bp-verses'); const ver = Bible.current();
+    this.pane ||= $('#bible-pane');
+    const box = this.q('#bp-verses'); const ver = Bible.current();
     const cmp = !!App.meta.bibleCompare;
     const layout = App.meta.bibleCmpLayout || 'stack';
     const ver2 = cmp ? this.secondVersion(ver) : null;
-    $('#bp-cmp')?.classList.toggle('on', cmp);
-    const bar = $('#bp-cmp-bar'); if (bar) bar.hidden = !cmp;
-    $('#bible-pane')?.classList.toggle('cmp-side', cmp && layout === 'side' && Bible.installed.length >= 2);
-    const lb = $('#bp-cmp-layout');
+    this.q('#bp-cmp')?.classList.toggle('on', cmp);
+    const bar = this.q('#bp-cmp-bar'); if (bar) bar.hidden = !cmp;
+    this.pane?.classList.toggle('cmp-side', cmp && layout === 'side' && Bible.installed.length >= 2);
+    const lb = this.q('#bp-cmp-layout');
     if (lb) {
       lb.classList.toggle('on', layout === 'side');
       lb.textContent = layout === 'side' ? '☰ Linha a linha' : '◫ Lado a lado';
     }
-    const s2 = $('#bp-version2'); if (s2 && ver2 && s2.value !== ver2) s2.value = ver2;
-    $('#bp-attrib').textContent = ver ? (cmp && ver2 && ver2 !== ver ? `${Bible.info(ver)?.short || ''} · ${Bible.info(ver)?.license || ''}  |  ${Bible.info(ver2)?.short || ''} · ${Bible.info(ver2)?.license || ''}` : (Bible.info(ver)?.license || '')) : '';
+    const s2 = this.q('#bp-version2'); if (s2 && ver2 && s2.value !== ver2) s2.value = ver2;
+    this.q('#bp-attrib').textContent = ver ? (cmp && ver2 && ver2 !== ver ? `${Bible.info(ver)?.short || ''} · ${Bible.info(ver)?.license || ''}  |  ${Bible.info(ver2)?.short || ''} · ${Bible.info(ver2)?.license || ''}` : (Bible.info(ver)?.license || '')) : '';
     if (!ver) {
       box.innerHTML = '';
       box.append(el('div', { class: 'bp-empty' },
@@ -1746,7 +1797,7 @@ const BiblePane = {
         el('button', { class: 'btn primary', text: 'Baixar / gerenciar versões', onclick: () => BibleManager.open() })));
       return;
     }
-    const bs = $('#bp-book'), cs = $('#bp-chapter');
+    const bs = this.q('#bp-book'), cs = this.q('#bp-chapter');
     const [books, books2] = await Promise.all([Bible.load(ver), cmp && ver2 && ver2 !== ver ? Bible.load(ver2) : null]);
     const nav = App.meta.bibleNav ||= { book: 43, ch: 3 };
     if (!bs.options.length) bs.innerHTML = BOOKS.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
@@ -1799,7 +1850,7 @@ const BiblePane = {
     if (shift && this.lastClick) { const [a, b] = [Math.min(this.lastClick, v), Math.max(this.lastClick, v)]; for (let i = a; i <= b; i++) this.sel.add(i); }
     else this.sel.has(v) ? this.sel.delete(v) : this.sel.add(v);
     this.lastClick = v;
-    $$('#bp-verses .bp-v').forEach(r => r.classList.toggle('sel', this.sel.has(+r.dataset.v)));
+    this.qa('#bp-verses .bp-v').forEach(r => r.classList.toggle('sel', this.sel.has(+r.dataset.v)));
     this.updateActions();
   },
   selectionRef() {
@@ -1810,9 +1861,9 @@ const BiblePane = {
   },
   updateActions() {
     const r = this.selectionRef();
-    $('#bp-insert').disabled = !r; $('#bp-copy').disabled = !r; $('#bp-study').disabled = !r;
-    $('#bp-sel-label').textContent = r ? refLabel(r) : 'Toque nos versículos para selecionar';
-    const pk = $('#bp-pick-ver');
+    this.q('#bp-insert').disabled = !r; this.q('#bp-copy').disabled = !r; this.q('#bp-study').disabled = !r;
+    this.q('#bp-sel-label').textContent = r ? refLabel(r) : 'Toque nos versículos para selecionar';
+    const pk = this.q('#bp-pick-ver');
     if (pk) {
       const ver = Bible.current(), cmp = !!App.meta.bibleCompare && Bible.installed.length >= 2, ver2 = cmp ? this.secondVersion(ver) : null;
       if (cmp && ver && ver2 && ver2 !== ver) {
@@ -1826,7 +1877,7 @@ const BiblePane = {
   },
   go(book, ch, v) { App.meta.bibleNav = { book, ch, v }; this.sel.clear(); if (v) this.sel.add(v); App.saveMeta(); this.render(); },
   pickedVersions() {
-    const ver = Bible.current(), pk = $('#bp-pick-ver');
+    const ver = Bible.current(), pk = this.q('#bp-pick-ver');
     if (!App.meta.bibleCompare || !pk || pk.hidden) return [ver];
     const v2 = this.secondVersion(ver);
     return pk.value === 'both' ? [ver, v2] : [pk.value || ver];
@@ -1851,7 +1902,7 @@ const BiblePane = {
     q = q.trim(); if (!q) return;
     const r = parseRef(q);
     if (r) { this.go(r.book, r.ch, r.ranges[0]?.[0]); if (r.ranges.length) { this.sel.clear(); for (const [a, z] of r.ranges) for (let v = a; v <= z; v++) this.sel.add(v); this.render(); } return; }
-    const box = $('#bp-verses'); box.innerHTML = '<p class="muted pad">Pesquisando…</p>';
+    const box = this.q('#bp-verses'); box.innerHTML = '<p class="muted pad">Pesquisando…</p>';
     const res = await Bible.search(q);
     box.innerHTML = '';
     box.append(el('h4', { class: 'bp-title', text: `${res.length >= 300 ? '300+' : res.length} resultado(s) para “${q}”` }));
@@ -1864,22 +1915,24 @@ const BiblePane = {
     }
   },
   bind() {
-    $('#bp-close').onclick = () => this.close();
-    $('#bp-version').onchange = e => { App.meta.bibleVersion = e.target.value; App.saveMeta(); this.render(); };
-    $('#bp-cmp').onclick = () => { App.meta.bibleCompare = !App.meta.bibleCompare; App.saveMeta(); this.render(); };
-    $('#bp-version2').onchange = e => { App.meta.bibleVersion2 = e.target.value; App.saveMeta(); this.render(); };
-    $('#bp-cmp-layout').onclick = () => { App.meta.bibleCmpLayout = (App.meta.bibleCmpLayout || 'stack') === 'side' ? 'stack' : 'side'; App.saveMeta(); this.render(); };
-    $('#bp-pick-ver').onchange = e => { App.meta.biblePickVer = e.target.value; App.saveMeta(); };
-    $('#bp-book').onchange = e => this.go(+e.target.value, 1);
-    $('#bp-chapter').onchange = e => this.go(App.meta.bibleNav.book, +e.target.value);
-    $('#bp-prev').onclick = () => { const n = App.meta.bibleNav; if (n.ch > 1) this.go(n.book, n.ch - 1); else if (n.book > 1) this.go(n.book - 1, 999); };
-    $('#bp-next').onclick = async () => { const n = App.meta.bibleNav; const books = await Bible.load(Bible.current()); const len = books?.[n.book - 1]?.length || 1; if (n.ch < len) this.go(n.book, n.ch + 1); else if (n.book < 66) this.go(n.book + 1, 1); };
-    $('#bp-search').onkeydown = e => { if (e.key === 'Enter') this.searchBox(e.target.value); };
-    $('#bp-go').onclick = () => this.searchBox($('#bp-search').value);
-    $('#bp-insert').onclick = () => this.insert();
-    $('#bp-copy').onclick = () => this.copy();
-    $('#bp-study').onclick = () => { const r = this.selectionRef(); if (r) StrongUI.open(r); };
-    $('#bp-manage').onclick = () => BibleManager.open();
+    this.pane ||= $('#bible-pane');
+    this.q('#bp-close').onclick = () => this.close();
+    this.q('#bp-pop').onclick = () => this.popOut();
+    this.q('#bp-version').onchange = e => { App.meta.bibleVersion = e.target.value; App.saveMeta(); this.render(); };
+    this.q('#bp-cmp').onclick = () => { App.meta.bibleCompare = !App.meta.bibleCompare; App.saveMeta(); this.render(); };
+    this.q('#bp-version2').onchange = e => { App.meta.bibleVersion2 = e.target.value; App.saveMeta(); this.render(); };
+    this.q('#bp-cmp-layout').onclick = () => { App.meta.bibleCmpLayout = (App.meta.bibleCmpLayout || 'stack') === 'side' ? 'stack' : 'side'; App.saveMeta(); this.render(); };
+    this.q('#bp-pick-ver').onchange = e => { App.meta.biblePickVer = e.target.value; App.saveMeta(); };
+    this.q('#bp-book').onchange = e => this.go(+e.target.value, 1);
+    this.q('#bp-chapter').onchange = e => this.go(App.meta.bibleNav.book, +e.target.value);
+    this.q('#bp-prev').onclick = () => { const n = App.meta.bibleNav; if (n.ch > 1) this.go(n.book, n.ch - 1); else if (n.book > 1) this.go(n.book - 1, 999); };
+    this.q('#bp-next').onclick = async () => { const n = App.meta.bibleNav; const books = await Bible.load(Bible.current()); const len = books?.[n.book - 1]?.length || 1; if (n.ch < len) this.go(n.book, n.ch + 1); else if (n.book < 66) this.go(n.book + 1, 1); };
+    this.q('#bp-search').onkeydown = e => { if (e.key === 'Enter') this.searchBox(e.target.value); };
+    this.q('#bp-go').onclick = () => this.searchBox(this.q('#bp-search').value);
+    this.q('#bp-insert').onclick = () => this.insert();
+    this.q('#bp-copy').onclick = () => this.copy();
+    this.q('#bp-study').onclick = () => { const r = this.selectionRef(); if (r) StrongUI.open(r); };
+    this.q('#bp-manage').onclick = () => BibleManager.open();
   }
 };
 // Ajusta capítulo 999 (= último)
@@ -2063,6 +2116,7 @@ const Theme = {
     const b = $('#btn-theme'); if (b) { b.textContent = this.LABEL[this.mode()]; b.title = `Tema: ${{ auto: 'Automático (segue o Windows)', light: 'Claro', dark: 'Escuro' }[this.mode()]} — clique para trocar`; }
     App.inkSurfaces.forEach(s => { s.theme = t; s.redraw(); });
     if (t === 'dark' && typeof ensureContrast === 'function') $$('#blocks .b-body').forEach(ensureContrast);
+    if (typeof BiblePane !== 'undefined' && BiblePane.pop && !BiblePane.pop.closed) BiblePane.pop.document.documentElement.dataset.theme = t;
     if (Reader.active) { Reader.applyLook(); Reader.render(); }
     typeof ViewTab !== 'undefined' && ViewTab.sync();
   },
