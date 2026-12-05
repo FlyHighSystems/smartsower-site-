@@ -269,6 +269,7 @@ a.ref{color:var(--rverse);text-decoration:underline dotted;text-underline-offset
   body>*:not(#print-area){display:none!important}
   #print-area{display:block;font-family:Calibri,"Segoe UI",sans-serif;font-size:12pt;line-height:1.5;color:#000}
   #print-area h1{color:#7719aa;font-size:22pt;margin:0 0 4pt}
+  #print-area .p-break{page-break-before:always;break-before:page}
   #print-area .p-meta{color:#555;margin-bottom:12pt}
   #print-area h2{color:#7719aa;font-size:15pt;margin:16pt 0 6pt;break-after:avoid}
   #print-area .p-verse{border-left:3pt solid #0f6cbd;margin:8pt 0;padding:2pt 0 2pt 10pt;font-style:italic;break-inside:avoid}
@@ -1274,7 +1275,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.66", "code": "46518a", "at": "05/12 18:05", "notes": [{"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}, {"v": "3.12.55", "d": "12/01/2026", "items": ["📷 Esboço em papel → página. Tire foto do esboço escrito à mão ou impresso (até 6 páginas, ou cole um print com Ctrl+V). O Claude ou o Gemini identifica:", "Antes de criar, você confere tudo, vê os trechos que a IA leu com dúvida e desmarca o que não quiser. Depois escolhe entre criar uma página nova ou inserir na página atual. A foto original pode ficar guardada no fim da página.", "Onde fica: Inserir › 📷 Esboço da foto, ou Importar › Esboço em papel."]}]};
+<script>window.SS_BUILD = {"version": "3.12.67", "code": "1e7079", "at": "05/12 18:13", "notes": [{"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}, {"v": "3.12.57", "d": "12/04/2026", "items": ["☑ Checklist na formatação das páginas. Ao lado de “• Lista” e “1. Lista” (na guia Formatação e na barra flutuante do texto), agora há ☑ Checklist (`Ctrl+Shift+L`)."]}, {"v": "3.12.56", "d": "12/01/2026", "items": ["📡 Holyrics: comandar a projeção pelo SmartSower (pela internet, usando o API Server do Holyrics). Há dois modos:", "Onde fica:", "As chaves (API_KEY e token) ficam só no aparelho. Repasse opcional pelo Supabase (`supabase/functions/holyrics`) para quando a chamada direta for barrada."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2478,8 +2479,9 @@ const App = {
       if (this.cur && !this.sermons.has(this.cur.id)) { this.cur = null; this.renderEditor(); }
       this.sel = new Set(); this.selMode = false; this.renderNav(); UI.toast('Páginas excluídas');
     } });
+    const exp = el('button', { class: 'btn sm', text: 'Exportar…', disabled: !n, onclick: () => { const list = ids().map(id => this.sermons.get(id)).filter(Boolean); const sec = this.meta.sections.find(x => x.id === this.meta.currentSec); Porter.exportMany(list, sec ? sec.name : 'paginas'); } });
     this._bulkDel = del;
-    bar.append(el('span', { class: 'small', text: n ? `${n} selecionada(s)` : 'Toque nas páginas' }), all, mv, cp, PageKinds.bulkButton(ids, n), del);
+    bar.append(el('span', { class: 'small', text: n ? `${n} selecionada(s)` : 'Toque nas páginas' }), all, mv, cp, PageKinds.bulkButton(ids, n), exp, del);
   },
   /* Move ou copia ministrações para outra seção */
   moveSermons(ids, secId, copy) {
@@ -4304,30 +4306,38 @@ const DocxWriter = {
       walk(d, extraFmt); end();
       return out.join('') || para('', o);
     };
-    let body = para(run(s.title, {}), { style: 'Title' });
-    const meta = [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', s.passage ? 'Texto-base: ' + s.passage : ''].filter(Boolean).join('   ·   ');
-    if (meta) body += para(run(meta, { color: '605E5C' }), { spacing: 240 });
-    let n = 0;
-    for (const b of s.blocks) {
-      if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
-      if (b.type === 'point') body += para(run(`${++n}. ${htmlToText(b.html)}`), { style: 'Heading1' });
-      else if (b.type === 'text') body += htmlParas(b.html);
-      else if (b.type === 'subhead') body += para(run(htmlToText(b.html), { b: 1 }), { style: 'Heading2' });
-      else if (b.type === 'verse') { body += para(run((b.ref || 'Versículo') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : ''), { b: 1, color: '0F6CBD' }), { ind: 360, border: '0F6CBD', spacing: 0 }); body += htmlParas(b.html, { ind: 360, border: '0F6CBD' }, { i: 1 }); }
-      else if (isCallout(b.type)) {
-        const col = blockColor(b.type).replace('#', '').toUpperCase();
-        body += para(run((BLOCK_TYPES[b.type]?.label || 'Destaque').toUpperCase(), { b: 1, color: col, sz: 18 }), { ind: 360, border: col, spacing: 0 });
-        body += htmlParas(b.html, { ind: 360, border: col }, b.type === 'quote' ? { b: 1 } : {});
-      } else if (b.type === 'image' && b.src) { const src = await toPNGIfNeeded(b.src); if (src) { const [w, h] = await imgSize(src); body += para(image(src, w, h)); } if (b.html) body += htmlParas(b.html, {}, { i: 1 }); }
-      else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); const w = Math.min(600, im.w); body += para(image(im.src, w, Math.round(im.h * w / im.w))); }
-      else if (b.type === 'ink' && b.ink?.strokes?.length) { const view = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; body += para(image(inkToDataURL(view, 1200, '#ffffff'), 600, 600 * view.hr)); }
+    const list = Array.isArray(s) ? s : [s];
+    const docName = arguments[1] || list[0]?.title || 'ministracao';
+    let body = '';
+    for (let idx = 0; idx < list.length; idx++) {
+      const pg = list[idx];
+      if (idx > 0) body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      body += para(run(pg.title || 'Sem título', {}), { style: 'Title' });
+      const secName = list.length > 1 ? (App.meta.sections.find(x => x.id === pg.sec)?.name || '') : '';
+      const meta = [secName, pg.date ? new Date(pg.date + 'T12:00').toLocaleDateString(DL()) : '', pg.passage ? 'Texto-base: ' + pg.passage : ''].filter(Boolean).join('   ·   ');
+      if (meta) body += para(run(meta, { color: '605E5C' }), { spacing: 240 });
+      let n = 0;
+      for (const b of pg.blocks || []) {
+        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
+        if (b.type === 'point') body += para(run(`${++n}. ${htmlToText(b.html)}`), { style: 'Heading1' });
+        else if (b.type === 'text') body += htmlParas(b.html);
+        else if (b.type === 'subhead') body += para(run(htmlToText(b.html), { b: 1 }), { style: 'Heading2' });
+        else if (b.type === 'verse') { body += para(run((b.ref || 'Versículo') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : ''), { b: 1, color: '0F6CBD' }), { ind: 360, border: '0F6CBD', spacing: 0 }); body += htmlParas(b.html, { ind: 360, border: '0F6CBD' }, { i: 1 }); }
+        else if (isCallout(b.type)) {
+          const col = blockColor(b.type).replace('#', '').toUpperCase();
+          body += para(run((BLOCK_TYPES[b.type]?.label || 'Destaque').toUpperCase(), { b: 1, color: col, sz: 18 }), { ind: 360, border: col, spacing: 0 });
+          body += htmlParas(b.html, { ind: 360, border: col }, b.type === 'quote' ? { b: 1 } : {});
+        } else if (b.type === 'image' && b.src) { const src = await toPNGIfNeeded(b.src); if (src) { const [w, h] = await imgSize(src); body += para(image(src, w, h)); } if (b.html) body += htmlParas(b.html, {}, { i: 1 }); }
+        else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); const w = Math.min(600, im.w); body += para(image(im.src, w, Math.round(im.h * w / im.w))); }
+        else if (b.type === 'ink' && b.ink?.strokes?.length) { const view = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; body += para(image(inkToDataURL(view, 1200, '#ffffff'), 600, 600 * view.hr)); }
+      }
     }
     const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="7719AA"/><w:sz w:val="48"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="320" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="7719AA"/><w:sz w:val="32"/></w:rPr></w:style></w:styles>`;
     const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map(m => `<Relationship Id="${m.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${m.name.replace('word/', '')}"/>`).join('')}</Relationships>`;
     const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
     const root = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
-    const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(s.title)}</dc:title><dc:creator>SmartSower</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`;
+    const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(docName)}</dc:title><dc:creator>SmartSower</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`;
     const blob = zipStore([{ name: '[Content_Types].xml', data: ct }, { name: '_rels/.rels', data: root }, { name: 'docProps/core.xml', data: core }, { name: 'word/document.xml', data: docXml }, { name: 'word/styles.xml', data: styles }, { name: 'word/_rels/document.xml.rels', data: rels }, ...media.map(m => ({ name: m.name, data: m.data }))]);
     return new Blob([blob], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }
@@ -4504,14 +4514,38 @@ const Porter = {
       el('p', { class: 'muted small', text: 'Cada arquivo vira uma seção, com o nome do arquivo, dentro de um caderno novo. Também funciona com o caderno inteiro em um arquivo só, mas aí o OneNote não informa as seções.' })),
       actions: [{ label: 'Cancelar' }, { label: 'Escolher arquivos…', primary: true, onClick: async () => { const fs = await pickFiles('.onepkg,.docx,.mht,.mhtml,.html,.htm', true); if (fs.length) this.importFiles(fs, { asNotebook: true }); } }] });
   },
+  notebookPages(nbId = App.meta.currentNb) {
+    const secs = App.meta.sections.filter(s => s.nb === nbId);
+    const out = [];
+    for (const sec of secs) {
+      const list = [...App.sermons.values()].filter(s => s.sec === sec.id).sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || (b.updated || 0) - (a.updated || 0));
+      out.push(...list);
+    }
+    return out;
+  },
+  exportMany(list, title = 'paginas') {
+    if (!list?.length) return UI.toast('Nenhuma página para exportar.');
+    const m = UI.modal({
+      title: `Exportar ${list.length} página(s)`,
+      body: el('div', { class: 'imp' },
+        el('p', { class: 'muted', text: `Gerar um único arquivo com todas as ${list.length} página(s) de “${title}”.` }),
+        el('div', { class: 'row-btns' },
+          el('button', { class: 'btn primary', text: 'PDF', onclick: () => { m.close(); this.pdf(list, title); } }),
+          el('button', { class: 'btn primary', text: 'Word (.docx)', onclick: async () => { m.close(); await this.docx(list, title); } })))
+    });
+  },
   exportDialog() {
-    const s = App.cur;
+    const s = App.cur, nb = App.meta.notebooks.find(n => n.id === App.meta.currentNb), nbPages = nb ? this.notebookPages(nb.id) : [];
     const body = el('div', { class: 'imp' },
       el('div', { class: 'imp-card' }, el('h4', { text: 'Esta ministração' + (s ? ': ' + s.title : '') }),
         el('div', { class: 'row-btns' },
           el('button', { class: 'btn primary', text: 'PDF', disabled: !s, onclick: () => { m.close(); this.pdf(s); } }),
           el('button', { class: 'btn primary', text: 'Word (.docx)', disabled: !s, onclick: async () => { m.close(); await this.docx(s); } })),
         el('p', { class: 'muted small', text: 'PDF: na janela de impressão escolha “Salvar como PDF” (ou “Microsoft Print to PDF”).' })),
+      nb && el('div', { class: 'imp-card' }, el('h4', { text: `Caderno inteiro: ${nb.name} (${nbPages.length} página${nbPages.length === 1 ? '' : 's'})` }),
+        el('div', { class: 'row-btns' },
+          el('button', { class: 'btn primary', text: 'PDF do caderno', disabled: !nbPages.length, onclick: () => { m.close(); this.pdf(nbPages, nb.name); } }),
+          el('button', { class: 'btn primary', text: 'Word (.docx) do caderno', disabled: !nbPages.length, onclick: async () => { m.close(); await this.docx(nbPages, nb.name); } }))),
       el('div', { class: 'imp-card hl' }, el('h4', { text: 'Compartilhar' }), el('p', { class: 'muted small', text: 'Copiar para o WhatsApp ou criar um link de leitura online (com cópia bloqueada).' }),
         el('div', { class: 'row-btns', style: { flexWrap: 'wrap' } },
           el('button', { class: 'btn primary', text: '📋 Copiar para WhatsApp', disabled: !s, onclick: () => Share.copyText(Share.whatsapp(s)) }),
@@ -4520,25 +4554,36 @@ const Porter = {
         el('div', { class: 'row-btns', style: { flexWrap: 'wrap' } }, el('button', { class: 'btn primary', text: '☁ Backup no Google Drive…', onclick: () => { m.close(); DriveBackup.open(); } }), el('button', { class: 'btn', text: 'Baixar backup (.json)', onclick: () => { m.close(); this.backup(); } }))));
     const m = UI.modal({ title: 'Exportar', body, wide: true });
   },
-  async docx(s) { try { const blob = await DocxWriter.build(s); await saveFile(safeName(s.title) + '.docx', blob); } catch (e) { console.error(e); UI.toast('Erro ao gerar DOCX: ' + e.message); } },
-  pdf(s) {
-    const P = $('#print-area'); P.innerHTML = '';
-    P.append(el('h1', { text: s.title }));
-    const meta = [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', s.passage ? 'Texto-base: ' + s.passage : ''].filter(Boolean).join(' · ');
-    if (meta) P.append(el('div', { class: 'p-meta', text: meta }));
-    let n = 0;
-    for (const b of s.blocks) {
-      if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
-      if (b.type === 'point') P.append(Marks.tag(el('h2', { text: `${++n}. ${htmlToText(b.html)}` }), b));
-      else if (b.type === 'subhead') P.append(Marks.tag(el('h3', { text: htmlToText(b.html) }), b));
-      else if (b.type === 'verse') P.append(Marks.tag(el('blockquote', { class: 'p-verse' }, el('b', { text: (b.ref || '') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : '') }), el('div', { html: b.html || '' })), b));
-      else if (isCallout(b.type)) P.append(Marks.tag(el('div', { class: 'p-call p-' + b.type, style: { borderColor: blockColor(b.type) } }, el('small', { text: BLOCK_TYPES[b.type]?.label || '', style: { color: blockColor(b.type) } }), el('div', { html: b.html || '' })), b));
-      else if (b.type === 'image') P.append(Marks.tag(el('figure', {}, el('img', { src: b.src }), b.html ? el('figcaption', { html: b.html }) : null), b));
-      else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); P.append(Marks.tag(el('img', { class: 'p-ink p-mind', src: im.src, style: { width: Math.min(100, im.w / 7) + '%' } }), b)); }
-      else if (b.type === 'ink' && b.ink?.strokes?.length) { const v = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; P.append(el('img', { class: 'p-ink', src: inkToDataURL(v, 1400) })); }
-      else P.append(Marks.tag(el('div', { class: 'p-text', html: b.html || '' }), b));
+  async docx(s, title) {
+    try {
+      const name = title || (Array.isArray(s) ? s[0]?.title : s?.title) || 'ministracao';
+      const blob = await DocxWriter.build(s, name);
+      await saveFile(safeName(name) + '.docx', blob);
+    } catch (e) { console.error(e); UI.toast('Erro ao gerar DOCX: ' + e.message); }
+  },
+  pdf(s, title) {
+    const list = Array.isArray(s) ? s : [s], P = $('#print-area'); P.innerHTML = '';
+    for (let idx = 0; idx < list.length; idx++) {
+      const pg = list[idx];
+      if (idx > 0) P.append(el('div', { class: 'p-break' }));
+      P.append(el('h1', { text: pg.title || 'Sem título' }));
+      const secName = list.length > 1 ? (App.meta.sections.find(x => x.id === pg.sec)?.name || '') : '';
+      const meta = [secName, pg.date ? new Date(pg.date + 'T12:00').toLocaleDateString(DL()) : '', pg.passage ? 'Texto-base: ' + pg.passage : ''].filter(Boolean).join(' · ');
+      if (meta) P.append(el('div', { class: 'p-meta', text: meta }));
+      let n = 0;
+      for (const b of pg.blocks || []) {
+        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
+        if (b.type === 'point') P.append(Marks.tag(el('h2', { text: `${++n}. ${htmlToText(b.html)}` }), b));
+        else if (b.type === 'subhead') P.append(Marks.tag(el('h3', { text: htmlToText(b.html) }), b));
+        else if (b.type === 'verse') P.append(Marks.tag(el('blockquote', { class: 'p-verse' }, el('b', { text: (b.ref || '') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : '') }), el('div', { html: b.html || '' })), b));
+        else if (isCallout(b.type)) P.append(Marks.tag(el('div', { class: 'p-call p-' + b.type, style: { borderColor: blockColor(b.type) } }, el('small', { text: BLOCK_TYPES[b.type]?.label || '', style: { color: blockColor(b.type) } }), el('div', { html: b.html || '' })), b));
+        else if (b.type === 'image') P.append(Marks.tag(el('figure', {}, el('img', { src: b.src }), b.html ? el('figcaption', { html: b.html }) : null), b));
+        else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); P.append(Marks.tag(el('img', { class: 'p-ink p-mind', src: im.src, style: { width: Math.min(100, im.w / 7) + '%' } }), b)); }
+        else if (b.type === 'ink' && b.ink?.strokes?.length) { const v = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; P.append(el('img', { class: 'p-ink', src: inkToDataURL(v, 1400) })); }
+        else P.append(Marks.tag(el('div', { class: 'p-text', html: b.html || '' }), b));
+      }
     }
-    const old = document.title; document.title = safeName(s.title);
+    const old = document.title; document.title = safeName(title || list[0]?.title || 'ministracao');
     setTimeout(() => { window.print(); document.title = old; }, 120);
   },
   async backup() {
