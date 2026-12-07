@@ -1058,6 +1058,41 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 #reader[data-theme=light] ul.cl,#reader[data-theme=sepia] ul.cl{--cl-c:#7719aa}
 .pz ul.cl{--cl-fg:var(--pz-fg);--cl-mut:var(--pz-mut);--cl-c:#8b2fc0}.pz.light ul.cl{--cl-c:#7719aa}
 @media print{#print-area ul.cl{--cl-fg:#000;--cl-mut:#555;--cl-c:#7719aa}}
+
+/* Uso da equipe (dashboard) */
+.tu-wrap{display:flex;flex-direction:column;gap:14px}
+.tu-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tu-priv{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tu-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tu-card-val{font-size:22px;font-weight:700;line-height:1.15;color:var(--text)}
+.tu-card-lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.tu-card-sub{font-size:11px;color:var(--muted)}
+.tu-box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.tu-box h4{margin:0;font-size:13px;font-weight:700;color:var(--text)}
+.tu-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.tu-leg-item{display:inline-flex;align-items:center;gap:5px}
+.tu-dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}
+.tu-chart{display:flex;flex-direction:column;gap:8px}
+.tu-bar-row{display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;align-items:center;gap:10px;font-size:12.5px}
+.tu-bar-who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500}
+.tu-bar{height:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
+.tu-seg{height:100%;transition:width .25s ease;min-width:2px}
+.tu-seg.sermao{background:var(--c-point,#7719aa)}
+.tu-seg.livro{background:var(--c-verse,#0e7490)}
+.tu-seg.devocional{background:var(--c-app,#15803d)}
+.tu-seg.estudo{background:var(--c-illus,#b45309)}
+.tu-seg.nota{background:var(--c-quote,#4f46e5)}
+.tu-seg.outro{background:var(--muted,#64748b)}
+.tu-bar-tot{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);min-width:34px;text-align:right}
+.tu-tbl-wrap{overflow-x:auto}
+.tu-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tu-tbl th,.tu-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tu-tbl th:first-child,.tu-tbl td:first-child{text-align:left}
+.tu-tbl th{font-size:11.5px;font-weight:600;color:var(--muted)}
+.tu-tbl tr:last-child td{border-bottom:none}
+.tu-tbl td.num{font-variant-numeric:tabular-nums}
+.tu-tbl td.tot{font-weight:700;color:var(--text)}
 </style>
 </head>
 <body>
@@ -1198,6 +1233,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
     <div class="rgroup">
       <button id="team-add" class="rb">＋ Adicionar pessoa</button>
       <button id="team-open" class="rb">👥 Membros e acessos</button>
+      <button id="team-usage" class="rb">📊 Uso da equipe</button>
     </div>
     <div class="rgroup"><span class="rlabel">Só quem está na lista da equipe consegue entrar no SmartSower</span></div>
   </div>
@@ -1279,7 +1315,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.69", "code": "0208f4", "at": "07/12 09:29", "notes": [{"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}, {"v": "3.12.58", "d": "12/04/2026", "items": ["Contraste no modo escuro: textos colados de outros apps (como Google Docs, Gemini e sites), cores escuras, links, marca-texto transparente e botões ativos da barra agora ficam nítidos no tema escuro — tanto no editor quanto no modo Pregar e no link de leitura (`ler.html`) — sem alterar as cores no tema claro."]}]};
+<script>window.SS_BUILD = {"version": "3.12.70", "code": "64414a", "at": "07/12 14:55", "notes": [{"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -5826,6 +5862,7 @@ const Team = {
   init() {
     $('#team-open').onclick = () => this.open();
     $('#team-add').onclick = () => this.open(true);
+    const u = $('#team-usage'); if (u) u.onclick = () => this.openUsage();
     this.paintTab();
   },
   inviteText(m) {
@@ -5910,6 +5947,124 @@ const Team = {
       el('ol', { class: 'steps', html: '<li>No Supabase, abra <b>SQL Editor</b>, cole o conteúdo atualizado do arquivo <code>supabase.sql</code> e clique em <b>Run</b>. Quem já tem conta hoje (você) vira <b>administrador</b> automaticamente.</li><li>Em <b>Authentication › Sign In / Providers</b>, ligue <b>“Allow new users to sign up”</b>. Pode ligar sem medo: o banco recusa qualquer e-mail que não esteja na lista.</li>' }),
       el('p', { class: 'muted small', text: 'Detalhe técnico: ' + (this.lastErr || '') }),
       el('div', { class: 'row-btns' }, el('button', { class: 'btn primary', text: 'Já fiz — verificar', onclick: () => this.render() })));
+  },
+  async openUsage() {
+    const body = el('div', { class: 'tu-wrap' });
+    this.m = UI.modal({ title: '📊 Uso da equipe — resumo de produção', body, wide: true });
+    await this.renderUsage(body);
+  },
+  async renderUsage(B) {
+    B.innerHTML = ''; B.append(el('p', { class: 'muted', text: 'Carregando estatísticas…' }));
+    let role;
+    try { role = await this.check(); } catch (e) {
+      B.innerHTML = ''; B.append(el('p', { class: 'on-log', text: '⚠ O Supabase respondeu: ' + e.message }));
+      return;
+    }
+    B.innerHTML = '';
+    if (role === 'nosetup') { this.body = B; return this.renderSetup(); }
+    if (role !== 'admin') { B.append(el('p', { text: 'Só administradores podem ver o resumo de uso da equipe.' })); return; }
+
+    let rows = [];
+    try {
+      const r = await Cloud.rest('/rest/v1/rpc/team_usage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      rows = await r.json();
+    } catch (e) {
+      const msg = String(e?.message || e || '');
+      if (/does not exist|could not find the function|404|PGRST202/i.test(msg)) {
+        B.append(
+          el('div', { class: 'team-warn', html: '⚠ <b>Atualização necessária no Supabase:</b> a função <code>team_usage()</code> ainda não foi criada no banco.' }),
+          el('ol', { class: 'steps', html: '<li>No Supabase, abra <b>SQL Editor</b>, cole o conteúdo atualizado do arquivo <code>supabase.sql</code> e clique em <b>Run</b>.</li><li>Depois clique em <b>Tentar novamente</b> abaixo.</li>' }),
+          el('div', { class: 'row-btns' }, el('button', { class: 'btn primary', text: 'Tentar novamente', onclick: () => this.renderUsage(B) })));
+      } else {
+        B.append(el('p', { class: 'on-log', text: '⚠ ' + msg }));
+      }
+      return;
+    }
+
+    const n = v => Number(v || 0);
+    const sum = k => rows.reduce((a, r) => a + n(r[k]), 0);
+    const totSermons = sum('sermons'), totBooks = sum('book_pages'), totBookNbs = sum('book_notebooks');
+    const totDevs = sum('devotionals'), totStudies = sum('studies'), totNotes = sum('notes'), totOther = sum('other_pages');
+    const totPages = sum('total_pages'), totNbs = sum('notebooks'), tot7d = sum('recent_7d'), tot30d = sum('recent_30d');
+    const activeMembers = rows.filter(r => r.last_sign_in || n(r.total_pages) > 0).length;
+
+    B.append(
+      el('div', { class: 'tu-top' },
+        el('div', { class: 'tu-priv', text: '🔒 Apenas quantidades agregadas — nenhum título, texto ou conteúdo dos membros é exibido.' }),
+        el('button', { class: 'btn sm', text: '↻ Atualizar', onclick: () => this.renderUsage(B) })),
+      el('div', { class: 'tu-cards' },
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Membros ativos' }), el('span', { class: 'tu-card-val', text: `${activeMembers}/${rows.length}` }), el('span', { class: 'tu-card-sub', text: 'na equipe' })),
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Sermões' }), el('span', { class: 'tu-card-val', text: String(totSermons) }), el('span', { class: 'tu-card-sub', text: 'pregações criadas' })),
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Livros' }), el('span', { class: 'tu-card-val', text: String(totBooks) }), el('span', { class: 'tu-card-sub', text: `${totBookNbs} ${totBookNbs === 1 ? 'livro' : 'livros'} (págs.)` })),
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Devocionais & Estudos' }), el('span', { class: 'tu-card-val', text: String(totDevs + totStudies) }), el('span', { class: 'tu-card-sub', text: `${totDevs} dev. · ${totStudies} est.` })),
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Notas & Cadernos' }), el('span', { class: 'tu-card-val', text: String(totNotes) }), el('span', { class: 'tu-card-sub', text: `${totNbs} cadernos` })),
+        el('div', { class: 'tu-card' }, el('span', { class: 'tu-card-lbl', text: 'Atividade recente' }), el('span', { class: 'tu-card-val', text: String(tot7d) }), el('span', { class: 'tu-card-sub', text: `últimos 7d · ${tot30d} em 30d` }))));
+
+    const cats = [
+      { key: 'sermons', cls: 'sermao', lbl: 'Sermões' },
+      { key: 'book_pages', cls: 'livro', lbl: 'Livros (págs.)' },
+      { key: 'devotionals', cls: 'devocional', lbl: 'Devocionais' },
+      { key: 'studies', cls: 'estudo', lbl: 'Estudos' },
+      { key: 'notes', cls: 'nota', lbl: 'Notas' },
+      { key: 'other_pages', cls: 'outro', lbl: 'Outros' }
+    ];
+    const maxTot = Math.max(1, ...rows.map(r => n(r.total_pages)));
+    const chart = el('div', { class: 'tu-chart' });
+    for (const r of rows) {
+      const tot = n(r.total_pages);
+      const bar = el('div', { class: 'tu-bar' });
+      for (const c of cats) {
+        const v = n(r[c.key]);
+        if (!v) continue;
+        const pct = (v / maxTot) * 100;
+        bar.append(el('div', { class: 'tu-seg ' + c.cls, style: `width:${pct.toFixed(2)}%`, title: `${c.lbl}: ${v}` }));
+      }
+      const who = (r.name || r.email.split('@')[0]) + (r.email === this.email() ? ' (você)' : '');
+      chart.append(el('div', { class: 'tu-bar-row' },
+        el('span', { class: 'tu-bar-who', text: who, title: r.email }),
+        bar,
+        el('span', { class: 'tu-bar-tot', text: String(tot) })));
+    }
+    const legend = el('div', { class: 'tu-legend' }, ...cats.map(c =>
+      el('span', { class: 'tu-leg-item' }, el('span', { class: 'tu-dot tu-seg ' + c.cls }), el('span', { text: c.lbl }))));
+
+    B.append(el('div', { class: 'tu-box' },
+      el('h4', { text: `Distribuição por pessoa (${totPages} páginas no total)` }),
+      legend,
+      rows.length ? chart : el('p', { class: 'muted small', text: 'Nenhum membro encontrado.' })));
+
+    const tbl = el('table', { class: 'tu-tbl' },
+      el('thead', {}, el('tr', {},
+        el('th', { text: 'Membro' }),
+        el('th', { text: 'Sermões' }),
+        el('th', { text: 'Livros' }),
+        el('th', { text: 'Devoc.' }),
+        el('th', { text: 'Estudos' }),
+        el('th', { text: 'Notas' }),
+        el('th', { text: 'Outros' }),
+        el('th', { text: 'Total' }),
+        el('th', { text: '7d / 30d' }),
+        el('th', { text: 'Último acesso' }))),
+      el('tbody', {}, ...rows.map(r => {
+        const who = (r.name || r.email.split('@')[0]) + (r.email === this.email() ? ' (você)' : '');
+        const last = r.last_sign_in ? new Date(r.last_sign_in).toLocaleDateString(DL()) : '—';
+        const booksTxt = n(r.book_notebooks) ? `${n(r.book_pages)} (${n(r.book_notebooks)})` : String(n(r.book_pages));
+        return el('tr', {},
+          el('td', { title: r.email }, el('b', { text: who }), el('div', { class: 'muted small', text: `${n(r.notebooks)} ${n(r.notebooks) === 1 ? 'caderno' : 'cadernos'}` })),
+          el('td', { class: 'num', text: String(n(r.sermons)) }),
+          el('td', { class: 'num', text: booksTxt, title: `${n(r.book_pages)} páginas em ${n(r.book_notebooks)} livros` }),
+          el('td', { class: 'num', text: String(n(r.devotionals)) }),
+          el('td', { class: 'num', text: String(n(r.studies)) }),
+          el('td', { class: 'num', text: String(n(r.notes)) }),
+          el('td', { class: 'num', text: String(n(r.other_pages)) }),
+          el('td', { class: 'num tot', text: String(n(r.total_pages)) }),
+          el('td', { class: 'num', text: `${n(r.recent_7d)} / ${n(r.recent_30d)}` }),
+          el('td', { class: 'muted small', text: last }));
+      })));
+
+    B.append(el('div', { class: 'tu-box' },
+      el('h4', { text: 'Detalhamento por membro' }),
+      el('div', { class: 'tu-tbl-wrap' }, tbl)));
   }
 };
 
