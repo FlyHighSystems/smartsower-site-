@@ -1093,6 +1093,15 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 .tu-tbl tr:last-child td{border-bottom:none}
 .tu-tbl td.num{font-variant-numeric:tabular-nums}
 .tu-tbl td.tot{font-weight:700;color:var(--text)}
+
+/* Lista numerada: número inicial */
+.rb-sub{min-width:22px;padding:4px 5px;margin-left:-4px;font-size:11px}
+.fb-sub{min-width:18px!important;padding:0 3px;margin-left:-4px;font-size:10px}
+.ol-start-menu{min-width:210px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ol-start-lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.ol-start-row{display:flex;align-items:center;gap:6px}
+.ol-start-inp{width:76px;text-align:center;font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body>
@@ -1144,7 +1153,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
     </div>
     <div class="rgroup">
       <button data-cmd="insertUnorderedList" class="rb" title="Marcadores">• Lista</button>
-      <button data-cmd="insertOrderedList" class="rb" title="Numeração">1. Lista</button>
+      <button data-cmd="insertOrderedList" class="rb" title="Numeração">1. Lista</button><button id="rb-ol-start" class="rb rb-sub" title="Começar numeração em outro número (ex.: 6)">▾</button>
       <button id="rb-check" class="rb" title="Lista de verificação / checklist (Ctrl+Shift+L)">☑ Checklist</button>
       <button id="rb-out" class="rb" title="Diminuir recuo (Shift+Tab)">⇤</button>
       <button id="rb-in" class="rb" title="Aumentar recuo / subitem (Tab)">⇥</button>
@@ -1315,7 +1324,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.70", "code": "64414a", "at": "07/12 14:55", "notes": [{"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}, {"v": "3.12.59", "d": "12/05/2026", "items": ["Sessão persistente no login com Google: corrigida a corrida ao renovar o token da nuvem que desconectava o usuário ao voltar para o app depois de um tempo; e suporte ao botão Entrar com Google direto no app Windows (`.exe`)."]}]};
+<script>window.SS_BUILD = {"version": "3.12.71", "code": "18a359", "at": "07/12 18:14", "notes": [{"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3088,9 +3097,11 @@ function sanitizeHTML(html, inlineOnly = false) {
       const align = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(c.tagName) && (st.match(/text-align:\s*(center|right|justify)/i) || [])[1];
       const isCl = !inlineOnly && c.tagName === 'UL' && c.classList.contains('cl');
       const isDone = !inlineOnly && c.tagName === 'LI' && c.classList.contains('done') && c.parentElement?.classList.contains('cl');
+      const olStart = !inlineOnly && c.tagName === 'OL' ? parseInt(c.getAttribute('start'), 10) : NaN;
       [...c.attributes].forEach(a => c.removeAttribute(a.name));
       if (isCl) c.className = 'cl';
       if (isDone) c.className = 'done';
+      if (Number.isInteger(olStart) && olStart >= 0 && olStart !== 1) c.setAttribute('start', String(olStart));
       if (fnNote != null) { c.className = 'fn'; c.setAttribute('data-note', fnNote); c.setAttribute('contenteditable', 'false'); c.textContent = ''; }
       if (c.tagName === 'SPAN' || c.tagName === 'MARK') {
         if (color) {
@@ -3638,6 +3649,70 @@ const Checklist = {
     }
     return null;
   },
+  applyOlStart(startNum) {
+    const n = Math.max(0, Math.min(9999, parseInt(startNum, 10) || 1));
+    let body = (() => {
+      const e = this.nodeAtSel();
+      const b = e?.closest?.('#blocks .b-body[contenteditable="true"]');
+      return b && !['point', 'subhead'].includes(b.closest('.block')?.dataset.type) ? b : null;
+    })();
+    if (!body) body = this.ensureEditable();
+    if (!body) return;
+    const anchorEl = this.nodeAtSel();
+    const curOl = anchorEl?.closest?.('ol');
+    if (curOl && body.contains(curOl)) {
+      if (n === 1) curOl.removeAttribute('start'); else curOl.setAttribute('start', String(n));
+      body.dispatchEvent(new Event('input', { bubbles: true }));
+      this.syncUI();
+      return;
+    }
+    this.apply('ol');
+    const newOl = this.nodeAtSel()?.closest?.('ol') || body.querySelector('ol');
+    if (newOl && body.contains(newOl)) {
+      if (n === 1) newOl.removeAttribute('start'); else newOl.setAttribute('start', String(n));
+      body.dispatchEvent(new Event('input', { bubbles: true }));
+      this.syncUI();
+    }
+  },
+  openOlStartMenu(btn) {
+    $('.mk-menu')?.remove();
+    const sel = getSelection();
+    const savedRange = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    const curOl = this.nodeAtSel()?.closest?.('ol');
+    const curStart = curOl ? (parseInt(curOl.getAttribute('start'), 10) || 1) : 1;
+    const inp = el('input', { class: 'inp ol-start-inp', type: 'number', min: '0', max: '9999', value: String(curStart) });
+    const restore = () => {
+      if (!savedRange) return;
+      const b = (savedRange.startContainer.nodeType === 1 ? savedRange.startContainer : savedRange.startContainer.parentElement)?.closest?.('.b-body[contenteditable="true"]');
+      if (b) b.focus({ preventScroll: true });
+      const s = getSelection(); s.removeAllRanges(); s.addRange(savedRange);
+    };
+    const commit = val => {
+      box.remove();
+      restore();
+      this.applyOlStart(val);
+      if (typeof FloatBar !== 'undefined') FloatBar.paintState?.();
+    };
+    const box = el('div', { class: 'mk-menu ol-start-menu' },
+      el('div', { class: 'ol-start-lbl', text: 'Começar numeração em:' }),
+      el('div', { class: 'ol-start-row' },
+        inp,
+        el('button', { class: 'btn primary sm', text: 'Aplicar', onclick: () => commit(inp.value) }),
+        curStart !== 1 ? el('button', { class: 'btn sm', text: '1', title: 'Voltar ao padrão (1)', onclick: () => commit(1) }) : null));
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); commit(inp.value); }
+      else if (e.key === 'Escape') { e.preventDefault(); box.remove(); restore(); }
+    });
+    document.body.append(box);
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px';
+    box.style.top = (r.bottom + 4 + box.offsetHeight > innerHeight ? r.top - box.offsetHeight - 4 : r.bottom + 4) + 'px';
+    setTimeout(() => {
+      inp.focus(); inp.select();
+      const off = e => { if (!box.contains(e.target) && e.target !== btn) { box.remove(); document.removeEventListener('pointerdown', off, true); } };
+      document.addEventListener('pointerdown', off, true);
+    }, 0);
+  },
   syncUI() {
     const k = this.curKind();
     $('[data-cmd="insertUnorderedList"]')?.classList.toggle('on', k === 'ul');
@@ -3646,6 +3721,12 @@ const Checklist = {
   },
   init() {
     const rb = $('#rb-check'); if (rb) rb.onclick = () => this.apply('cl');
+    const ols = $('#rb-ol-start');
+    if (ols) {
+      ols.addEventListener('pointerdown', e => e.preventDefault());
+      ols.addEventListener('mousedown', e => e.preventDefault());
+      ols.onclick = () => this.openOlStartMenu(ols);
+    }
     const sync = debounce(() => this.syncUI(), 80);
     document.addEventListener('selectionchange', sync);
     document.addEventListener('pointerdown', e => {
@@ -4379,7 +4460,8 @@ const DocxWriter = {
           const cm = st.match(/(?:^|;)\s*color:\s*([^;]+)/); if (cm) { const hex = cssToHex(cm[1]); if (hex) nf.color = hex; }
           if (t === 'UL' || t === 'OL') {
             end(ind);
-            let k = 0; const cl = c.classList.contains('cl'), liInd = ind + 360;
+            let k = t === 'OL' ? ((parseInt(c.getAttribute('start'), 10) || 1) - 1) : 0;
+            const cl = c.classList.contains('cl'), liInd = ind + 360;
             const baseF = nf._clDone ? { ...nf, s: 0, color: nf._origColor, _clDone: 0 } : nf;
             for (const li of c.children) {
               if (li.tagName !== 'LI') continue;
@@ -8154,7 +8236,7 @@ const FloatBar = {
       ...this.HL.map(c => B('', 'Marca-texto', () => this.exec('hiliteColor', c, true), 'fb-sw').tap(x => x.style.background = c)),
       B('⌀', 'Tirar marca-texto', () => this.exec('hiliteColor', 'transparent', true), 'fb-sw none'), sep(),
       ...this.COL.map(c => B('A', 'Cor do texto', () => this.exec('foreColor', c, true), 'fb-col').tap(x => x.style.color = c)), sep(),
-      B('•', 'Lista com marcadores', () => { Checklist.apply('ul'); this.paintState(); }, 'st-ul'), B('1.', 'Lista numerada', () => { Checklist.apply('ol'); this.paintState(); }, 'st-ol'), B('☑', 'Checklist (Ctrl+Shift+L)', () => { Checklist.apply('cl'); this.paintState(); }, 'st-cl'),
+      B('•', 'Lista com marcadores', () => { Checklist.apply('ul'); this.paintState(); }, 'st-ul'), B('1.', 'Lista numerada', () => { Checklist.apply('ol'); this.paintState(); }, 'st-ol'), (() => { const b = B('▾', 'Começar numeração em…', () => Checklist.openOlStartMenu(b), 'fb-sub'); return b; })(), B('☑', 'Checklist (Ctrl+Shift+L)', () => { Checklist.apply('cl'); this.paintState(); }, 'st-cl'),
       B('⇤', 'Diminuir recuo (Shift+Tab)', () => indentSel(-1)), B('⇥', 'Aumentar recuo / subitem (Tab)', () => indentSel(1)),
       B('¹', 'Nota de rodapé no fim da seleção (Ctrl+Alt+N)', () => { const s = getSelection(); if (s.rangeCount) { const r = s.getRangeAt(0); r.collapse(false); s.removeAllRanges(); s.addRange(r); } this.hide(); Footnotes.insert(); }),
       B('⨯', 'Limpar formatação', () => this.exec('removeFormat')));
