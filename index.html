@@ -1126,6 +1126,27 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 
 
 
+/* 📅 calendário */
+.cal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cal-title{font-size:18px;min-width:170px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0}
+.cal-d{min-height:96px;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal-d.out{border:none}.cal-d.was{background:color-mix(in srgb,var(--line) 25%,transparent)}.cal-d.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cal-n{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.cal-d.today .cal-n span{background:var(--accent);color:#fff;border-radius:999px;padding:0 7px}
+.cal-add{border:none;background:none;color:var(--muted);cursor:pointer;font-size:14px;opacity:0;padding:0 4px}.cal-d:hover .cal-add,.cal-add:focus{opacity:1}@media(hover:none){.cal-add{opacity:.6}}
+.cal-chip{display:flex;align-items:center;gap:4px;width:100%;text-align:left;font-size:12px;line-height:1.25;padding:3px 6px;border-radius:6px;cursor:pointer;border:1px solid color-mix(in srgb,var(--pk,var(--accent)) 45%,transparent);background:color-mix(in srgb,var(--pk,var(--accent)) 16%,transparent);color:inherit;min-width:0}
+.cal-chip.past{background:transparent;opacity:.8}.cal-chip.past .cal-t::before{content:'✓ ';color:var(--muted)}.cal-chip.cur{outline:2px solid var(--accent)}
+.cal-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cal-ic{flex:none}
+.cal-chip.sample{display:inline-flex;width:auto;margin-right:6px;cursor:default}.cal-sum{margin-top:8px}.cal-leg{margin-top:4px}
+@media(max-width:700px){.cal-d{min-height:64px;padding:2px}.cal-chip{font-size:10px;padding:2px 3px}.cal-ic{display:none}}
+/* ✦ começar com IA */
+.ais .lbl{display:block;margin:10px 0 4px}.ais-idea{width:100%;resize:vertical}.ais-grid{display:grid;grid-template-columns:1fr 200px;gap:10px}
+.ais-kinds{display:flex;flex-wrap:wrap;gap:6px}.ais-kinds .chip.on{background:var(--pk,var(--accent));color:#fff;border-color:var(--pk,var(--accent))}
+.ais-sbox{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.ais-sbox summary{cursor:pointer}
+.ais-ser{max-height:28vh;overflow:auto;margin-top:6px}.ais-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:4px 2px;cursor:pointer}.ais-pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ais-item .pk-ic{color:var(--accent)}
+@media(max-width:600px){.ais-grid{grid-template-columns:1fr}}
+.modal.wide:has(.cal){width:min(1180px,100%)}.cal-head select.inp{width:auto;max-width:220px}
 </style>
 </head>
 <body>
@@ -1292,6 +1313,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
   <nav id="pages-pane">
     <div class="pane-head">
       <b id="pages-title"></b>
+      <button class="btn sm" id="page-cal" title="Calendário: pregadas e planejadas" onclick="Cal.open()">📅</button>
       <button class="btn sm primary" id="page-add" title="Nova ministração">＋ Página</button>
     </div>
     <input id="page-search" class="inp search" placeholder="Pesquisar em tudo…">
@@ -1354,7 +1376,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.81", "code": "fb2db8", "at": "08/12 15:44", "notes": [{"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}, {"v": "3.12.78", "d": "12/08/2026", "items": ["Chaves de IA e Voz no menu da nuvem (`☁`): adicionado o botão ✦ Chaves de IA e Voz direto dentro do painel da nuvem para facilitar o acesso às chaves do Claude, Gemini e ditado por voz.", "Barra de progresso no Backup do Google Drive: agora o painel de backup mostra em tempo real o andamento da compactação e do envio (porcentagem e tamanho enviado)."]}, {"v": "3.12.77", "d": "12/08/2026", "items": ["Ditado pelo próprio navegador (grátis e contínuo): agora você pode escolher 🎙 Voz do próprio navegador logo ao clicar em 🎙 Ditar — o SmartSower salva sua preferência e permite ditar continuamente em português sem precisar de chave ou créditos."]}, {"v": "3.12.76", "d": "12/08/2026", "items": ["Ditado por voz com Whisper (Inserir › 🎙 Ditar ou `Ctrl+Alt+D`): grave pelo microfone e insira o texto transcrito diretamente no cursor usando Whisper (aceita chave da Groq `gsk_…` gratuita ou OpenAI `sk-…`, configurável em *Configurações de IA* ou ao clicar no botão)."]}, {"v": "3.12.75", "d": "12/08/2026", "items": ["Sincronização de conclusão com o Google Tasks: quando você marca uma tarefa como concluída (ou reabre) direto no app Google Tasks, a marcação na página do SmartSower também é atualizada automaticamente ao voltar para a aba/página ou clicando em ↻ Tasks."]}, {"v": "3.12.74", "d": "12/08/2026", "items": ["Escolher entre Evento (Google Calendar) ou Tarefa (Google Tasks): ao criar um ⏰ Lembrete no texto, agora você pode escolher se quer salvar como 📅 Evento na Agenda (com horário e duração) ou ☑ Tarefa (Google Tasks) (com caixa de conclusão sincronizada também ao concluir no SmartSower)."]}, {"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}]};
+<script>window.SS_BUILD = {"version": "3.12.82", "code": "d7fd74", "at": "08/12 18:04", "notes": [{"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}, {"v": "3.12.78", "d": "12/08/2026", "items": ["Chaves de IA e Voz no menu da nuvem (`☁`): adicionado o botão ✦ Chaves de IA e Voz direto dentro do painel da nuvem para facilitar o acesso às chaves do Claude, Gemini e ditado por voz.", "Barra de progresso no Backup do Google Drive: agora o painel de backup mostra em tempo real o andamento da compactação e do envio (porcentagem e tamanho enviado)."]}, {"v": "3.12.77", "d": "12/08/2026", "items": ["Ditado pelo próprio navegador (grátis e contínuo): agora você pode escolher 🎙 Voz do próprio navegador logo ao clicar em 🎙 Ditar — o SmartSower salva sua preferência e permite ditar continuamente em português sem precisar de chave ou créditos."]}, {"v": "3.12.76", "d": "12/08/2026", "items": ["Ditado por voz com Whisper (Inserir › 🎙 Ditar ou `Ctrl+Alt+D`): grave pelo microfone e insira o texto transcrito diretamente no cursor usando Whisper (aceita chave da Groq `gsk_…` gratuita ou OpenAI `sk-…`, configurável em *Configurações de IA* ou ao clicar no botão)."]}, {"v": "3.12.75", "d": "12/08/2026", "items": ["Sincronização de conclusão com o Google Tasks: quando você marca uma tarefa como concluída (ou reabre) direto no app Google Tasks, a marcação na página do SmartSower também é atualizada automaticamente ao voltar para a aba/página ou clicando em ↻ Tasks."]}, {"v": "3.12.74", "d": "12/08/2026", "items": ["Escolher entre Evento (Google Calendar) ou Tarefa (Google Tasks): ao criar um ⏰ Lembrete no texto, agora você pode escolher se quer salvar como 📅 Evento na Agenda (com horário e duração) ou ☑ Tarefa (Google Tasks) (com caixa de conclusão sincronizada também ao concluir no SmartSower)."]}, {"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -8584,6 +8606,7 @@ const ViewTab = {
     P.append(
       g('Foco', rb('◎ Modo foco', 'Só a página: esconde barras, painéis e dados da página (Ctrl+Alt+F)', () => Focus.toggle(), 'focus'),
         rb('⤢ Tela cheia', 'Tela cheia do navegador, sem esconder nada do app', () => document.fullscreenElement ? document.exitFullscreen().catch(() => { }) : document.documentElement.requestFullscreen?.().catch(() => UI.toast('Este navegador não permite tela cheia aqui.')), 'fs')),
+      g('Planejar', rb('📅 Calendário', 'Mês a mês: o que foi pregado e o que está planejado (pela data do topo das páginas)', () => Cal.open())),
       g('Lado a lado', rb('◫ Tela dividida', 'Abrir outra página ao lado para consultar e trazer trechos', () => Split.toggle(), 'split'), rb('⇄ Outra página', 'Escolher qual página fica ao lado', () => Split.pick())),
       g('Largura', ...EditorView.WIDTHS.map(([id, ic, t]) => rb(ic + ' ' + { normal: 'Normal', wide: 'Ampla', full: 'Tela toda' }[id], t, () => EditorView.setWidth(id), 'w:' + id))),
       g('Letra', rb('A−', 'Diminuir (Ctrl+Alt+−)', () => EditorView.zoom(-0.1)), this.zv, rb('A+', 'Aumentar (Ctrl+Alt+=)', () => EditorView.zoom(0.1))),
@@ -9919,6 +9942,7 @@ const PageKinds = {
   addMenu(anchor) {
     $('.mk-menu')?.remove();
     const box = el('div', { class: 'mk-menu pk-menu' }, el('div', { class: 'muted small', style: { padding: '4px 10px' }, text: 'Nova página — o que vai ser?' }),
+      Notes.isNb(Book.nbOf(App.meta.currentSec)) ? null : el('button', { class: 'mk-item ais-item', onclick: () => { box.remove(); AIStart.open(); } }, el('span', { class: 'pk-ic', text: '✦' }), el('span', { class: 'mk-l', text: 'Começar com IA…' }), el('kbd', { text: 'tema, texto ou continuar série' })),
       ...this.forNb().map(([id, label, ic, color, hint]) => el('button', { class: 'mk-item', onclick: () => { box.remove(); try { localStorage.setItem('ss-last-kind', id); } catch (e) { } App.newSermon({ kind: id, duration: KIND_TIME[id][1], durSet: false }); } },
         el('span', { class: 'pk-ic', style: { color }, text: ic }), el('span', { class: 'mk-l', text: label }), el('kbd', { text: hint }))),
       el('button', { class: 'mk-item muted', onclick: () => { box.remove(); App.newSermon(); } }, el('span', { class: 'pk-ic', text: '▫' }), el('span', { class: 'mk-l', text: 'Sem tipo' }), el('kbd', { text: 'decido depois' })));
@@ -12257,6 +12281,161 @@ const Undo = {
     $('#rb-undo')?.addEventListener('click', () => this.undo());
     $('#rb-redo')?.addEventListener('click', () => this.redo());
     this.sync();
+  },
+};
+
+/* ===== 📅 Calendário de pregações + ✦ Começar uma página com IA ===== */
+
+/* ---------- Calendário: as páginas pela data do topo (passado = pregado, hoje em diante = planejado) ---------- */
+const Cal = {
+  ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; },
+  today() { return this.ymd(new Date()); },
+  pages() { return [...App.sermons.values()].filter(s => s.date && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && !Book.is(s)); },
+  open(month) {
+    const now = new Date(); let y = month?.y ?? now.getFullYear(), mo = month?.m ?? now.getMonth();
+    let nbF = this._nb || '', kF = this._k || '';
+    const grid = el('div', { class: 'cal-grid' }), title = el('b', { class: 'cal-title' }), sum = el('div', { class: 'cal-sum muted small' });
+    const nbs = App.meta.notebooks.filter(n => !Book.isNb(n));
+    const nbSel = el('select', { class: 'inp sm', title: 'Caderno' }, el('option', { value: '', text: '📓 Todos os cadernos' }), ...nbs.map(n => el('option', { value: n.id, text: n.name, selected: nbF === n.id })));
+    const kSel = el('select', { class: 'inp sm', title: 'Tipo de página' }, el('option', { value: '', text: '🏷 Todos os tipos' }), ...PAGE_KINDS.map(([id, l, ic]) => el('option', { value: id, text: ic + ' ' + l, selected: kF === id })));
+    nbSel.onchange = () => { nbF = this._nb = nbSel.value; paint(); }; kSel.onchange = () => { kF = this._k = kSel.value; paint(); };
+    const go = d => { mo += d; if (mo < 0) { mo = 11; y--; } if (mo > 11) { mo = 0; y++; } paint(); };
+    const chip = s => {
+      const k = PageKinds.get(PageKinds.of(s)), past = s.date < this.today();
+      return el('button', { class: 'cal-chip' + (past ? ' past' : ' plan') + (App.cur?.id === s.id ? ' cur' : ''), style: { '--pk': k?.[3] || 'var(--accent)' },
+        title: `${s.title || 'Sem título'}${s.passage ? ' — ' + s.passage : ''}\n${past ? '✓ Pregada/realizada' : '◷ Planejada'} · ${App.meta.notebooks.find(n => n.id === Book.nbOf(s.sec)?.id)?.name || ''}`,
+        onclick: () => { m.close(); App.open(s.id); } }, el('span', { class: 'cal-ic', text: k?.[2] || '▫' }), el('span', { class: 'cal-t', text: s.title || 'Sem título' }));
+    };
+    const addAt = (date, anchor) => {
+      $('.mk-menu')?.remove();
+      const box = el('div', { class: 'mk-menu' }, el('div', { class: 'muted small', style: { padding: '4px 10px' }, text: 'Planejar para ' + new Date(date + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }),
+        el('button', { class: 'mk-item', onclick: () => { box.remove(); m.close(); AIStart.open({ date }); } }, el('span', { class: 'pk-ic', text: '✦' }), el('span', { class: 'mk-l', text: 'Começar com IA…' })),
+        ...PageKinds.forNb().slice(0, 5).map(([id, label, ic, color]) => el('button', { class: 'mk-item', onclick: () => { box.remove(); m.close(); App.newSermon({ kind: id, date, duration: KIND_TIME[id]?.[1], durSet: false }); } }, el('span', { class: 'pk-ic', style: { color }, text: ic }), el('span', { class: 'mk-l', text: label + ' em branco' }))));
+      document.body.append(box); const r = anchor.getBoundingClientRect();
+      box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px'; box.style.top = Math.max(8, Math.min(r.bottom + 4, innerHeight - box.offsetHeight - 8)) + 'px';
+      setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+    };
+    const paint = () => {
+      const first = new Date(y, mo, 1), days = new Date(y, mo + 1, 0).getDate(), lead = first.getDay(), today = this.today();
+      title.textContent = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+      const by = new Map(), pref = `${y}-${String(mo + 1).padStart(2, '0')}-`;
+      let nPast = 0, nPlan = 0;
+      for (const s of this.pages()) {
+        if (!s.date.startsWith(pref)) continue;
+        if (nbF && Book.nbOf(s.sec)?.id !== nbF) continue;
+        if (kF && PageKinds.of(s) !== kF) continue;
+        (by.get(s.date) || by.set(s.date, []).get(s.date)).push(s);
+        s.date < today ? nPast++ : nPlan++;
+      }
+      grid.innerHTML = '';
+      const wk = [...Array(7)].map((_, i) => new Date(2026, 1, i + 1).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));   // 01/02/2026 = domingo
+      wk.forEach(w => grid.append(el('div', { class: 'cal-wd', text: w })));
+      for (let i = 0; i < lead; i++) grid.append(el('div', { class: 'cal-d out' }));
+      for (let d = 1; d <= days; d++) {
+        const date = pref + String(d).padStart(2, '0'), L = (by.get(date) || []).sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        const add = el('button', { class: 'cal-add', title: 'Planejar uma página para este dia', text: '＋', onclick: e => { e.stopPropagation(); addAt(date, e.currentTarget); } });
+        grid.append(el('div', { class: 'cal-d' + (date === today ? ' today' : '') + (date < today ? ' was' : '') }, el('div', { class: 'cal-n' }, el('span', { text: d }), add), ...L.slice(0, 4).map(chip), L.length > 4 ? el('div', { class: 'muted small', text: `+${L.length - 4}` }) : null));
+      }
+      sum.textContent = `${nPast} pregada(s)/realizada(s) · ${nPlan} planejada(s) neste mês` + (this.pages().length ? '' : ' — dica: preencha a Data no topo das páginas para elas aparecerem aqui.');
+    };
+    const head = el('div', { class: 'cal-head' },
+      el('button', { class: 'icon-btn', title: 'Mês anterior', text: '‹', onclick: () => go(-1) }), title, el('button', { class: 'icon-btn', title: 'Próximo mês', text: '›', onclick: () => go(1) }),
+      el('button', { class: 'btn sm', text: 'Hoje', onclick: () => { const n = new Date(); y = n.getFullYear(); mo = n.getMonth(); paint(); } }),
+      el('span', { class: 'pzp-sp', style: { flex: 1 } }), nbSel, kSel);
+    const legend = el('div', { class: 'cal-leg small muted' }, el('span', { class: 'cal-chip plan sample', text: '◷ planejada' }), el('span', { class: 'cal-chip past sample', text: '✓ pregada' }), ' · a data é a do topo da página · toque no ＋ de um dia para planejar');
+    const m = UI.modal({ title: '📅 Calendário de ministrações', wide: true, body: el('div', { class: 'cal' }, head, grid, sum, legend) });
+    m.el?.classList?.add('cal-modal');
+    paint();
+  },
+};
+
+/* ---------- ✦ Começar uma página com IA (tema/texto novo, ou continuar uma série) ---------- */
+const AIStart = {
+  sys(kind, series) {
+    const K = { sermao: 'um SERMÃO para o culto (uns 35–45 min)', devocional: 'um DEVOCIONAL curto (leitura de 3–5 min)', estudo: 'um ESTUDO BÍBLICO de ensino', celula: 'uma palavra para CÉLULA / pequeno grupo, com perguntas para conversa', insight: 'uma SEMENTE de mensagem (ideia curta)' }[kind] || 'uma ministração';
+    return `Você ajuda um pastor evangélico brasileiro a COMEÇAR ${K}. Escreva em português do Brasil, com linguagem pastoral, bíblica e acessível.
+Entregue um ESBOÇO pronto para ele desenvolver (não um sermão inteiro): tópicos claros e frases curtas, para ele preencher com a própria voz.
+Estrutura: introdução (gancho), ${kind === 'devocional' ? '2 a 3' : '3'} pontos principais com 2 a 4 tópicos cada, versículos de apoio, 1–2 ideias de ilustração, aplicação prática e conclusão/apelo${kind === 'celula' ? ', e perguntas para o grupo (como tópicos de "app")' : ''}.
+Use somente referências bíblicas reais e exatas; não escreva o texto dos versículos (o app busca na Bíblia do pastor).
+${series ? 'IMPORTANTE: é a CONTINUAÇÃO de uma série. Mantenha o estilo, o tom e o formato das mensagens anteriores, avance o tema sem repetir os pontos e os versículos já usados, e sugira um título no mesmo padrão.' : ''}
+Responda SOMENTE com JSON válido: {"title":"","passage":"","blocks":[{"type":"intro|point|sub|verse|illus|app|quote|concl|text","text":"","ref":""}],"why":"uma frase explicando a linha da mensagem"}
+- "point": só o enunciado do ponto; "sub": cada tópico de um ponto, logo depois dele; "verse": "ref" no formato "Jo 3:16" e "text" vazio.`;
+  },
+  context(pages) {
+    return pages.map((s, i) => {
+      const body = (s.blocks || []).filter(b => b.type !== 'ink' && b.type !== 'image' && b.type !== 'mind').map(b => (b.type === 'verse' ? '[' + (b.ref || '') + '] ' : (BLOCK_TYPES[b.type]?.label || '') + ': ') + htmlToText(b.html || '').slice(0, b.type === 'verse' ? 80 : 400)).join('\n');
+      return `### Mensagem ${i + 1}: ${s.title || 'Sem título'}${s.passage ? ' (' + s.passage + ')' : ''}${s.date ? ' — ' + s.date : ''}\n${body.slice(0, 3500)}`;
+    }).join('\n\n');
+  },
+  open(o = {}) {
+    const provs = ['claude', 'gemini'].filter(p => AI.has(p));
+    let prov = provs[0], res = null;
+    const forNb = PageKinds.forNb().filter(k => !NOTE_KINDS.includes(k[0]));
+    let kind = o.kind || (() => { try { return localStorage.getItem('ss-last-kind'); } catch (e) { return null; } })() || 'sermao';
+    if (!forNb.some(k => k[0] === kind)) kind = forNb[0]?.[0] || 'sermao';
+    const idea = el('textarea', { class: 'inp ais-idea', rows: 3, placeholder: 'Ex.: Quero pregar sobre ansiedade e confiança em Deus, para uma igreja que está passando por crise financeira…' });
+    const base = el('input', { class: 'inp', placeholder: 'Texto-base (opcional) — ex.: Fp 4:6-7' });
+    const date = el('input', { class: 'inp', type: 'date', value: o.date || '' });
+    const kinds = el('div', { class: 'ais-kinds' }, ...forNb.filter(k => !['projeto', 'outro'].includes(k[0])).map(([id, l, ic, color]) => el('button', { class: 'chip' + (id === kind ? ' on' : ''), style: { '--pk': color }, text: ic + ' ' + l, onclick: e => { kind = id; kinds.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.currentTarget)); } })));
+    /* continuar uma série: páginas de referência */
+    const picked = new Set(o.from || []);
+    const secPages = () => App.sectionSermons(App.meta.currentSec).filter(s => !Book.is(s) && s.blocks?.length).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updated || 0) - (a.updated || 0));
+    const serList = el('div', { class: 'ais-ser' });
+    const drawSer = () => {
+      serList.innerHTML = '';
+      const L = secPages().slice(0, 25);
+      if (!L.length) { serList.append(el('p', { class: 'muted small', text: 'Esta seção ainda não tem páginas para usar como referência.' })); return; }
+      L.forEach(s => serList.append(el('label', { class: 'ais-row' }, el('input', { type: 'checkbox', checked: picked.has(s.id), onchange: e => e.target.checked ? picked.add(s.id) : picked.delete(s.id) }),
+        el('span', { class: 'ais-pt', text: s.title || 'Sem título' }), el('span', { class: 'muted small', text: [s.passage, s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : ''].filter(Boolean).join(' · ') }))));
+    };
+    const serBox = el('details', { class: 'ais-sbox', open: picked.size > 0 }, el('summary', {}, el('b', { text: '↻ Continuar uma série' }), el('span', { class: 'muted small', text: ' — marque as mensagens/devocionais anteriores desta seção' })),
+      el('div', { class: 'row-btns' }, el('button', { class: 'btn sm', text: 'Marcar as 3 últimas', title: 'As 3 mais recentes do tipo escolhido (até hoje)', onclick: () => { picked.clear(); const t = Cal.today(), L = secPages().filter(s => !s.date || s.date <= t), same = L.filter(s => PageKinds.of(s) === kind); (same.length ? same : L).slice(0, 3).forEach(s => picked.add(s.id)); drawSer(); } }), el('button', { class: 'btn sm', text: 'Limpar', onclick: () => { picked.clear(); drawSer(); } })), serList);
+    drawSer();
+    const chips = el('div', { class: 'po-prov' }, el('span', { class: 'muted small', text: 'Gerar com:' }), ...provs.map(p => el('button', { class: 'chip' + (p === prov ? ' on' : ''), text: p === 'claude' ? 'Claude' : 'Gemini', onclick: e => { prov = p; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.currentTarget)); } })));
+    const status = el('div', { class: 'po-status muted small' }), prev = el('div', { class: 'po-prev' });
+    const go = el('button', { class: 'btn primary', text: '✦ Gerar esboço', disabled: !provs.length, onclick: async () => {
+      const series = [...picked].map(id => App.sermons.get(id)).filter(Boolean).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      if (!idea.value.trim() && !base.value.trim() && !series.length) { idea.focus(); return UI.toast('Escreva a ideia, um texto-base ou marque mensagens para continuar a série.'); }
+      go.disabled = true; prev.innerHTML = ''; status.innerHTML = ''; status.append(el('span', { class: 'spa-spin' }), ` Pensando no esboço com ${prov === 'claude' ? 'Claude' : 'Gemini'}… (uns 15–40 s)`);
+      const user = [series.length ? 'MENSAGENS ANTERIORES DA SÉRIE (em ordem):\n\n' + this.context(series) + '\n\n---\n' : '',
+        idea.value.trim() ? 'IDEIA DO PASTOR: ' + idea.value.trim() : series.length ? 'Escreva a PRÓXIMA mensagem desta série.' : '',
+        base.value.trim() ? '\nTEXTO-BASE: ' + base.value.trim() : '', '\nDevolva o JSON.'].join('');
+      try {
+        const out = await AI.ask(prov, this.sys(kind, series.length > 0), user, { maxTokens: 6000 });
+        res = AI.parseJSON(out); res.blocks = (res.blocks || []).filter(b => b && (b.text || b.ref)).map(b => ({ ...b, type: PhotoOutline.TYPES[b.type] ? b.type : 'text' }));
+        if (!res.blocks.length) throw new Error('a IA não devolveu um esboço — tente de novo');
+        if (base.value.trim() && !res.passage) res.passage = base.value.trim();
+        status.textContent = ''; drawPrev();
+      } catch (e) { status.textContent = '⚠ ' + e.message; }
+      go.disabled = false; go.textContent = '↻ Gerar outro';
+    } });
+    const keep = new Set();
+    const drawPrev = () => {
+      prev.innerHTML = ''; keep.clear(); res.blocks.forEach((_, i) => keep.add(i));
+      const t = el('input', { class: 'inp', value: res.title || '', placeholder: 'Título', oninput: e => res.title = e.target.value });
+      const p = el('input', { class: 'inp', value: res.passage || '', placeholder: 'Texto-base', oninput: e => res.passage = e.target.value });
+      prev.append(el('div', { class: 'po-h' }, el('b', { text: 'Esboço sugerido' }), el('span', { class: 'muted small', text: ' · desmarque o que não quiser; o resto você desenvolve no editor' })), el('div', { class: 'po-meta' }, t, p));
+      if (res.why) prev.append(el('p', { class: 'muted small', text: '💡 ' + res.why }));
+      const list = el('div', { class: 'po-list' });
+      res.blocks.forEach((b, i) => list.append(el('label', { class: 'po-row po-' + b.type }, el('input', { type: 'checkbox', checked: true, onchange: e => e.target.checked ? keep.add(i) : keep.delete(i) }),
+        el('span', { class: 'po-tag', text: PhotoOutline.TYPES[b.type] || 'Texto' }), el('span', { class: 'po-txt', text: b.type === 'verse' ? '📖 ' + (b.ref || b.text) : b.text }))));
+      prev.append(list, el('div', { class: 'row-btns' },
+        el('button', { class: 'btn primary', text: '＋ Criar a página', onclick: async () => {
+          const bl = await PhotoOutline.toBlocks(res, keep, []); m.close();
+          try { localStorage.setItem('ss-last-kind', kind); } catch (e) { }
+          App.newSermon({ title: res.title || 'Nova mensagem', passage: res.passage || '', blocks: bl, kind, date: date.value || undefined, duration: KIND_TIME[kind]?.[1], durSet: false });
+          UI.toast('✦ Página criada a partir do esboço. Agora é com você!');
+        } })));
+      prev.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const body = el('div', { class: 'po ais' },
+      provs.length ? null : el('p', { class: 'po-warn' }, 'Para gerar é preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => AI.settings(() => { m.close(); this.open(o); }) })),
+      el('label', { class: 'lbl', text: 'O que você quer ministrar?' }), idea,
+      el('div', { class: 'ais-grid' }, el('div', {}, el('label', { class: 'lbl', text: 'Texto-base' }), base), el('div', {}, el('label', { class: 'lbl', text: 'Data (aparece no calendário)' }), date)),
+      el('label', { class: 'lbl', text: 'Tipo' }), kinds, serBox,
+      el('div', { class: 'po-go' }, chips, go), status, prev);
+    const m = UI.modal({ title: '✦ Começar uma página com IA', body, wide: true });
+    setTimeout(() => idea.focus(), 50);
   },
 };
 
