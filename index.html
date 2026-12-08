@@ -1102,6 +1102,21 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 .ol-start-row{display:flex;align-items:center;gap:6px}
 .ol-start-inp{width:76px;text-align:center;font-variant-numeric:tabular-nums}
 
+/* ⏰ Lembrete no texto (Google Calendar) */
+.ss-rem{display:inline-flex;align-items:center;padding:1px 7px;margin:0 2px;border-radius:999px;font-size:.82em;font-weight:600;line-height:1.4;vertical-align:baseline;cursor:pointer;user-select:none;background:color-mix(in srgb,var(--c-app,#15803d) 14%,transparent);color:var(--c-app,#15803d);border:1px solid color-mix(in srgb,var(--c-app,#15803d) 35%,transparent);transition:transform .15s,box-shadow .15s}
+.ss-rem::before{content:attr(data-label)}
+.ss-rem.synced{background:color-mix(in srgb,#0f6cbd 14%,transparent);color:#0f6cbd;border-color:color-mix(in srgb,#0f6cbd 35%,transparent)}
+html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srgb,#6cb6ff 38%,transparent)}
+.ss-rem.done{opacity:.6;text-decoration:line-through}
+.ss-rem.flash{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent);transform:scale(1.04)}
+.rem-pop{display:flex;flex-direction:column;gap:8px}
+.rem-pop .row-btns{flex-wrap:wrap}
+.rem-row{display:grid;grid-template-columns:1fr minmax(86px,auto);gap:6px}
+.rem-setup{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.rem-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:18px}
+.rem-go{background:color-mix(in srgb,var(--c-app,#15803d) 14%,transparent);color:var(--c-app,#15803d);border-color:color-mix(in srgb,var(--c-app,#15803d) 30%,transparent)}
+
+
 </style>
 </head>
 <body>
@@ -1198,6 +1213,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
     </div>
     <div class="rgroup">
       <button class="rb" id="rb-bookmark" title="Marca no texto o ponto onde você parou de escrever (Ctrl+Alt+M)" onmousedown="event.preventDefault()" onclick="Bookmark.insert()">🔖 Parei aqui</button>
+      <button class="rb" id="rb-rem" title="Criar lembrete no texto e conectar ao Google Calendar (Ctrl+Alt+L)" onmousedown="event.preventDefault()" onclick="Reminders.insert()">⏰ Lembrete</button>
     </div>
     <span class="rhint">Insere logo abaixo do bloco onde está o cursor.</span>
   </div>
@@ -1324,7 +1340,7 @@ ul.cl>li.done::before{background-color:var(--cl-c,var(--accent));border-color:va
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.71", "code": "18a359", "at": "07/12 18:14", "notes": [{"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}, {"v": "3.12.60", "d": "12/05/2026", "items": ["Comparar duas traduções da Bíblia ao mesmo tempo: no painel da Bíblia, toque em ⇄ Comparar para abrir uma segunda versão junto com a principal — com visualização versículo a versículo ou ◫ Lado a lado em duas colunas."]}]};
+<script>window.SS_BUILD = {"version": "3.12.72", "code": "02a2a6", "at": "07/12 20:09", "notes": [{"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}, {"v": "3.12.61", "d": "12/05/2026", "items": ["Escolher qual tradução inserir/copiar ao comparar: na comparação de duas versões da Bíblia, agora você pode escolher se quer copiar ou inserir no sermão a 1ª versão, a 2ª versão ou Ambas."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2404,7 +2420,7 @@ const App = {
     Search.init();
     $('#page-select').onclick = () => { this.selMode = !this.selMode; this.sel = new Set(); this.renderPages(); };
     $('#toggle-nav').onclick = () => document.body.classList.toggle('nav-collapsed');
-    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
+    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['Reminders', () => Reminders.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
     this.safe('Updater', () => { Updater.checkSeen(); Updater.initPoll(); }); this.safe('versão', () => { const v = $('#app-ver'); if (v) { v.textContent = 'SmartSower ' + Updater.ver(); v.onclick = () => Updater.notes(); } const g = $('#app-guide'); if (g) g.onclick = () => Tour.start(); const dl = $('#app-dl'); if (dl) dl.onclick = () => { const base = 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest/download/'; UI.modal({ title: 'Baixar SmartSower (Windows e Android)', body: el('div', { class: 'bm' }, el('p', { class: 'muted', text: 'Baixe o instalador para o seu dispositivo (sempre na versão mais recente publicada):' }), ...[['Windows (PC / Surface Intel·AMD)', 'SmartSower-Setup-x64.exe', 'Baixar .exe (x64)'], ['Windows ARM (Surface Snapdragon)', 'SmartSower-Setup-arm64.exe', 'Baixar .exe (ARM64)'], ['Android (celular / tablet)', 'SmartSower-Android.apk', 'Baixar .apk']].map(([t, f, b]) => el('div', { class: 'bm-row' }, el('div', {}, el('b', { text: t }), el('div', { class: 'muted small', text: f })), el('a', { class: 'btn primary sm', href: base + f, target: '_blank', rel: 'noopener', text: b }))), el('p', { class: 'small', style: { marginTop: '10px' } }, el('a', { href: 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest', target: '_blank', rel: 'noopener', text: 'Ver página de downloads no GitHub →' }))) }); }; Tour.maybeStart(); });
     $('#editor').addEventListener('pointerdown', () => { if (window.innerWidth < 980) document.body.classList.add('nav-collapsed'); });
     if (window.innerWidth < 980) document.body.classList.add('nav-collapsed');
@@ -2740,7 +2756,7 @@ const App = {
     this.inkSurfaces.forEach(i => i.destroy()); this.inkSurfaces = [];
     const host = $('#blocks'); host.innerHTML = '';
     this.cur.blocks.forEach(b => host.append(this.blockEl(b)));
-    this.numberPoints(); Shared.afterBlocks(this.cur); Spell.repaint?.(); Bookmark.afterBlocks();
+    this.numberPoints(); Shared.afterBlocks(this.cur); Spell.repaint?.(); Bookmark.afterBlocks(); Reminders.afterBlocks();
   },
   numberPoints() { let n = 0; $$('#blocks .block').forEach(e => { if (e.dataset.type === 'point') e.querySelector('.b-tag').textContent = 'Ponto ' + (++n); }); },
   blockIndex(id) { return this.cur.blocks.findIndex(b => b.id === id); },
@@ -3098,10 +3114,14 @@ function sanitizeHTML(html, inlineOnly = false) {
       const isCl = !inlineOnly && c.tagName === 'UL' && c.classList.contains('cl');
       const isDone = !inlineOnly && c.tagName === 'LI' && c.classList.contains('done') && c.parentElement?.classList.contains('cl');
       const olStart = !inlineOnly && c.tagName === 'OL' ? parseInt(c.getAttribute('start'), 10) : NaN;
+      const remData = !inlineOnly && c.tagName === 'SPAN' && c.classList.contains('ss-rem')
+        ? ['id', 'title', 'at', 'dur', 'note', 'gcal', 'gurl', 'done', 'label'].reduce((o, k) => { const v = c.getAttribute('data-' + k); if (v != null) o[k] = v; return o; }, {})
+        : null;
       [...c.attributes].forEach(a => c.removeAttribute(a.name));
       if (isCl) c.className = 'cl';
       if (isDone) c.className = 'done';
       if (Number.isInteger(olStart) && olStart >= 0 && olStart !== 1) c.setAttribute('start', String(olStart));
+      if (remData) { c.className = 'ss-rem'; c.setAttribute('contenteditable', 'false'); Object.entries(remData).forEach(([k, v]) => c.setAttribute('data-' + k, v)); c.textContent = ''; }
       if (fnNote != null) { c.className = 'fn'; c.setAttribute('data-note', fnNote); c.setAttribute('contenteditable', 'false'); c.textContent = ''; }
       if (c.tagName === 'SPAN' || c.tagName === 'MARK') {
         if (color) {
@@ -8239,6 +8259,7 @@ const FloatBar = {
       B('•', 'Lista com marcadores', () => { Checklist.apply('ul'); this.paintState(); }, 'st-ul'), B('1.', 'Lista numerada', () => { Checklist.apply('ol'); this.paintState(); }, 'st-ol'), (() => { const b = B('▾', 'Começar numeração em…', () => Checklist.openOlStartMenu(b), 'fb-sub'); return b; })(), B('☑', 'Checklist (Ctrl+Shift+L)', () => { Checklist.apply('cl'); this.paintState(); }, 'st-cl'),
       B('⇤', 'Diminuir recuo (Shift+Tab)', () => indentSel(-1)), B('⇥', 'Aumentar recuo / subitem (Tab)', () => indentSel(1)),
       B('¹', 'Nota de rodapé no fim da seleção (Ctrl+Alt+N)', () => { const s = getSelection(); if (s.rangeCount) { const r = s.getRangeAt(0); r.collapse(false); s.removeAllRanges(); s.addRange(r); } this.hide(); Footnotes.insert(); }),
+      B('⏰', 'Criar lembrete no Google Calendar (Ctrl+Alt+L)', () => { this.hide(); Reminders.insert(); }),
       B('⨯', 'Limpar formatação', () => this.exec('removeFormat')));
     document.body.append(bar); return bar;
   },
@@ -8276,6 +8297,7 @@ const FloatBar = {
       has ? B('📖 Virar versículo', 'O trecho selecionado vira um bloco de versículo', () => { this.hide(); Verseify.toVerse(); }) : null,
       B(has ? '✂ Separar em bloco' : '✂ Dividir aqui', has ? 'O trecho selecionado vira um bloco próprio' : 'Divide o bloco em dois no ponto do cursor', () => { this.hide(); Verseify.split(); }),
       B('🔖 Parei aqui', 'Marca este ponto para continuar depois (Ctrl+Alt+M)', () => { this.hide(); Bookmark.insert(); }),
+      B('⏰ Lembrete', 'Cria um lembrete neste ponto e conecta ao Google Calendar (Ctrl+Alt+L)', () => { this.hide(); Reminders.insert(); }),
       B('Selecionar tudo', 'Seleciona o texto deste bloco', () => { const r = document.createRange(); r.selectNodeContents(body); s.removeAllRanges(); s.addRange(r); this.hide(); setTimeout(() => this.update(), 50); })));
     /* sem marca do app: pergunta ao corretor sobre a palavra clicada e põe as sugestões no topo do menu */
     const oneWord = !has || /^[\p{L}\p{M}'’-]+$/u.test(s.toString().trim());
@@ -10431,6 +10453,311 @@ const Bookmark = {
     document.addEventListener('input', e => { if (e.target.closest?.('#blocks') && this._had !== undefined) { const now = !!$('#blocks ' + this.SEL); if (now !== this._had) { this.paint(); App.renderPages(); } this._had = now; } }, true);
   },
   afterBlocks() { this._had = !!$('#blocks ' + this.SEL); this.paint(); },
+};
+
+/* ===== ⏰ Lembrete no texto conectado ao Google Calendar =====
+   Insere um <span class="ss-rem" contenteditable="false" data-label="…"></span>
+   vazio (o rótulo vem de ::before attr(data-label)), então não polui contagem
+   de palavras, corretor, tradução, PDF, Word, Pregar nem link de leitura.
+   Conecta direto à Google Calendar API v3 via GIS (mesmo Client ID do Drive). ===== */
+const Reminders = {
+  SEL: '.ss-rem',
+  SCOPE: 'https://www.googleapis.com/auth/calendar.events',
+  clientId() { return (window.SMARTSOWER_CONFIG || {}).googleClientId || localStorage.getItem('ss-gclient') || ''; },
+  st() { try { return JSON.parse(localStorage.getItem('ss-gcal') || '{}'); } catch (e) { return {}; } },
+  saveSt(p) { try { localStorage.setItem('ss-gcal', JSON.stringify({ ...this.st(), ...p })); } catch (e) { } },
+  defaultAt() {
+    const d = new Date(Date.now() + 86400000); d.setHours(9, 0, 0, 0);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  },
+  fmtAt(iso) {
+    if (!iso) return 'Sem data';
+    const d = new Date(iso); if (isNaN(d)) return iso;
+    return d.toLocaleString(DL(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  },
+  labelFor(m) {
+    const done = m.dataset.done === '1';
+    const ic = done ? '✓' : (m.dataset.gcal ? '📅' : '⏰');
+    const when = this.fmtAt(m.dataset.at);
+    const t = (m.dataset.title || '').trim();
+    const short = t.length > 26 ? t.slice(0, 25) + '…' : t;
+    return `${ic} ${when}${short ? ' · ' + short : ''}`;
+  },
+  refreshEl(m) {
+    m.dataset.label = this.labelFor(m);
+    m.classList.toggle('done', m.dataset.done === '1');
+    m.classList.toggle('synced', !!m.dataset.gcal);
+    m.title = (m.dataset.title || 'Lembrete') + (m.dataset.gcal ? ' (conectado ao Google Calendar)' : ' — clique para editar ou enviar ao Google Calendar');
+  },
+  make({ title = '', at = '', dur = '30', note = '' } = {}) {
+    const m = document.createElement('span');
+    m.className = 'ss-rem';
+    m.contentEditable = 'false';
+    m.dataset.id = 'rem-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    m.dataset.title = title;
+    m.dataset.at = at || this.defaultAt();
+    m.dataset.dur = String(dur || 30);
+    if (note) m.dataset.note = note;
+    this.refreshEl(m);
+    return m;
+  },
+  insert() {
+    const sel = getSelection(); if (!sel.rangeCount) return UI.toast('Clique no texto onde quer colocar o lembrete.');
+    const r = sel.getRangeAt(0);
+    const body = (r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement)?.closest('#blocks .b-body[contenteditable="true"]');
+    if (!body) return UI.toast('Clique dentro de um texto (não no título) e tente de novo.');
+    const wrap = body.closest('.block'), b = App.cur?.blocks.find(x => x.id === wrap?.dataset.id);
+    if (!b) return;
+    if (!Shared.canEdit(App.cur)) return UI.toast('Página somente leitura.');
+    const picked = !sel.isCollapsed ? sel.toString().replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+    const title = picked || App.cur?.title || 'Lembrete do SmartSower';
+    const m = this.make({ title });
+    const rr = r.cloneRange(); rr.collapse(false);
+    const sp = document.createTextNode(' ');
+    rr.insertNode(sp); rr.insertNode(m);
+    const c = document.createRange(); c.setStartAfter(sp); c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
+    b.html = body.innerHTML; App.touch(); this.paint();
+    this.pop(m, true);
+  },
+  sync(m) {
+    this.refreshEl(m);
+    const body = m.closest('.b-body'), wrap = m.closest('.block'), b = App.cur?.blocks.find(x => x.id === wrap?.dataset.id);
+    if (b && body) { b.html = body.innerHTML; App.touch(); }
+    this.paint();
+  },
+  remove(m) {
+    const body = m.closest('.b-body'), wrap = m.closest('.block'), n = m.nextSibling;
+    m.remove();
+    if (n?.nodeType === 3 && n.data === ' ') n.remove();
+    const b = App.cur?.blocks.find(x => x.id === wrap?.dataset.id);
+    if (b && body) { b.html = body.innerHTML; App.touch(); }
+    this.paint();
+  },
+  goTo(m) {
+    if (!m) return;
+    const body = m.closest('.b-body'); body?.focus({ preventScroll: true });
+    const r = document.createRange(); r.setStartBefore(m); r.collapse(true);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    const ed = $('#editor'), rc = m.getBoundingClientRect();
+    ed?.scrollBy({ top: rc.top - ed.getBoundingClientRect().top - ed.clientHeight / 3, behavior: 'smooth' });
+    m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600);
+  },
+  async token() {
+    if (this.tk && this.tkExp > Date.now() + 60000) return this.tk;
+    const cid = this.clientId();
+    if (!cid) throw new Error('Falta configurar o ID do cliente Google (OAuth Client ID).');
+    await DriveBackup.loadGIS();
+    return new Promise((ok, no) => {
+      const c = google.accounts.oauth2.initTokenClient({
+        client_id: cid,
+        scope: this.SCOPE,
+        callback: r => {
+          if (r.error) return no(new Error(r.error_description || r.error));
+          this.tk = r.access_token;
+          this.tkExp = Date.now() + (r.expires_in || 3600) * 1000;
+          this.saveSt({ granted: true });
+          ok(this.tk);
+        },
+        error_callback: e => no(new Error(e?.type === 'popup_closed' ? 'Janela do Google fechada.' : e?.message || 'O Google não liberou acesso ao Calendar.'))
+      });
+      c.requestAccessToken({ prompt: this.st().granted ? '' : 'consent' });
+    });
+  },
+  async api(path, opt = {}) {
+    const t = await this.token();
+    const r = await fetch('https://www.googleapis.com/calendar/v3/' + path, {
+      ...opt,
+      headers: { Authorization: 'Bearer ' + t, ...(opt.headers || {}) }
+    });
+    if (r.status === 401) { this.tk = null; throw new Error('Acesso ao Google Calendar expirou. Tente novamente.'); }
+    if (!r.ok) throw new Error('Google Calendar: ' + r.status + ' ' + (await r.text()).slice(0, 160));
+    return r.status === 204 ? null : r.json();
+  },
+  templateUrl(m) {
+    const start = new Date(m.dataset.at || this.defaultAt());
+    const dur = Math.max(5, parseInt(m.dataset.dur || '30', 10));
+    const end = new Date(start.getTime() + dur * 60000);
+    const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const details = [m.dataset.note || '', App.cur?.title ? 'Página no SmartSower: ' + App.cur.title : ''].filter(Boolean).join('\n\n');
+    const q = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: m.dataset.title || 'Lembrete do SmartSower',
+      dates: `${fmt(start)}/${fmt(end)}`,
+      details
+    });
+    return 'https://calendar.google.com/calendar/render?' + q.toString();
+  },
+  async syncToGCal(m) {
+    const start = new Date(m.dataset.at || this.defaultAt());
+    if (isNaN(start)) throw new Error('Informe uma data e hora válida.');
+    const dur = Math.max(5, parseInt(m.dataset.dur || '30', 10));
+    const end = new Date(start.getTime() + dur * 60000);
+    const desc = [m.dataset.note || '', App.cur?.title ? 'Página no SmartSower: ' + App.cur.title : ''].filter(Boolean).join('\n\n');
+    const payload = {
+      summary: (m.dataset.title || 'Lembrete do SmartSower').trim(),
+      description: desc,
+      start: { dateTime: start.toISOString() },
+      end: { dateTime: end.toISOString() },
+      reminders: { useDefault: true }
+    };
+    const evId = m.dataset.gcal;
+    const ev = evId
+      ? await this.api(`calendars/primary/events/${encodeURIComponent(evId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      : await this.api('calendars/primary/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (ev?.id) m.dataset.gcal = ev.id;
+    if (ev?.htmlLink) m.dataset.gurl = ev.htmlLink;
+    this.sync(m);
+    return ev;
+  },
+  async deleteFromGCal(m) {
+    const evId = m.dataset.gcal; if (!evId) return;
+    await this.api(`calendars/primary/events/${encodeURIComponent(evId)}`, { method: 'DELETE' });
+    delete m.dataset.gcal; delete m.dataset.gurl;
+    this.sync(m);
+  },
+  pop(m, isNew = false) {
+    this.close();
+    const titleInp = el('input', { class: 'inp', placeholder: 'Título do lembrete', value: m.dataset.title || '' });
+    const atInp = el('input', { class: 'inp', type: 'datetime-local', value: m.dataset.at || this.defaultAt() });
+    const durSel = el('select', { class: 'inp' }, ...[15, 30, 60, 120].map(v => el('option', { value: String(v), text: v < 60 ? `${v} min` : `${v / 60} h`, selected: String(v) === (m.dataset.dur || '30') })));
+    const noteInp = el('input', { class: 'inp', placeholder: 'Observação (opcional)', value: m.dataset.note || '' });
+    const saveFields = () => {
+      m.dataset.title = titleInp.value.trim();
+      m.dataset.at = atInp.value || this.defaultAt();
+      m.dataset.dur = durSel.value || '30';
+      if (noteInp.value.trim()) m.dataset.note = noteInp.value.trim(); else delete m.dataset.note;
+      this.sync(m);
+    };
+    [titleInp, atInp, durSel, noteInp].forEach(x => x.addEventListener('input', saveFields));
+    durSel.addEventListener('change', saveFields);
+
+    const statusBox = el('div', { class: 'rem-status' });
+    const setupBox = el('div', { class: 'rem-setup', hidden: true });
+    const cidInp = el('input', { class: 'inp', placeholder: '000000000000-xxxxxxxx.apps.googleusercontent.com', value: this.clientId() });
+    setupBox.append(
+      el('div', { class: 'muted small', text: 'Informe o OAuth Client ID do Google Cloud (o mesmo do Backup no Drive, com a Google Calendar API ativada):' }),
+      cidInp,
+      el('div', { class: 'row-btns' }, el('button', {
+        class: 'btn primary sm', text: 'Salvar ID e conectar', onclick: () => {
+          const v = cidInp.value.trim();
+          if (!/apps\.googleusercontent\.com$/.test(v)) return UI.toast('Esse não parece um Client ID do Google.');
+          localStorage.setItem('ss-gclient', v);
+          setupBox.hidden = true;
+          syncBtn.click();
+        }
+      })));
+
+    const syncBtn = el('button', {
+      class: 'btn primary sm',
+      text: m.dataset.gcal ? '🔄 Atualizar no Google Calendar' : '📅 Salvar no Google Calendar',
+      onclick: async () => {
+        saveFields();
+        if (!this.clientId()) { setupBox.hidden = false; cidInp.focus(); return; }
+        syncBtn.disabled = true; statusBox.textContent = 'Conectando ao Google Calendar…';
+        try {
+          await this.syncToGCal(m);
+          syncBtn.textContent = '🔄 Atualizar no Google Calendar';
+          statusBox.innerHTML = '';
+          statusBox.append(
+            el('span', { class: 'ok small', text: '✓ Salvo no Google Calendar ' }),
+            m.dataset.gurl ? el('a', { class: 'btn link sm', href: m.dataset.gurl, target: '_blank', rel: 'noopener', text: 'Abrir evento ↗' }) : null);
+          UI.toast('✓ Lembrete salvo no Google Calendar');
+        } catch (e) {
+          statusBox.innerHTML = '';
+          statusBox.append(el('span', { class: 'muted small', text: '⚠ ' + e.message }));
+        }
+        syncBtn.disabled = false;
+      }
+    });
+
+    if (m.dataset.gcal) {
+      statusBox.append(
+        el('span', { class: 'ok small', text: '✓ Conectado ao Google Calendar ' }),
+        m.dataset.gurl ? el('a', { class: 'btn link sm', href: m.dataset.gurl, target: '_blank', rel: 'noopener', text: 'Abrir ↗' }) : null);
+    }
+
+    const doneBtn = el('button', {
+      class: 'btn sm',
+      text: m.dataset.done === '1' ? '↺ Reabrir' : '✓ Concluir',
+      onclick: () => {
+        if (m.dataset.done === '1') delete m.dataset.done; else m.dataset.done = '1';
+        this.sync(m);
+        this.close();
+      }
+    });
+
+    const p = el('div', { class: 'bm-pop rem-pop' },
+      el('div', { class: 'bm-pop-h' },
+        el('b', { text: '⏰ Lembrete' }),
+        el('button', { class: 'btn link sm', text: 'Config. Google', title: 'Configurar Google Client ID', onclick: () => { setupBox.hidden = !setupBox.hidden; } })),
+      titleInp,
+      el('div', { class: 'rem-row' }, atInp, durSel),
+      noteInp,
+      setupBox,
+      statusBox,
+      el('div', { class: 'row-btns' },
+        syncBtn,
+        el('a', { class: 'btn sm', href: '#', text: '📅 Web', title: 'Abrir formulário no Google Agenda (sem API)', onclick: e => { e.preventDefault(); saveFields(); window.open(this.templateUrl(m), '_blank', 'noopener'); } }),
+        doneBtn,
+        el('button', {
+          class: 'btn sm danger', text: 'Remover', title: 'Remove o lembrete do texto', onclick: async () => {
+            if (m.dataset.gcal && this.clientId()) { try { await this.deleteFromGCal(m); } catch (e) { } }
+            this.close(); this.remove(m); UI.toast('Lembrete removido');
+          }
+        })));
+
+    document.body.append(p); this._p = p;
+    const r = m.getBoundingClientRect(), W = Math.min(370, innerWidth - 16);
+    p.style.width = W + 'px';
+    p.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.left - 20)) + 'px';
+    const h = p.offsetHeight;
+    p.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+    if (isNew) setTimeout(() => { titleInp.focus(); titleInp.select(); }, 0);
+    setTimeout(() => {
+      const off = e => { if (!p.contains(e.target) && !e.target.closest?.(this.SEL)) this.close(); };
+      document.addEventListener('pointerdown', off, true);
+      this._off = off;
+    }, 0);
+  },
+  close() {
+    this._p?.remove(); this._p = null;
+    if (this._off) document.removeEventListener('pointerdown', this._off, true);
+    this._off = null;
+  },
+  paint() {
+    const host = $('#blocks'); if (!host || !App.cur) return;
+    host.parentElement?.querySelectorAll('.rem-bar').forEach(x => x.remove());
+    const ms = [...host.querySelectorAll(this.SEL)];
+    ms.forEach(m => this.refreshEl(m));
+    const pending = ms.filter(m => m.dataset.done !== '1');
+    if (!pending.length) return;
+    let i = 0;
+    const first = pending[0];
+    const go = el('button', {
+      class: 'btn sm rem-go',
+      text: pending.length > 1 ? `⏰ ${pending.length} lembretes · ${this.fmtAt(first.dataset.at)}` : `⏰ Lembrete: ${this.fmtAt(first.dataset.at)}`,
+      onclick: () => { const cur = pending[i % pending.length]; i++; this.goTo(cur); this.pop(cur); }
+    });
+    const bar = el('div', { class: 'bm-bar rem-bar' }, go, first.dataset.title ? el('span', { class: 'muted small bm-n', text: first.dataset.title }) : null);
+    const bmBar = host.previousElementSibling?.classList?.contains('bm-bar') ? host.previousElementSibling : null;
+    if (bmBar) bmBar.after(bar); else host.before(bar);
+  },
+  init() {
+    document.addEventListener('click', e => { const m = e.target.closest?.('#blocks ' + this.SEL); if (m) { e.preventDefault(); e.stopPropagation(); this.pop(m); } }, true);
+    document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); this.insert(); } });
+    document.addEventListener('input', e => {
+      if (e.target.closest?.('#blocks') && this._had !== undefined) {
+        const now = $('#blocks ' + this.SEL)?.length || document.querySelectorAll('#blocks ' + this.SEL).length;
+        if (now !== this._had) this.paint();
+        this._had = now;
+      }
+    }, true);
+  },
+  afterBlocks() {
+    this._had = document.querySelectorAll('#blocks ' + this.SEL).length;
+    this.paint();
+  }
 };
 
 /* ===== 🧠 Bloco Mapa mental =====
