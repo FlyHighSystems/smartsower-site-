@@ -1117,6 +1117,14 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 .rem-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:18px}
 .rem-go{background:color-mix(in srgb,var(--c-app,#15803d) 14%,transparent);color:var(--c-app,#15803d);border-color:color-mix(in srgb,var(--c-app,#15803d) 30%,transparent)}
 
+/* 🎙 Ditado por voz (Whisper) */
+.dic-pill{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}
+.dic-dot{width:10px;height:10px;border-radius:50%;background:#dc2626;animation:dic-pulse 1s infinite}
+@keyframes dic-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.dic-tm{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.dic-set{display:flex;flex-direction:column;gap:10px}
+
+
 
 </style>
 </head>
@@ -1215,6 +1223,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
     <div class="rgroup">
       <button class="rb" id="rb-bookmark" title="Marca no texto o ponto onde você parou de escrever (Ctrl+Alt+M)" onmousedown="event.preventDefault()" onclick="Bookmark.insert()">🔖 Parei aqui</button>
       <button class="rb" id="rb-rem" title="Criar lembrete no texto e conectar ao Google Calendar (Ctrl+Alt+L)" onmousedown="event.preventDefault()" onclick="Reminders.insert()">⏰ Lembrete</button>
+      <button class="rb" id="rb-dictate" title="Ditar texto por voz com Whisper (Ctrl+Alt+D)" onmousedown="event.preventDefault()" onclick="Dictate.toggle()">🎙 Ditar</button>
     </div>
     <span class="rhint">Insere logo abaixo do bloco onde está o cursor.</span>
   </div>
@@ -1341,7 +1350,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.75", "code": "6a5675", "at": "08/12 09:36", "notes": [{"v": "3.12.75", "d": "12/08/2026", "items": ["Sincronização de conclusão com o Google Tasks: quando você marca uma tarefa como concluída (ou reabre) direto no app Google Tasks, a marcação na página do SmartSower também é atualizada automaticamente ao voltar para a aba/página ou clicando em ↻ Tasks."]}, {"v": "3.12.74", "d": "12/08/2026", "items": ["Escolher entre Evento (Google Calendar) ou Tarefa (Google Tasks): ao criar um ⏰ Lembrete no texto, agora você pode escolher se quer salvar como 📅 Evento na Agenda (com horário e duração) ou ☑ Tarefa (Google Tasks) (com caixa de conclusão sincronizada também ao concluir no SmartSower)."]}, {"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}]};
+<script>window.SS_BUILD = {"version": "3.12.76", "code": "eec057", "at": "08/12 11:31", "notes": [{"v": "3.12.76", "d": "12/08/2026", "items": ["Ditado por voz com Whisper (Inserir › 🎙 Ditar ou `Ctrl+Alt+D`): grave pelo microfone e insira o texto transcrito diretamente no cursor usando Whisper (aceita chave da Groq `gsk_…` gratuita ou OpenAI `sk-…`, configurável em *Configurações de IA* ou ao clicar no botão)."]}, {"v": "3.12.75", "d": "12/08/2026", "items": ["Sincronização de conclusão com o Google Tasks: quando você marca uma tarefa como concluída (ou reabre) direto no app Google Tasks, a marcação na página do SmartSower também é atualizada automaticamente ao voltar para a aba/página ou clicando em ↻ Tasks."]}, {"v": "3.12.74", "d": "12/08/2026", "items": ["Escolher entre Evento (Google Calendar) ou Tarefa (Google Tasks): ao criar um ⏰ Lembrete no texto, agora você pode escolher se quer salvar como 📅 Evento na Agenda (com horário e duração) ou ☑ Tarefa (Google Tasks) (com caixa de conclusão sincronizada também ao concluir no SmartSower)."]}, {"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2421,7 +2430,7 @@ const App = {
     Search.init();
     $('#page-select').onclick = () => { this.selMode = !this.selMode; this.sel = new Set(); this.renderPages(); };
     $('#toggle-nav').onclick = () => document.body.classList.toggle('nav-collapsed');
-    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['Reminders', () => Reminders.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
+    for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['Reminders', () => Reminders.init()], ['Dictate', () => Dictate.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
     this.safe('Updater', () => { Updater.checkSeen(); Updater.initPoll(); }); this.safe('versão', () => { const v = $('#app-ver'); if (v) { v.textContent = 'SmartSower ' + Updater.ver(); v.onclick = () => Updater.notes(); } const g = $('#app-guide'); if (g) g.onclick = () => Tour.start(); const dl = $('#app-dl'); if (dl) dl.onclick = () => { const base = 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest/download/'; UI.modal({ title: 'Baixar SmartSower (Windows e Android)', body: el('div', { class: 'bm' }, el('p', { class: 'muted', text: 'Baixe o instalador para o seu dispositivo (sempre na versão mais recente publicada):' }), ...[['Windows (PC / Surface Intel·AMD)', 'SmartSower-Setup-x64.exe', 'Baixar .exe (x64)'], ['Windows ARM (Surface Snapdragon)', 'SmartSower-Setup-arm64.exe', 'Baixar .exe (ARM64)'], ['Android (celular / tablet)', 'SmartSower-Android.apk', 'Baixar .apk']].map(([t, f, b]) => el('div', { class: 'bm-row' }, el('div', {}, el('b', { text: t }), el('div', { class: 'muted small', text: f })), el('a', { class: 'btn primary sm', href: base + f, target: '_blank', rel: 'noopener', text: b }))), el('p', { class: 'small', style: { marginTop: '10px' } }, el('a', { href: 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest', target: '_blank', rel: 'noopener', text: 'Ver página de downloads no GitHub →' }))) }); }; Tour.maybeStart(); });
     $('#editor').addEventListener('pointerdown', () => { if (window.innerWidth < 980) document.body.classList.add('nav-collapsed'); });
     if (window.innerWidth < 980) document.body.classList.add('nav-collapsed');
@@ -6518,7 +6527,7 @@ const Authorship = {
 const AI = {
   cfg() {
     let c = {}; try { c = JSON.parse(localStorage.getItem('ss-ai') || '{}'); } catch (e) { }
-    return { anthropicKey: c.anthropicKey || '', geminiKey: c.geminiKey || '', claudeModel: c.claudeModel || 'claude-sonnet-5-5', geminiModel: c.geminiModel || 'gemini-flash-latest', church: c.church ?? 'Igreja evangélica; cultos de domingo e células; público misto (membros e visitantes).', syncKeys: c.syncKeys !== false, at: c.at || 0, imageModel: c.imageModel || '', hordeKey: c.hordeKey || '', pollKey: c.pollKey || '' };
+    return { anthropicKey: c.anthropicKey || '', geminiKey: c.geminiKey || '', whisperKey: c.whisperKey || '', claudeModel: c.claudeModel || 'claude-sonnet-5-5', geminiModel: c.geminiModel || 'gemini-flash-latest', church: c.church ?? 'Igreja evangélica; cultos de domingo e células; público misto (membros e visitantes).', syncKeys: c.syncKeys !== false, at: c.at || 0, imageModel: c.imageModel || '', hordeKey: c.hordeKey || '', pollKey: c.pollKey || '' };
   },
   /* fromCloud: veio de outro aparelho (mantém o horário original e não reenvia) */
   save(c, { fromCloud = false } = {}) {
@@ -6529,12 +6538,12 @@ const AI = {
   /* O que vai para a conta: com as chaves (padrão) ou só modelos e contexto */
   cloudPayload() {
     const c = this.cfg(); if (!c.at) return null;
-    return c.syncKeys ? c : { ...c, anthropicKey: '', geminiKey: '', hordeKey: '', pollKey: '' };
+    return c.syncKeys ? c : { ...c, anthropicKey: '', geminiKey: '', whisperKey: '', hordeKey: '', pollKey: '' };
   },
   fromCloud(r) {
     if (!r || !r.at || r.at <= this.cfg().at) return false;
     const loc = this.cfg();
-    this.save(r.syncKeys === false ? { ...r, anthropicKey: loc.anthropicKey, geminiKey: loc.geminiKey, hordeKey: loc.hordeKey, pollKey: loc.pollKey } : r, { fromCloud: true });
+    this.save(r.syncKeys === false ? { ...r, anthropicKey: loc.anthropicKey, geminiKey: loc.geminiKey, whisperKey: loc.whisperKey, hordeKey: loc.hordeKey, pollKey: loc.pollKey } : r, { fromCloud: true });
     return true;
   },
   has(p) { const c = this.cfg(); return p === 'claude' ? !!c.anthropicKey : p === 'gemini' ? !!c.geminiKey : !!(c.anthropicKey || c.geminiKey); },
@@ -6644,21 +6653,23 @@ const AI = {
     const c = this.cfg();
     const ak = el('input', { class: 'inp', type: 'password', placeholder: 'sk-ant-…', value: c.anthropicKey, autocomplete: 'off' });
     const gk = el('input', { class: 'inp', type: 'password', placeholder: 'AQ.… ou AIza…', value: c.geminiKey, autocomplete: 'off' });
+    const wk = el('input', { class: 'inp', type: 'password', placeholder: 'gsk_… (Groq grátis) ou sk-… (OpenAI)', value: c.whisperKey, autocomplete: 'off' });
     /* Campo de chave com mostrar/ocultar e trocar (limpa e foca para colar a nova) */
     const keyRow = inp => el('div', { class: 'key-row', style: { display: 'flex', gap: '6px', alignItems: 'center' } }, inp,
       el('button', { class: 'btn sm', type: 'button', title: 'Mostrar/ocultar', text: '👁', onclick: () => { inp.type = inp.type === 'password' ? 'text' : 'password'; } }),
       el('button', { class: 'btn sm', type: 'button', title: 'Apagar e colar uma nova', text: 'Trocar', onclick: () => { inp.value = ''; inp.type = 'text'; inp.focus(); } }));
-    ak.style.flex = gk.style.flex = '1';
+    ak.style.flex = gk.style.flex = wk.style.flex = '1';
     const cm = el('input', { class: 'inp', value: c.claudeModel }), gm = el('input', { class: 'inp', value: c.geminiModel }), im = el('input', { class: 'inp', value: c.imageModel, placeholder: 'automático (Nano Banana 2 → Nano Banana)' }), hk = el('input', { class: 'inp', type: 'password', value: c.hordeKey, placeholder: 'opcional — sem chave usa a anônima (fila mais lenta)', autocomplete: 'off' }), pk = el('input', { class: 'inp', type: 'password', value: c.pollKey, placeholder: 'opcional — pk_… (sem chave: ~1 imagem a cada 15 s)', autocomplete: 'off' });
     pk.style.flex = hk.style.flex = '1';
     const ch = el('textarea', { class: 'inp', rows: 2 }); ch.value = c.church;
     const sk = el('input', { type: 'checkbox', checked: c.syncKeys });
     const out = el('p', { class: 'small' });
-    const val = () => ({ anthropicKey: ak.value.trim(), geminiKey: gk.value.trim(), claudeModel: cm.value.trim() || 'claude-sonnet-5-5', geminiModel: gm.value.trim() || 'gemini-flash-latest', church: ch.value.trim(), syncKeys: sk.checked, imageModel: im.value.trim(), hordeKey: hk.value.trim(), pollKey: pk.value.trim() });
+    const val = () => ({ anthropicKey: ak.value.trim(), geminiKey: gk.value.trim(), whisperKey: wk.value.trim(), claudeModel: cm.value.trim() || 'claude-sonnet-5-5', geminiModel: gm.value.trim() || 'gemini-flash-latest', church: ch.value.trim(), syncKeys: sk.checked, imageModel: im.value.trim(), hordeKey: hk.value.trim(), pollKey: pk.value.trim() });
     const body = el('div', { class: 'ai-set' },
       el('p', { class: 'muted', html: 'As chamadas vão direto daqui para a Anthropic e o Google. Cada análise custa centavos (cobrança na sua conta de cada serviço). Você pode usar só uma das duas.' }),
       el('label', { class: 'lbl', text: 'Chave da API do Claude (console.anthropic.com › API Keys)' }), keyRow(ak),
       el('label', { class: 'lbl', text: 'Chave da API do Gemini (aistudio.google.com › Get API key)' }), keyRow(gk),
+      el('label', { class: 'lbl', text: 'Chave do Whisper para Ditado por Voz (Groq gsk_… grátis ou OpenAI sk-…)' }), keyRow(wk),
       el('h4', { class: 'ai-sec', text: '🖼 Imagens do telão (opcionais — melhoram a fila e os limites)' }),
       el('label', { class: 'lbl', text: 'Chave do Pollinations (grátis em enter.pollinations.ai — use a publicável pk_…)' }), keyRow(pk),
       el('label', { class: 'lbl', text: 'Chave do AI Horde (grátis em aihorde.net/register — dá prioridade na fila)' }), keyRow(hk),
@@ -8261,6 +8272,7 @@ const FloatBar = {
       B('⇤', 'Diminuir recuo (Shift+Tab)', () => indentSel(-1)), B('⇥', 'Aumentar recuo / subitem (Tab)', () => indentSel(1)),
       B('¹', 'Nota de rodapé no fim da seleção (Ctrl+Alt+N)', () => { const s = getSelection(); if (s.rangeCount) { const r = s.getRangeAt(0); r.collapse(false); s.removeAllRanges(); s.addRange(r); } this.hide(); Footnotes.insert(); }),
       B('⏰', 'Criar lembrete no Google Calendar (Ctrl+Alt+L)', () => { this.hide(); Reminders.insert(); }),
+      B('🎙', 'Ditar texto com Whisper (Ctrl+Alt+D)', () => { this.hide(); Dictate.toggle(); }),
       B('⨯', 'Limpar formatação', () => this.exec('removeFormat')));
     document.body.append(bar); return bar;
   },
@@ -10883,6 +10895,209 @@ const Reminders = {
     this._had = document.querySelectorAll('#blocks ' + this.SEL).length;
     this.paint();
     if (document.querySelector('#blocks ' + this.SEL + '[data-gtask]')) this.pullTasks(true);
+  }
+};
+
+/* ===== 🎙 Ditado por voz com Whisper (OpenAI / Groq) direto no editor =====
+   Grava pelo microfone do navegador, envia direto para a API Whisper
+   (OpenAI whisper-1 ou Groq whisper-large-v3-turbo se a chave começar com gsk_)
+   e insere o texto transcrito exatamente no ponto do cursor. ===== */
+const Dictate = {
+  rec: null,
+  chunks: [],
+  stream: null,
+  timer: null,
+  t0: 0,
+  savedRange: null,
+  savedBody: null,
+  key() { return AI.cfg().whisperKey || ''; },
+  captureCaret() {
+    const sel = getSelection();
+    if (sel.rangeCount) {
+      const r = sel.getRangeAt(0);
+      const body = (r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement)?.closest('#blocks .b-body[contenteditable="true"]');
+      if (body) { this.savedRange = r.cloneRange(); this.savedBody = body; return; }
+    }
+    const foc = App.focusId && $(`#blocks .block[data-id="${App.focusId}"] .b-body[contenteditable="true"]`);
+    if (foc) { this.savedBody = foc; this.savedRange = null; }
+  },
+  insertText(txt) {
+    txt = String(txt || '').trim();
+    if (!txt) return UI.toast('Nenhuma fala detectada.');
+    let body = this.savedBody?.isConnected ? this.savedBody : null;
+    if (!body) {
+      const sel = getSelection();
+      if (sel.rangeCount) {
+        const r = sel.getRangeAt(0);
+        body = (r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement)?.closest('#blocks .b-body[contenteditable="true"]');
+      }
+    }
+    if (!body) body = Checklist.ensureEditable?.();
+    if (!body) return UI.toast('Clique dentro de um bloco de texto para ditar.');
+    if (!Shared.canEdit(App.cur)) return UI.toast('Página somente leitura.');
+    body.focus({ preventScroll: true });
+    const sel = getSelection();
+    if (this.savedRange && body.contains(this.savedRange.startContainer)) {
+      sel.removeAllRanges();
+      sel.addRange(this.savedRange);
+    } else if (!sel.rangeCount || !body.contains(sel.anchorNode)) {
+      placeCaretEnd(body);
+    }
+    const r = sel.getRangeAt(0);
+    // Adiciona espaço antes se o caractere anterior não for espaço nem quebra
+    let prefix = '';
+    try {
+      const pre = document.createRange();
+      pre.selectNodeContents(body);
+      pre.setEnd(r.startContainer, r.startOffset);
+      const before = pre.toString();
+      if (before && !/[\s\n(\["“'‘]$/.test(before)) prefix = ' ';
+    } catch (e) { }
+    document.execCommand('insertText', false, prefix + txt);
+    this.savedRange = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    this.savedBody = body;
+    body.dispatchEvent(new Event('input', { bubbles: true }));
+    UI.toast('✓ Texto ditado inserido');
+  },
+  async transcribe(blob) {
+    const k = this.key();
+    if (!k) throw new Error('Configure a chave do Whisper (OpenAI ou Groq).');
+    const isGroq = k.startsWith('gsk_');
+    const url = isGroq ? 'https://api.groq.com/openai/v1/audio/transcriptions' : 'https://api.openai.com/v1/audio/transcriptions';
+    const model = isGroq ? 'whisper-large-v3-turbo' : 'whisper-1';
+    const ext = /mp4|m4a/i.test(blob.type) ? 'm4a' : /ogg/i.test(blob.type) ? 'ogg' : 'webm';
+    const fd = new FormData();
+    fd.append('file', blob, `ditado.${ext}`);
+    fd.append('model', model);
+    fd.append('language', 'pt');
+    const r = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + k }, body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((isGroq ? 'Groq Whisper: ' : 'OpenAI Whisper: ') + (j.error?.message || ('erro ' + r.status)));
+    return j.text || '';
+  },
+  paintBtn(on) {
+    const b = $('#rb-dictate');
+    if (b) { b.classList.toggle('on', !!on); b.textContent = on ? '⏹ Parar ditado' : '🎙 Ditar'; }
+  },
+  showPill() {
+    this.hidePill();
+    const tm = el('span', { class: 'dic-tm', text: '0:00' });
+    const st = el('span', { class: 'dic-st', text: 'Ouvindo…' });
+    const stop = el('button', { class: 'btn primary sm', text: '⏹ Inserir', onclick: () => this.stop() });
+    const cancel = el('button', { class: 'btn sm', text: '✕', title: 'Cancelar gravação', onclick: () => this.cancel() });
+    const p = el('div', { class: 'dic-pill', role: 'status' }, el('span', { class: 'dic-dot' }), st, tm, stop, cancel);
+    document.body.append(p);
+    this._pill = p; this._tm = tm; this._st = st; this._stopBtn = stop;
+    this.t0 = Date.now();
+    this.timer = setInterval(() => {
+      const s = Math.floor((Date.now() - this.t0) / 1000);
+      tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }, 500);
+  },
+  hidePill() {
+    clearInterval(this.timer); this.timer = null;
+    this._pill?.remove(); this._pill = null;
+  },
+  cleanupStream() {
+    try { this.stream?.getTracks().forEach(t => t.stop()); } catch (e) { }
+    this.stream = null; this.rec = null;
+    this.paintBtn(false);
+  },
+  cancel() {
+    this._cancelled = true;
+    try { if (this.rec && this.rec.state !== 'inactive') this.rec.stop(); } catch (e) { }
+    this.cleanupStream();
+    this.hidePill();
+    UI.toast('Ditado cancelado');
+  },
+  async stop() {
+    if (!this.rec || this.rec.state === 'inactive') return;
+    this._cancelled = false;
+    if (this._st) this._st.textContent = 'Transcrevendo…';
+    if (this._stopBtn) this._stopBtn.disabled = true;
+    clearInterval(this.timer);
+    this.rec.stop();
+  },
+  openSetup() {
+    const c = AI.cfg();
+    const inp = el('input', { class: 'inp', type: 'password', placeholder: 'gsk_… (Groq grátis) ou sk-… (OpenAI)', value: c.whisperKey || '', autocomplete: 'off' });
+    const body = el('div', { class: 'dic-set' },
+      el('p', { class: 'muted', html: 'Para ditar com alta precisão usando <b>Whisper</b>, cole sua chave da <b>OpenAI</b> (<code>sk-…</code>) ou da <b>Groq</b> (<code>gsk_…</code>, gratuita e muito rápida).' }),
+      inp,
+      el('p', { class: 'muted small', html: 'Onde pegar: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> (grátis) ou <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>. A chave fica salva só na sua conta/aparelho.' }),
+      el('div', { class: 'row-btns' },
+        el('button', {
+          class: 'btn primary', text: 'Salvar e começar a ditar', onclick: () => {
+            const k = inp.value.trim();
+            if (!k) return UI.toast('Cole a chave do Whisper (gsk_… ou sk-…)');
+            AI.save({ ...AI.cfg(), whisperKey: k });
+            m.close();
+            this.start();
+          }
+        }),
+        (window.SpeechRecognition || window.webkitSpeechRecognition)
+          ? el('button', { class: 'btn', text: 'Usar voz do navegador (sem chave)', onclick: () => { m.close(); this.startBrowser(); } })
+          : null));
+    const m = UI.modal({ title: '🎙 Ditado por voz (Whisper)', body });
+    setTimeout(() => inp.focus(), 50);
+  },
+  startBrowser() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return UI.toast('Este navegador não suporta ditado sem chave Whisper.');
+    this.captureCaret();
+    const sr = new SR();
+    sr.lang = 'pt-BR'; sr.interimResults = false; sr.continuous = false;
+    this.paintBtn(true);
+    sr.onresult = e => {
+      const txt = [...e.results].map(r => r[0]?.transcript || '').join(' ').trim();
+      if (txt) this.insertText(txt);
+    };
+    sr.onerror = e => UI.toast('Ditado: ' + (e.error || 'não consegui ouvir'));
+    sr.onend = () => this.paintBtn(false);
+    sr.start();
+    UI.toast('🎙 Pode falar…');
+  },
+  async start() {
+    this.captureCaret();
+    if (!this.key()) return this.openSetup();
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return UI.toast('Microfone não disponível neste navegador.');
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      return UI.toast('Permita o uso do microfone para ditar.');
+    }
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+    this.chunks = [];
+    this.rec = new MediaRecorder(this.stream, mime ? { mimeType: mime } : undefined);
+    this.rec.ondataavailable = e => { if (e.data && e.data.size > 0) this.chunks.push(e.data); };
+    this.rec.onstop = async () => {
+      const blob = new Blob(this.chunks, { type: this.rec?.mimeType || 'audio/webm' });
+      this.cleanupStream();
+      if (this._cancelled) return;
+      try {
+        const text = await this.transcribe(blob);
+        this.hidePill();
+        this.insertText(text);
+      } catch (e) {
+        this.hidePill();
+        UI.toast('⚠ ' + e.message);
+      }
+    };
+    this.rec.start();
+    this.paintBtn(true);
+    this.showPill();
+  },
+  toggle() {
+    if (this.rec && this.rec.state === 'recording') return this.stop();
+    return this.start();
+  },
+  init() {
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.altKey && (e.key === 'd' || e.key === 'D')) {
+        e.preventDefault();
+        this.toggle();
+      }
+    });
   }
 };
 
