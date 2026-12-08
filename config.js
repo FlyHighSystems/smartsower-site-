@@ -2,5 +2,6 @@
 // a proteção dos dados vem das regras de segurança (RLS) criadas pelo supabase.sql.
 window.SMARTSOWER_CONFIG = {
   supabaseUrl: 'https://mkwtbmfjiowxmenzgkzl.supabase.co',
-  supabaseAnonKey: 'sb_publishable_hAYHwNehQ6r3PCNL6-EBUw_i0JRtE-l'   // chave pública (publishable)
+  supabaseAnonKey: 'sb_publishable_hAYHwNehQ6r3PCNL6-EBUw_i0JRtE-l',   // chave pública (publishable)
+  googleClientId: '905584229458-7ui0cc7ohrc73ggqrpu9likt6c977nal.apps.googleusercontent.com'
 };
