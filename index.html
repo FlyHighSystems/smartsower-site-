@@ -1110,6 +1110,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 .ss-rem.done{opacity:.6;text-decoration:line-through}
 .ss-rem.flash{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent);transform:scale(1.04)}
 .rem-pop{display:flex;flex-direction:column;gap:8px}
+.rem-kind{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .rem-pop .row-btns{flex-wrap:wrap}
 .rem-row{display:grid;grid-template-columns:1fr minmax(86px,auto);gap:6px}
 .rem-setup{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
@@ -1340,7 +1341,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.73", "code": "02a2a6", "at": "07/12 23:18", "notes": [{"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}, {"v": "3.12.62", "d": "12/05/2026", "items": ["Arrastar blocos com mouse ou toque: segure o ícone ⋮⋮ (ou o rótulo do bloco, como `PONTO 1` / `TEXTO`) e arraste qualquer bloco direto para a posição desejada, com rolagem automática ao chegar nas bordas.", "Correção ao colar listas de fora: marcadores colados de outros apps/sites não escapam mais para fora da borda do bloco."]}]};
+<script>window.SS_BUILD = {"version": "3.12.74", "code": "88fe8d", "at": "08/12 09:27", "notes": [{"v": "3.12.74", "d": "12/08/2026", "items": ["Escolher entre Evento (Google Calendar) ou Tarefa (Google Tasks): ao criar um ⏰ Lembrete no texto, agora você pode escolher se quer salvar como 📅 Evento na Agenda (com horário e duração) ou ☑ Tarefa (Google Tasks) (com caixa de conclusão sincronizada também ao concluir no SmartSower)."]}, {"v": "3.12.73", "d": "12/07/2026", "items": ["Google Calendar e Drive pré-configurados: o ID do aplicativo Google foi salvo na configuração padrão para que toda a equipe possa usar os lembretes no Google Calendar e o backup no Google Drive sem precisar preencher manualmente."]}, {"v": "3.12.72", "d": "12/07/2026", "items": ["Lembretes no texto conectados ao Google Calendar: em Inserir › ⏰ Lembrete (ou `Ctrl+Alt+L`, na barra flutuante e no menu de contexto), marque qualquer trecho ou ponto do texto com data/hora e salve direto no seu Google Calendar via API (usando seu Google Client ID, com opção de atualizar/remover evento e também atalho web)."]}, {"v": "3.12.71", "d": "12/07/2026", "items": ["Lista numerada a partir de qualquer número: ao lado de 1. Lista (na barra superior e na barra flutuante), clique em ▾ para escolher em qual número a numeração deve começar (por exemplo, começar do `6`), mantendo a numeração correta também na exportação para Word e PDF."]}, {"v": "3.12.70", "d": "12/07/2026", "items": ["Painel de uso da equipe (aba Equipe › 📊 Uso da equipe): administradores agora podem ver quantidades agregadas do que cada membro criou (sermões, livros, devocionais, estudos, notas, cadernos e atividade dos últimos 7/30 dias) com gráfico de barras empilhadas e tabela detalhada, preservando 100% a privacidade dos textos e títulos."]}, {"v": "3.12.69", "d": "12/07/2026", "items": ["Botão flutuante `+` divide o bloco no cursor: ao usar o + flutuante no meio de um bloco de texto, o bloco agora é dividido exatamente onde o cursor está e o novo bloco (Ponto, Versículo, etc.) entra logo ali no meio."]}, {"v": "3.12.68", "d": "12/05/2026", "items": ["Janela flutuante (pop-out) para a Bíblia: toque no ícone ⧉ no cabeçalho da Bíblia para destacá-la em uma janela maior e independente (arrastável para outro monitor ou redimensionável) mantendo comparação, busca, cópia e inserção direta no sermão; toque em ↙ para encaixar de volta."]}, {"v": "3.12.67", "d": "12/05/2026", "items": ["Exportar várias páginas ou o caderno todo para PDF ou Word (`.docx`):"]}, {"v": "3.12.66", "d": "12/05/2026", "items": ["Importar Word (`.docx`) ou PDF para uma página: na guia Inserir › 📄 Word / PDF (e em ⇪ Importar), agora você pode trazer arquivos `.docx` ou `.pdf` mantendo títulos, negrito, itálico, listas, realces e imagens direto para a página atual ou em uma nova página."]}, {"v": "3.12.65", "d": "12/05/2026", "items": ["Ajustar largura da coluna fixa de cadernos: corrigida a alça lateral de redimensionamento da coluna Cadernos (que sumia ao fixar ou trocar de caderno), agora permitindo arrastar até 480 px para mostrar nomes longos completos."]}, {"v": "3.12.64", "d": "12/05/2026", "items": ["Pesquisar por tag (marcação): na aba Pesquisar, agora há o filtro Todas as tags para listar páginas com qualquer tag ou com uma marcação específica (ex.: `❗ Importante`, `⭐ Especial`, `📚 Para o livro`…), mostrando prévia dos blocos marcados e rolando direto até o bloco ao abrir."]}, {"v": "3.12.63", "d": "12/05/2026", "items": ["Download dos instaladores direto no rodapé: adicionado ⬇ Apps ao lado de ❓ Guia e da versão, com links diretos e públicos sempre atualizados para Windows (x64), Windows ARM (Surface) e Android (.apk)."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3115,7 +3116,7 @@ function sanitizeHTML(html, inlineOnly = false) {
       const isDone = !inlineOnly && c.tagName === 'LI' && c.classList.contains('done') && c.parentElement?.classList.contains('cl');
       const olStart = !inlineOnly && c.tagName === 'OL' ? parseInt(c.getAttribute('start'), 10) : NaN;
       const remData = !inlineOnly && c.tagName === 'SPAN' && c.classList.contains('ss-rem')
-        ? ['id', 'title', 'at', 'dur', 'note', 'gcal', 'gurl', 'done', 'label'].reduce((o, k) => { const v = c.getAttribute('data-' + k); if (v != null) o[k] = v; return o; }, {})
+        ? ['id', 'kind', 'title', 'at', 'dur', 'note', 'gcal', 'gtask', 'gurl', 'done', 'label'].reduce((o, k) => { const v = c.getAttribute('data-' + k); if (v != null) o[k] = v; return o; }, {})
         : null;
       [...c.attributes].forEach(a => c.removeAttribute(a.name));
       if (isCl) c.className = 'cl';
@@ -10455,31 +10456,39 @@ const Bookmark = {
   afterBlocks() { this._had = !!$('#blocks ' + this.SEL); this.paint(); },
 };
 
-/* ===== ⏰ Lembrete no texto conectado ao Google Calendar =====
+/* ===== ⏰ Lembrete no texto conectado ao Google Calendar / Google Tasks =====
    Insere um <span class="ss-rem" contenteditable="false" data-label="…"></span>
    vazio (o rótulo vem de ::before attr(data-label)), então não polui contagem
    de palavras, corretor, tradução, PDF, Word, Pregar nem link de leitura.
-   Conecta direto à Google Calendar API v3 via GIS (mesmo Client ID do Drive). ===== */
+   Permite escolher entre Evento (Google Calendar API v3) ou Tarefa (Google Tasks API v1). ===== */
 const Reminders = {
   SEL: '.ss-rem',
-  SCOPE: 'https://www.googleapis.com/auth/calendar.events',
+  SCOPE_CAL: 'https://www.googleapis.com/auth/calendar.events',
+  SCOPE_TASK: 'https://www.googleapis.com/auth/tasks',
   clientId() { return (window.SMARTSOWER_CONFIG || {}).googleClientId || localStorage.getItem('ss-gclient') || ''; },
   st() { try { return JSON.parse(localStorage.getItem('ss-gcal') || '{}'); } catch (e) { return {}; } },
   saveSt(p) { try { localStorage.setItem('ss-gcal', JSON.stringify({ ...this.st(), ...p })); } catch (e) { } },
-  defaultAt() {
+  defaultAt(kind = 'event') {
     const d = new Date(Date.now() + 86400000); d.setHours(9, 0, 0, 0);
     const pad = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    return kind === 'task' ? day : `${day}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   },
-  fmtAt(iso) {
+  fmtAt(iso, kind = 'event') {
     if (!iso) return 'Sem data';
+    if (kind === 'task' || /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      const d = new Date(iso.slice(0, 10) + 'T12:00:00');
+      return isNaN(d) ? iso : d.toLocaleDateString(DL(), { day: '2-digit', month: '2-digit' });
+    }
     const d = new Date(iso); if (isNaN(d)) return iso;
     return d.toLocaleString(DL(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   },
   labelFor(m) {
+    const kind = m.dataset.kind || 'event';
     const done = m.dataset.done === '1';
-    const ic = done ? '✓' : (m.dataset.gcal ? '📅' : '⏰');
-    const when = this.fmtAt(m.dataset.at);
+    const synced = !!(m.dataset.gcal || m.dataset.gtask);
+    const ic = done ? '✓' : (synced ? (kind === 'task' ? '☑' : '📅') : (kind === 'task' ? '☐' : '⏰'));
+    const when = this.fmtAt(m.dataset.at, kind);
     const t = (m.dataset.title || '').trim();
     const short = t.length > 26 ? t.slice(0, 25) + '…' : t;
     return `${ic} ${when}${short ? ' · ' + short : ''}`;
@@ -10487,16 +10496,19 @@ const Reminders = {
   refreshEl(m) {
     m.dataset.label = this.labelFor(m);
     m.classList.toggle('done', m.dataset.done === '1');
-    m.classList.toggle('synced', !!m.dataset.gcal);
-    m.title = (m.dataset.title || 'Lembrete') + (m.dataset.gcal ? ' (conectado ao Google Calendar)' : ' — clique para editar ou enviar ao Google Calendar');
+    m.classList.toggle('synced', !!(m.dataset.gcal || m.dataset.gtask));
+    const kindLbl = (m.dataset.kind || 'event') === 'task' ? 'Google Tasks' : 'Google Calendar';
+    m.title = (m.dataset.title || 'Lembrete') + ((m.dataset.gcal || m.dataset.gtask) ? ` (conectado ao ${kindLbl})` : ` — clique para editar ou enviar ao ${kindLbl}`);
   },
-  make({ title = '', at = '', dur = '30', note = '' } = {}) {
+  make({ kind = '', title = '', at = '', dur = '30', note = '' } = {}) {
+    const k = kind || this.st().lastKind || 'event';
     const m = document.createElement('span');
     m.className = 'ss-rem';
     m.contentEditable = 'false';
     m.dataset.id = 'rem-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    m.dataset.kind = k;
     m.dataset.title = title;
-    m.dataset.at = at || this.defaultAt();
+    m.dataset.at = at || this.defaultAt(k);
     m.dataset.dur = String(dur || 30);
     if (note) m.dataset.note = note;
     this.refreshEl(m);
@@ -10543,39 +10555,42 @@ const Reminders = {
     ed?.scrollBy({ top: rc.top - ed.getBoundingClientRect().top - ed.clientHeight / 3, behavior: 'smooth' });
     m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600);
   },
-  async token() {
-    if (this.tk && this.tkExp > Date.now() + 60000) return this.tk;
+  async token(scope = this.SCOPE_CAL) {
+    this._tks ||= {};
+    const cur = this._tks[scope];
+    if (cur && cur.exp > Date.now() + 60000) return cur.tk;
     const cid = this.clientId();
     if (!cid) throw new Error('Falta configurar o ID do cliente Google (OAuth Client ID).');
     await DriveBackup.loadGIS();
+    const grantedKey = scope === this.SCOPE_TASK ? 'grantedTask' : 'granted';
     return new Promise((ok, no) => {
       const c = google.accounts.oauth2.initTokenClient({
         client_id: cid,
-        scope: this.SCOPE,
+        scope,
         callback: r => {
           if (r.error) return no(new Error(r.error_description || r.error));
-          this.tk = r.access_token;
-          this.tkExp = Date.now() + (r.expires_in || 3600) * 1000;
-          this.saveSt({ granted: true });
-          ok(this.tk);
+          this._tks[scope] = { tk: r.access_token, exp: Date.now() + (r.expires_in || 3600) * 1000 };
+          this.saveSt({ [grantedKey]: true });
+          ok(r.access_token);
         },
-        error_callback: e => no(new Error(e?.type === 'popup_closed' ? 'Janela do Google fechada.' : e?.message || 'O Google não liberou acesso ao Calendar.'))
+        error_callback: e => no(new Error(e?.type === 'popup_closed' ? 'Janela do Google fechada.' : e?.message || 'O Google não liberou o acesso.'))
       });
-      c.requestAccessToken({ prompt: this.st().granted ? '' : 'consent' });
+      c.requestAccessToken({ prompt: this.st()[grantedKey] ? '' : 'consent' });
     });
   },
-  async api(path, opt = {}) {
-    const t = await this.token();
-    const r = await fetch('https://www.googleapis.com/calendar/v3/' + path, {
+  async api(url, opt = {}, scope = this.SCOPE_CAL) {
+    const t = await this.token(scope);
+    const full = url.startsWith('http') ? url : 'https://www.googleapis.com/calendar/v3/' + url;
+    const r = await fetch(full, {
       ...opt,
       headers: { Authorization: 'Bearer ' + t, ...(opt.headers || {}) }
     });
-    if (r.status === 401) { this.tk = null; throw new Error('Acesso ao Google Calendar expirou. Tente novamente.'); }
-    if (!r.ok) throw new Error('Google Calendar: ' + r.status + ' ' + (await r.text()).slice(0, 160));
+    if (r.status === 401) { if (this._tks) delete this._tks[scope]; throw new Error('Acesso ao Google expirou. Tente novamente.'); }
+    if (!r.ok) throw new Error('Google: ' + r.status + ' ' + (await r.text()).slice(0, 160));
     return r.status === 204 ? null : r.json();
   },
   templateUrl(m) {
-    const start = new Date(m.dataset.at || this.defaultAt());
+    const start = new Date(m.dataset.at || this.defaultAt('event'));
     const dur = Math.max(5, parseInt(m.dataset.dur || '30', 10));
     const end = new Date(start.getTime() + dur * 60000);
     const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -10589,7 +10604,7 @@ const Reminders = {
     return 'https://calendar.google.com/calendar/render?' + q.toString();
   },
   async syncToGCal(m) {
-    const start = new Date(m.dataset.at || this.defaultAt());
+    const start = new Date(m.dataset.at || this.defaultAt('event'));
     if (isNaN(start)) throw new Error('Informe uma data e hora válida.');
     const dur = Math.max(5, parseInt(m.dataset.dur || '30', 10));
     const end = new Date(start.getTime() + dur * 60000);
@@ -10610,33 +10625,64 @@ const Reminders = {
     this.sync(m);
     return ev;
   },
-  async deleteFromGCal(m) {
-    const evId = m.dataset.gcal; if (!evId) return;
-    await this.api(`calendars/primary/events/${encodeURIComponent(evId)}`, { method: 'DELETE' });
-    delete m.dataset.gcal; delete m.dataset.gurl;
+  async syncToGTask(m) {
+    const day = (m.dataset.at || this.defaultAt('task')).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error('Informe uma data válida.');
+    const notes = [m.dataset.note || '', App.cur?.title ? 'Página no SmartSower: ' + App.cur.title : ''].filter(Boolean).join('\n\n');
+    const payload = {
+      title: (m.dataset.title || 'Tarefa do SmartSower').trim(),
+      notes,
+      due: `${day}T00:00:00.000Z`,
+      status: m.dataset.done === '1' ? 'completed' : 'needsAction'
+    };
+    const tId = m.dataset.gtask;
+    const base = 'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks';
+    const tk = tId
+      ? await this.api(`${base}/${encodeURIComponent(tId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, this.SCOPE_TASK)
+      : await this.api(base, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, this.SCOPE_TASK);
+    if (tk?.id) m.dataset.gtask = tk.id;
+    if (tk?.webViewLink) m.dataset.gurl = tk.webViewLink;
+    this.sync(m);
+    return tk;
+  },
+  async deleteRemote(m) {
+    if (m.dataset.gcal) {
+      await this.api(`calendars/primary/events/${encodeURIComponent(m.dataset.gcal)}`, { method: 'DELETE' }, this.SCOPE_CAL);
+      delete m.dataset.gcal;
+    }
+    if (m.dataset.gtask) {
+      await this.api(`https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(m.dataset.gtask)}`, { method: 'DELETE' }, this.SCOPE_TASK);
+      delete m.dataset.gtask;
+    }
+    delete m.dataset.gurl;
     this.sync(m);
   },
   pop(m, isNew = false) {
     this.close();
+    let kind = m.dataset.kind || 'event';
+    const kindSel = el('div', { class: 'rem-kind' },
+      el('button', { class: 'btn sm' + (kind === 'event' ? ' primary' : ''), 'data-k': 'event', text: '📅 Evento na Agenda' }),
+      el('button', { class: 'btn sm' + (kind === 'task' ? ' primary' : ''), 'data-k': 'task', text: '☑ Tarefa (Tasks)' }));
     const titleInp = el('input', { class: 'inp', placeholder: 'Título do lembrete', value: m.dataset.title || '' });
-    const atInp = el('input', { class: 'inp', type: 'datetime-local', value: m.dataset.at || this.defaultAt() });
+    const atInp = el('input', { class: 'inp', type: kind === 'task' ? 'date' : 'datetime-local', value: kind === 'task' ? (m.dataset.at || '').slice(0, 10) || this.defaultAt('task') : (m.dataset.at && m.dataset.at.length > 10 ? m.dataset.at : this.defaultAt('event')) });
     const durSel = el('select', { class: 'inp' }, ...[15, 30, 60, 120].map(v => el('option', { value: String(v), text: v < 60 ? `${v} min` : `${v / 60} h`, selected: String(v) === (m.dataset.dur || '30') })));
+    durSel.hidden = kind === 'task';
     const noteInp = el('input', { class: 'inp', placeholder: 'Observação (opcional)', value: m.dataset.note || '' });
+
     const saveFields = () => {
+      m.dataset.kind = kind;
       m.dataset.title = titleInp.value.trim();
-      m.dataset.at = atInp.value || this.defaultAt();
+      m.dataset.at = atInp.value || this.defaultAt(kind);
       m.dataset.dur = durSel.value || '30';
       if (noteInp.value.trim()) m.dataset.note = noteInp.value.trim(); else delete m.dataset.note;
       this.sync(m);
     };
-    [titleInp, atInp, durSel, noteInp].forEach(x => x.addEventListener('input', saveFields));
-    durSel.addEventListener('change', saveFields);
 
     const statusBox = el('div', { class: 'rem-status' });
     const setupBox = el('div', { class: 'rem-setup', hidden: true });
     const cidInp = el('input', { class: 'inp', placeholder: '000000000000-xxxxxxxx.apps.googleusercontent.com', value: this.clientId() });
     setupBox.append(
-      el('div', { class: 'muted small', text: 'Informe o OAuth Client ID do Google Cloud (o mesmo do Backup no Drive, com a Google Calendar API ativada):' }),
+      el('div', { class: 'muted small', text: 'Informe o OAuth Client ID do Google Cloud (com Google Calendar API e/ou Google Tasks API ativadas):' }),
       cidInp,
       el('div', { class: 'row-btns' }, el('button', {
         class: 'btn primary sm', text: 'Salvar ID e conectar', onclick: () => {
@@ -10648,21 +10694,27 @@ const Reminders = {
         }
       })));
 
+    const syncBtnText = () => {
+      if (kind === 'task') return m.dataset.gtask ? '🔄 Atualizar Tarefa' : '☑ Salvar no Google Tasks';
+      return m.dataset.gcal ? '🔄 Atualizar no Google Calendar' : '📅 Salvar no Google Calendar';
+    };
+    const webLink = el('a', { class: 'btn sm', href: '#', text: '📅 Web', title: 'Abrir formulário no Google Agenda (sem API)', hidden: kind === 'task', onclick: e => { e.preventDefault(); saveFields(); window.open(this.templateUrl(m), '_blank', 'noopener'); } });
+
     const syncBtn = el('button', {
       class: 'btn primary sm',
-      text: m.dataset.gcal ? '🔄 Atualizar no Google Calendar' : '📅 Salvar no Google Calendar',
+      text: syncBtnText(),
       onclick: async () => {
         saveFields();
         if (!this.clientId()) { setupBox.hidden = false; cidInp.focus(); return; }
-        syncBtn.disabled = true; statusBox.textContent = 'Conectando ao Google Calendar…';
+        syncBtn.disabled = true; statusBox.textContent = kind === 'task' ? 'Salvando tarefa no Google…' : 'Conectando ao Google Calendar…';
         try {
-          await this.syncToGCal(m);
-          syncBtn.textContent = '🔄 Atualizar no Google Calendar';
+          if (kind === 'task') await this.syncToGTask(m); else await this.syncToGCal(m);
+          syncBtn.textContent = syncBtnText();
           statusBox.innerHTML = '';
           statusBox.append(
-            el('span', { class: 'ok small', text: '✓ Salvo no Google Calendar ' }),
-            m.dataset.gurl ? el('a', { class: 'btn link sm', href: m.dataset.gurl, target: '_blank', rel: 'noopener', text: 'Abrir evento ↗' }) : null);
-          UI.toast('✓ Lembrete salvo no Google Calendar');
+            el('span', { class: 'ok small', text: kind === 'task' ? '✓ Tarefa salva no Google Tasks ' : '✓ Salvo no Google Calendar ' }),
+            m.dataset.gurl ? el('a', { class: 'btn link sm', href: m.dataset.gurl, target: '_blank', rel: 'noopener', text: 'Abrir ↗' }) : null);
+          UI.toast(kind === 'task' ? '✓ Tarefa salva no Google Tasks' : '✓ Lembrete salvo no Google Calendar');
         } catch (e) {
           statusBox.innerHTML = '';
           statusBox.append(el('span', { class: 'muted small', text: '⚠ ' + e.message }));
@@ -10671,18 +10723,35 @@ const Reminders = {
       }
     });
 
-    if (m.dataset.gcal) {
+    kindSel.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      kind = btn.dataset.k;
+      this.saveSt({ lastKind: kind });
+      kindSel.querySelectorAll('button').forEach(x => x.classList.toggle('primary', x === btn));
+      const curDay = (atInp.value || '').slice(0, 10);
+      atInp.type = kind === 'task' ? 'date' : 'datetime-local';
+      atInp.value = kind === 'task' ? (curDay || this.defaultAt('task')) : (curDay ? `${curDay}T09:00` : this.defaultAt('event'));
+      durSel.hidden = kind === 'task';
+      webLink.hidden = kind === 'task';
+      syncBtn.textContent = syncBtnText();
+      saveFields();
+    });
+
+    [titleInp, atInp, durSel, noteInp].forEach(x => x.addEventListener('input', saveFields));
+    durSel.addEventListener('change', saveFields);
+
+    if ((kind === 'task' && m.dataset.gtask) || (kind === 'event' && m.dataset.gcal)) {
       statusBox.append(
-        el('span', { class: 'ok small', text: '✓ Conectado ao Google Calendar ' }),
+        el('span', { class: 'ok small', text: kind === 'task' ? '✓ Conectado ao Google Tasks ' : '✓ Conectado ao Google Calendar ' }),
         m.dataset.gurl ? el('a', { class: 'btn link sm', href: m.dataset.gurl, target: '_blank', rel: 'noopener', text: 'Abrir ↗' }) : null);
     }
 
     const doneBtn = el('button', {
       class: 'btn sm',
       text: m.dataset.done === '1' ? '↺ Reabrir' : '✓ Concluir',
-      onclick: () => {
+      onclick: async () => {
         if (m.dataset.done === '1') delete m.dataset.done; else m.dataset.done = '1';
         this.sync(m);
+        if (m.dataset.gtask && this.clientId()) { try { await this.syncToGTask(m); } catch (e) { } }
         this.close();
       }
     });
@@ -10691,6 +10760,7 @@ const Reminders = {
       el('div', { class: 'bm-pop-h' },
         el('b', { text: '⏰ Lembrete' }),
         el('button', { class: 'btn link sm', text: 'Config. Google', title: 'Configurar Google Client ID', onclick: () => { setupBox.hidden = !setupBox.hidden; } })),
+      kindSel,
       titleInp,
       el('div', { class: 'rem-row' }, atInp, durSel),
       noteInp,
@@ -10698,11 +10768,11 @@ const Reminders = {
       statusBox,
       el('div', { class: 'row-btns' },
         syncBtn,
-        el('a', { class: 'btn sm', href: '#', text: '📅 Web', title: 'Abrir formulário no Google Agenda (sem API)', onclick: e => { e.preventDefault(); saveFields(); window.open(this.templateUrl(m), '_blank', 'noopener'); } }),
+        webLink,
         doneBtn,
         el('button', {
           class: 'btn sm danger', text: 'Remover', title: 'Remove o lembrete do texto', onclick: async () => {
-            if (m.dataset.gcal && this.clientId()) { try { await this.deleteFromGCal(m); } catch (e) { } }
+            if ((m.dataset.gcal || m.dataset.gtask) && this.clientId()) { try { await this.deleteRemote(m); } catch (e) { } }
             this.close(); this.remove(m); UI.toast('Lembrete removido');
           }
         })));
@@ -10736,7 +10806,7 @@ const Reminders = {
     const first = pending[0];
     const go = el('button', {
       class: 'btn sm rem-go',
-      text: pending.length > 1 ? `⏰ ${pending.length} lembretes · ${this.fmtAt(first.dataset.at)}` : `⏰ Lembrete: ${this.fmtAt(first.dataset.at)}`,
+      text: pending.length > 1 ? `⏰ ${pending.length} lembretes · ${this.fmtAt(first.dataset.at, first.dataset.kind)}` : `⏰ Lembrete: ${this.fmtAt(first.dataset.at, first.dataset.kind)}`,
       onclick: () => { const cur = pending[i % pending.length]; i++; this.goTo(cur); this.pop(cur); }
     });
     const bar = el('div', { class: 'bm-bar rem-bar' }, go, first.dataset.title ? el('span', { class: 'muted small bm-n', text: first.dataset.title }) : null);
@@ -10748,7 +10818,7 @@ const Reminders = {
     document.addEventListener('keydown', e => { if (e.ctrlKey && e.altKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); this.insert(); } });
     document.addEventListener('input', e => {
       if (e.target.closest?.('#blocks') && this._had !== undefined) {
-        const now = $('#blocks ' + this.SEL)?.length || document.querySelectorAll('#blocks ' + this.SEL).length;
+        const now = document.querySelectorAll('#blocks ' + this.SEL).length;
         if (now !== this._had) this.paint();
         this._had = now;
       }
