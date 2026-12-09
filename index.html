@@ -1166,6 +1166,15 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 .ph-pop{flex-direction:column;align-items:stretch;min-width:190px;padding:6px}.ph-pop .btn{justify-content:flex-start;border:none;text-align:left;width:100%}
 .ph-pop hr{width:100%;border:none;border-top:1px solid var(--line);margin:2px 0}.ph-more{font-size:16px;line-height:1;padding-inline:10px}
 .shr-mini{font-size:12px;padding:3px 6px;border-radius:8px}
+/* ▦ tabelas */
+.tbl-wrap{overflow-x:auto;margin:.4em 0;max-width:100%}
+.b-body table,.r-text table{border-collapse:collapse;min-width:40%;font-size:.95em}
+.b-body td,.b-body th,.r-text td,.r-text th{border:1px solid color-mix(in srgb,var(--ink,currentColor) 25%,transparent);padding:5px 9px;vertical-align:top;min-width:3em}
+.b-body th,.r-text th{background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:700;text-align:left}
+.tbl-pick{display:grid;grid-template-columns:repeat(8,18px);gap:3px;padding:6px 10px}.tbl-pick span{width:18px;height:18px;border:1px solid var(--line);border-radius:3px;cursor:pointer}.tbl-pick span.on{background:color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent)}
+.tbl-menu .muted,.tbl-menu .sl-ck{padding:2px 10px 6px}
+.tbl-bar{position:fixed;z-index:250;display:flex;gap:2px;background:var(--modal,var(--panel));border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);padding:3px}
+.tbl-bar[hidden]{display:none}.tb-b{border:none;background:none;padding:4px 8px;border-radius:7px;font-size:12px;cursor:pointer;color:inherit}.tb-b:hover{background:var(--hover,rgba(127,127,127,.12))}
 </style>
 </head>
 <body>
@@ -1259,6 +1268,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
       <button class="rb t-mind" title="Organograma: de cima para baixo" onclick="Mind.insert('org')">🏢 Organograma</button>
       <button class="rb t-mind" title="Fluxo: etapas com setas, decisões em losango" onclick="Mind.insert('flow')">🔀 Fluxo</button>
       <button data-insert="image" class="rb">🖼 Imagem</button>
+      <button class="rb rb-tbl" title="Tabela no meio do texto (Tab anda pelas células)" onmousedown="event.preventDefault()" onclick="Table.insert()">▦ Tabela</button>
     </div>
     <div class="rgroup">
       <button class="rb" id="rb-bookmark" title="Marca no texto o ponto onde você parou de escrever (Ctrl+Alt+M)" onmousedown="event.preventDefault()" onclick="Bookmark.insert()">🔖 Parei aqui</button>
@@ -1391,7 +1401,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.87", "code": "db3cd9", "at": "08/12 23:05", "notes": [{"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}, {"v": "3.12.78", "d": "12/08/2026", "items": ["Chaves de IA e Voz no menu da nuvem (`☁`): adicionado o botão ✦ Chaves de IA e Voz direto dentro do painel da nuvem para facilitar o acesso às chaves do Claude, Gemini e ditado por voz.", "Barra de progresso no Backup do Google Drive: agora o painel de backup mostra em tempo real o andamento da compactação e do envio (porcentagem e tamanho enviado)."]}, {"v": "3.12.77", "d": "12/08/2026", "items": ["Ditado pelo próprio navegador (grátis e contínuo): agora você pode escolher 🎙 Voz do próprio navegador logo ao clicar em 🎙 Ditar — o SmartSower salva sua preferência e permite ditar continuamente em português sem precisar de chave ou créditos."]}, {"v": "3.12.76", "d": "12/08/2026", "items": ["Ditado por voz com Whisper (Inserir › 🎙 Ditar ou `Ctrl+Alt+D`): grave pelo microfone e insira o texto transcrito diretamente no cursor usando Whisper (aceita chave da Groq `gsk_…` gratuita ou OpenAI `sk-…`, configurável em *Configurações de IA* ou ao clicar no botão)."]}]};
+<script>window.SS_BUILD = {"version": "3.12.88", "code": "3ec38c", "at": "08/12 23:41", "notes": [{"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}, {"v": "3.12.78", "d": "12/08/2026", "items": ["Chaves de IA e Voz no menu da nuvem (`☁`): adicionado o botão ✦ Chaves de IA e Voz direto dentro do painel da nuvem para facilitar o acesso às chaves do Claude, Gemini e ditado por voz.", "Barra de progresso no Backup do Google Drive: agora o painel de backup mostra em tempo real o andamento da compactação e do envio (porcentagem e tamanho enviado)."]}, {"v": "3.12.77", "d": "12/08/2026", "items": ["Ditado pelo próprio navegador (grátis e contínuo): agora você pode escolher 🎙 Voz do próprio navegador logo ao clicar em 🎙 Ditar — o SmartSower salva sua preferência e permite ditar continuamente em português sem precisar de chave ou créditos."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2352,6 +2362,7 @@ const App = {
     this.safe('Split', () => Split.restore());
     this.safe('Undo', () => Undo.init());
     this.safe('Faixa', () => Rib.init());
+    this.safe('Tabela', () => Table.init());
     this.booted = true; Boot.done();
     if (DB.volatile) UI.toast('Atenção: armazenamento local indisponível aqui. Faça backup (Exportar › Backup).');
     document.addEventListener('keydown', e => {
@@ -2796,9 +2807,11 @@ const App = {
       ...['subhead', 'text', 'verse'].map(t => el('button', { class: 'chip t-' + t, 'data-t': t, text: '+ ' + (t === 'subhead' ? 'Título' : BLOCK_TYPES[t].label), onclick: () => this.insertBlock(t, {}, Infinity) })),
       ...Mind.LAYOUTS.map(([id, l]) => el('button', { class: 'chip t-mind', 'data-l': id, text: '+ ' + l, onclick: () => Mind.insert(id, Infinity) })),
       el('button', { class: 'chip t-ink', 'data-t': 'ink', text: '+ ✎ Desenho', onclick: () => this.insertBlock('ink', {}, Infinity) }),
+      el('button', { class: 'chip t-tbl', text: '+ ▦ Tabela', title: 'Tabela no meio do texto', onmousedown: e => e.preventDefault(), onclick: () => Table.insert() }),
       el('button', { class: 'chip', 'data-t': 'image', text: '+ 🖼 Imagem / print', title: 'Escolher imagem — ou cole um print direto no texto (Ctrl+V)', onclick: () => Ribbon.insertImage(true) }))
     : el('div', { class: 'add-bar' }, el('span', { class: 'muted', text: 'Adicionar:' }),
       ...['point', 'intro', 'text', 'verse', 'illus', 'app', 'quote', 'concl', ...(this.meta.customTypes || []).map(c => c.id), 'ink', 'mind', 'image'].map(t => el('button', { class: 'chip t-' + t, 'data-t': t, style: isCallout(t) ? { color: blockColor(t) } : null, text: '+ ' + BLOCK_TYPES[t].label, onclick: () => t === 'image' ? Ribbon.insertImage(true) : this.insertBlock(t, {}, Infinity) })),
+      el('button', { class: 'chip t-tbl', text: '+ ▦ Tabela', title: 'Tabela no meio do texto', onmousedown: e => e.preventDefault(), onclick: () => Table.insert() }),
       el('button', { class: 'chip', text: '⚙ Tipos…', title: 'Criar ou editar seus próprios tipos de bloco', onclick: () => TypeManager.open() }));
     ed.append(add);
     this.renderBlocks();
@@ -2930,10 +2943,16 @@ const App = {
     body.addEventListener('paste', e => {
       const img = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/'));
       if (img) { e.preventDefault(); this.focusId = b.id; imageFileToDataURL(img).then(src => { this.insertBlock('image', { src }); UI.toast('🖼 Print colado como imagem'); }); return; }
-      const html = e.clipboardData.getData('text/html');
-      if (!html) return;
+      let html = e.clipboardData.getData('text/html');
+      if (!html) {
+        const t = e.clipboardData.getData('text/plain') || '', rows = t.replace(/\r/g, '').replace(/\n+$/, '').split('\n');
+        if (b.type === 'point' || rows.length < 2 || !rows.every(r => r.includes('\t'))) return;
+        html = '<table>' + rows.map(r => '<tr>' + r.split('\t').map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</table>';
+      }
       e.preventDefault();
-      document.execCommand('insertHTML', false, sanitizeHTML(html, b.type === 'point'));
+      let clean = sanitizeHTML(html, b.type === 'point');
+      if (/<table/i.test(clean)) clean = clean.replace(/<table/gi, '<div class="tbl-wrap"><table').replace(/<\/table>/gi, '</table></div><div><br></div>');
+      document.execCommand('insertHTML', false, clean);
     });
     body.addEventListener('keydown', e => {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && Checklist.toggleCurrent()) { e.preventDefault(); return; }
@@ -3145,7 +3164,8 @@ function sanitizeHTML(html, inlineOnly = false) {
       }
     });
   }
-  const allowed = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'P', 'DIV', 'UL', 'OL', 'LI', 'SPAN', 'MARK', 'SUP', 'SUB', 'S']);
+  const allowed = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'P', 'DIV', 'UL', 'OL', 'LI', 'SPAN', 'MARK', 'SUP', 'SUB', 'S', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TD', 'TH']);
+  const TBL = /^(TABLE|THEAD|TBODY|TFOOT|TR|TD|TH)$/;
   const walk = node => {
     for (const c of [...node.childNodes]) {
       if (c.nodeType === 8) { c.remove(); continue; }
@@ -3155,9 +3175,9 @@ function sanitizeHTML(html, inlineOnly = false) {
       const st = c.getAttribute('style') || '';
       if (/font-weight:\s*(bold|[6-9]00)/i.test(st) && c.tagName === 'SPAN') { const b = document.createElement('b'); b.append(...c.childNodes); c.replaceWith(b); continue; }
       if (/font-style:\s*italic/i.test(st) && c.tagName === 'SPAN') { const b = document.createElement('i'); b.append(...c.childNodes); c.replaceWith(b); continue; }
-      if (!allowed.has(c.tagName) || (inlineOnly && ['P', 'DIV', 'UL', 'OL', 'LI'].includes(c.tagName))) {
+      if (!allowed.has(c.tagName) || (inlineOnly && (['P', 'DIV', 'UL', 'OL', 'LI'].includes(c.tagName) || TBL.test(c.tagName)))) {
         const frag = document.createDocumentFragment(); frag.append(...c.childNodes);
-        if (!inlineOnly && /^(H[1-6]|TR|TABLE|SECTION|ARTICLE|BLOCKQUOTE)$/.test(c.tagName)) { const d = document.createElement('div'); d.append(frag); c.replaceWith(d); } else c.replaceWith(frag);
+        if (!inlineOnly && /^(H[1-6]|SECTION|ARTICLE|BLOCKQUOTE|CAPTION)$/.test(c.tagName)) { const d = document.createElement('div'); d.append(frag); c.replaceWith(d); } else c.replaceWith(frag);
         continue;
       }
       const keep = {};
@@ -3167,6 +3187,7 @@ function sanitizeHTML(html, inlineOnly = false) {
       const isCl = !inlineOnly && c.tagName === 'UL' && c.classList.contains('cl');
       const isDone = !inlineOnly && c.tagName === 'LI' && c.classList.contains('done') && c.parentElement?.classList.contains('cl');
       const olStart = !inlineOnly && c.tagName === 'OL' ? parseInt(c.getAttribute('start'), 10) : NaN;
+      const span = /^T[DH]$/.test(c.tagName) ? [+c.getAttribute('colspan') || 1, +c.getAttribute('rowspan') || 1] : null;
       const remData = !inlineOnly && c.tagName === 'SPAN' && c.classList.contains('ss-rem')
         ? ['id', 'kind', 'title', 'at', 'dur', 'note', 'gcal', 'gtask', 'gurl', 'done', 'label'].reduce((o, k) => { const v = c.getAttribute('data-' + k); if (v != null) o[k] = v; return o; }, {})
         : null;
@@ -3174,6 +3195,7 @@ function sanitizeHTML(html, inlineOnly = false) {
       if (isCl) c.className = 'cl';
       if (isDone) c.className = 'done';
       if (Number.isInteger(olStart) && olStart >= 0 && olStart !== 1) c.setAttribute('start', String(olStart));
+      if (span) { if (span[0] > 1) c.setAttribute('colspan', String(Math.min(span[0], 50))); if (span[1] > 1) c.setAttribute('rowspan', String(Math.min(span[1], 200))); }
       if (remData) { c.className = 'ss-rem'; c.setAttribute('contenteditable', 'false'); Object.entries(remData).forEach(([k, v]) => c.setAttribute('data-' + k, v)); c.textContent = ''; }
       if (fnNote != null) { c.className = 'fn'; c.setAttribute('data-note', fnNote); c.setAttribute('contenteditable', 'false'); c.textContent = ''; }
       if (c.tagName === 'SPAN' || c.tagName === 'MARK') {
@@ -4544,6 +4566,21 @@ const DocxWriter = {
               end(liInd);
             }
             continue;
+          }
+          if (t === 'TABLE') {
+            end(ind);
+            const rows = [...c.rows], cols = Math.max(1, ...rows.map(r => [...r.cells].reduce((n, x) => n + (+x.getAttribute('colspan') || 1), 0)));
+            const bd = '<w:top w:val="single" w:sz="4" w:color="999999"/><w:left w:val="single" w:sz="4" w:color="999999"/><w:bottom w:val="single" w:sz="4" w:color="999999"/><w:right w:val="single" w:sz="4" w:color="999999"/><w:insideH w:val="single" w:sz="4" w:color="999999"/><w:insideV w:val="single" w:sz="4" w:color="999999"/>';
+            let x = `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${'<w:gridCol/>'.repeat(cols)}</w:tblGrid>`;
+            for (const r of rows) {
+              x += '<w:tr>';
+              for (const cell of r.cells) {
+                const span = +cell.getAttribute('colspan') || 1, th = cell.tagName === 'TH';
+                x += `<w:tc><w:tcPr>${span > 1 ? `<w:gridSpan w:val="${span}"/>` : ''}${th ? '<w:shd w:val="clear" w:color="auto" w:fill="EDE3F5"/>' : ''}</w:tcPr>${htmlParas(cell.innerHTML, {}, th ? { b: 1 } : {})}</w:tc>`;
+              }
+              x += '</w:tr>';
+            }
+            out.push(x + '</w:tbl>'); continue;
           }
           if (t === 'DIV' || t === 'P' || t === 'LI') { if (!listMode) end(ind); walk(c, nf, ind); if (!listMode) end(ind); continue; }
           walk(c, nf, ind, listMode);
@@ -8311,6 +8348,7 @@ const FloatBar = {
       B('😊', 'Emoji (Ctrl+Shift+E)', () => { const a = document.activeElement; if (!Emoji.isField(a)) { const s = getSelection(); if (s.rangeCount) { const r = s.getRangeAt(0); r.collapse(false); s.removeAllRanges(); s.addRange(r); } } const bx = this.bar.getBoundingClientRect(); this.hide(); Emoji.open({ getBoundingClientRect: () => bx }); }, 'fb-emoji'), sep(),
       (() => { const b = B('≡', 'Alinhamento', () => FloatBar.alignMenu(b), 'fb-al'); b.innerHTML = ALIGN_ICONS.L + '<small>▾</small>'; return b; })(),
       B('📖', 'Transformar o trecho selecionado em bloco de versículo', () => { this.hide(); Verseify.toVerse(); }, 'fb-verse'),
+      (() => { const b = B('⇄<small>▾</small>', 'Transformar o trecho selecionado em outro tipo: intertítulo, ponto, ilustração, aplicação…', () => Verseify.menu(b), 'fb-vt'); return b; })(),
       B('<b>N</b>', 'Negrito (Ctrl+B)', () => this.exec('bold'), 'st-bold'), B('<i>I</i>', 'Itálico (Ctrl+I)', () => this.exec('italic'), 'st-italic'),
       B('<u>S</u>', 'Sublinhado (Ctrl+U)', () => this.exec('underline'), 'st-underline'), B('<s>ab</s>', 'Tachado', () => this.exec('strikeThrough'), 'st-strikeThrough'), sep(),
       ...this.HL.map(c => B('', 'Marca-texto', () => this.exec('hiliteColor', c, true), 'fb-sw').tap(x => x.style.background = c)),
@@ -8356,6 +8394,7 @@ const FloatBar = {
       B('⧉ Copiar', 'Ctrl+C', () => { document.execCommand('copy'); this.hide(); }, has ? '' : 'off'),
       B('📋 Colar', 'Ctrl+V', async () => { this.hide(); try { const t = await navigator.clipboard.readText(); if (t) document.execCommand('insertText', false, t); } catch (x) { UI.toast('O navegador não deixou colar por aqui — use Ctrl+V'); } }),
       has ? B('📖 Virar versículo', 'O trecho selecionado vira um bloco de versículo', () => { this.hide(); Verseify.toVerse(); }) : null,
+      has ? (() => { const b = B('⇄ Virar outro tipo…', 'Intertítulo, ponto, ilustração, aplicação, frase-chave…', () => { const r = b.getBoundingClientRect(); this.hide(); Verseify.menu({ getBoundingClientRect: () => r }); }); return b; })() : null,
       B(has ? '✂ Separar em bloco' : '✂ Dividir aqui', has ? 'O trecho selecionado vira um bloco próprio' : 'Divide o bloco em dois no ponto do cursor', () => { this.hide(); Verseify.split(); }),
       B('🔖 Parei aqui', 'Marca este ponto para continuar depois (Ctrl+Alt+M)', () => { this.hide(); Bookmark.insert(); }),
       B('⏰ Lembrete', 'Cria um lembrete neste ponto e conecta ao Google Calendar (Ctrl+Alt+L)', () => { this.hide(); Reminders.insert(); }),
@@ -8858,6 +8897,38 @@ const Verseify = {
     if (list.length < 2) return UI.toast('Nada para dividir aqui — o cursor está no começo ou no fim do bloco.');
     const undo = this.replace(c.b, list); UI.toast('Bloco dividido', { label: 'Desfazer', fn: undo });
   },
+  // ⇄ o trecho selecionado vira outro tipo de bloco (intertítulo, ponto, ilustração, aplicação…)
+  toType(t) {
+    if (t === 'verse') return this.toVerse();
+    const c = this.ctx(); if (!c || c.r.collapsed) return UI.toast('Selecione o trecho que vai virar outro tipo de bloco.');
+    const { before, after } = this.parts(c); let sel = this.html(c.r);
+    if (!htmlToText(sel).trim()) return UI.toast('Selecione um trecho com texto.');
+    if (['point', 'subhead'].includes(t)) sel = esc(htmlToText(sel).replace(/\s+/g, ' ').trim());
+    const rest = ['point', 'subhead'].includes(c.b.type) ? 'text' : c.b.type, list = [];
+    const nb = !before && !after ? { ...c.b, type: t, html: sel } : { id: uid(), type: t, html: sel };
+    if (before) list.push({ ...c.b, html: before }); list.push(nb); if (after) list.push({ id: uid(), type: rest, html: after });
+    const undo = this.replace(c.b, list);
+    setTimeout(() => { const w = $(`#blocks .block[data-id="${nb.id}"]`); w?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); w?.classList.add('flash'); setTimeout(() => w?.classList.remove('flash'), 1200); }, 60);
+    UI.toast(`⇄ Virou ${(BLOCK_TYPES[t]?.label || t).toLowerCase()}`, { label: 'Desfazer', fn: undo });
+  },
+  /* os tipos oferecidos são os mesmos da barra "Adicionar" da página (menos desenho, mapa, imagem e tabela) */
+  types() {
+    const out = [];
+    for (const b of $$('#editor-inner > .add-bar button[data-t]')) { const t = b.dataset.t; if (['ink', 'mind', 'image'].includes(t) || !BLOCK_TYPES[t]) continue; out.push([t, BLOCK_TYPES[t].label, b.getAttribute('style') || '', b.className]); }
+    if (BLOCK_TYPES.subhead && !out.some(x => x[0] === 'subhead')) out.splice(Math.min(1, out.length), 0, ['subhead', 'Intertítulo', '', 'chip t-subhead']);
+    return out;
+  },
+  menu(anchor) {
+    $('.mk-menu')?.remove();
+    const s = getSelection(), keep = s.rangeCount ? s.getRangeAt(0).cloneRange() : null;
+    const box = el('div', { class: 'mk-menu vt-menu' }, el('div', { class: 'afm-h', text: '⇄ Transformar o trecho em…' }),
+      ...this.types().map(([t, l, st, cls]) => el('button', { class: 'mk-item ' + cls.replace(/\bchip\b/, ''), style: st, text: l, onclick: () => { box.remove(); if (keep) { s.removeAllRanges(); s.addRange(keep); } this.toType(t); } })));
+    box.addEventListener('pointerdown', e => e.preventDefault());
+    document.body.append(box); const r = anchor.getBoundingClientRect();
+    box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px';
+    box.style.top = (r.bottom + 4 + box.offsetHeight > innerHeight ? Math.max(8, r.top - box.offsetHeight - 4) : r.bottom + 4) + 'px';
+    setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  },
   // 📖 o trecho selecionado vira um bloco de versículo
   async toVerse() {
     const c = this.ctx(); if (!c || c.r.collapsed) return UI.toast('Selecione o versículo (com ou sem a referência) dentro do texto.');
@@ -9192,6 +9263,7 @@ Regras: 1 ou 2 frases, no máximo 45 palavras. Diga do que o capítulo trata e a
     return el('div', { class: 'add-bar' }, el('span', { class: 'muted', text: 'Adicionar:' }),
       ...[['text', 'Texto'], ['subhead', 'Intertítulo'], ['verse', 'Versículo'], ['quote', 'Destaque'], ['image', 'Imagem'], ['ink', 'Desenho']].map(([t, l]) =>
         el('button', { class: 'chip t-' + t, 'data-t': t, text: '+ ' + l, onclick: () => App.insertBlock(t) })),
+      el('button', { class: 'chip t-tbl', text: '+ ▦ Tabela', title: 'Tabela no meio do texto', onmousedown: e => e.preventDefault(), onclick: () => Table.insert() }),
       el('button', { class: 'chip', text: '¹ Nota de rodapé', title: 'Inserir nota no ponto do cursor (Ctrl+Alt+N)', onmousedown: e => e.preventDefault(), onclick: () => Footnotes.insert() }),
       el('button', { class: 'chip bk-arch', text: '📚 Do acervo', title: 'Trazer blocos dos seus sermões para este capítulo', onclick: () => Archive.open(s) }),
       this.kind(s) === 'roteiro' ? el('button', { class: 'chip primary-chip', text: '➜ Criar capítulos a partir do roteiro', title: 'Cada item da lista “Capítulos” (Título — resumo) vira uma página de capítulo', onclick: () => this.fromOutline(s) }) : null);
@@ -12555,7 +12627,7 @@ const Rib = {
       ],
       insert: [
         { label: '▤ Mais blocos', at: 'last', title: 'Introdução, aplicação, frase-chave, conclusão e os seus tipos de bloco', els: () => [...Q('insert', '[data-insert="intro"], [data-insert="app"], [data-insert="quote"], [data-insert="concl"]'), ...Q('insert', '#rg-custom')] },
-        { label: '🖼 Mídia', title: 'Imagem, desenho, mapa mental, organograma e fluxo', els: () => Q('insert', '[data-insert="image"], [data-insert="ink"], .t-mind') },
+        { label: '🖼 Mídia', title: 'Imagem, tabela, desenho, mapa mental, organograma e fluxo', els: () => Q('insert', '[data-insert="image"], [data-insert="ink"], .t-mind, .rb-tbl') },
         { label: '⇪ Trazer de fora', title: 'Word/PDF e esboço em papel (foto)', els: () => Q('insert', 'button[onclick^="Porter.insertDoc"], button[onclick^="PhotoOutline"]') },
       ],
       draw: [
@@ -12656,6 +12728,95 @@ const Rib = {
     if (this.tog) { this.tog.textContent = simple ? '⌄' : '⌃'; this.tog.title = simple ? 'Mostrar todos os botões (faixa completa)' : 'Faixa simplificada'; }
     $$('[data-rib]').forEach(b => b.classList.toggle('on', b.dataset.rib === m));
     typeof TopFit !== 'undefined' && TopFit.fit?.();
+  },
+};
+
+/* ===== ▦ Tabelas no meio do texto: inserir, navegar com Tab, linhas/colunas pela barrinha que aparece sobre a tabela ===== */
+const Table = {
+  html(r = 3, c = 3, head = true) {
+    const row = (tag) => '<tr>' + Array.from({ length: c }, () => `<${tag}><br></${tag}>`).join('') + '</tr>';
+    return `<div class="tbl-wrap"><table>${head ? '<thead>' + row('th') + '</thead>' : ''}<tbody>${Array.from({ length: head ? r - 1 : r }, () => row('td')).join('')}</tbody></table></div><div><br></div>`;
+  },
+  body() { const s = getSelection(); const n = s.rangeCount && s.anchorNode; const e = n && (n.nodeType === 1 ? n : n.parentElement); return e?.closest('#blocks .b-body[contenteditable="true"]'); },
+  cell() { const s = getSelection(); const n = s.rangeCount && s.anchorNode; const e = n && (n.nodeType === 1 ? n : n.parentElement); return e?.closest('#blocks td, #blocks th'); },
+  /* pergunta o tamanho e insere no cursor (ou num bloco de texto novo) */
+  insert() {
+    const range = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : null, body = this.body();
+    const blk = body && App.cur?.blocks.find(b => b.id === body.closest('.block')?.dataset.id);
+    $('.mk-menu')?.remove();
+    let R = 3, C = 3; const grid = el('div', { class: 'tbl-pick' }), lab = el('div', { class: 'muted small', text: '3 × 3' });
+    const paint = () => grid.querySelectorAll('span').forEach(x => x.classList.toggle('on', +x.dataset.r <= R && +x.dataset.c <= C));
+    for (let r = 1; r <= 8; r++) for (let c = 1; c <= 8; c++) {
+      const x = el('span'); x.dataset.r = r; x.dataset.c = c;
+      x.onmouseenter = () => { R = r; C = c; lab.textContent = `${r} × ${c}`; paint(); };
+      x.onclick = () => done(); grid.append(x);
+    }
+    const head = el('input', { type: 'checkbox', checked: true });
+    const done = () => {
+      box.remove(); const h = this.html(R, C, head.checked);
+      if (body && blk && blk.type !== 'point' && blk.type !== 'verse' && range) {
+        const s = getSelection(); s.removeAllRanges(); s.addRange(range); body.focus({ preventScroll: true });
+        document.execCommand('insertHTML', false, h);
+      } else App.insertBlock('text', { html: h });
+      setTimeout(() => { const t = [...$$('#blocks table')].pop(); const first = (body?.querySelector('table:last-of-type') || t)?.querySelector('th,td'); if (first) { const r = document.createRange(); r.selectNodeContents(first); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }, 60);
+    };
+    const box = el('div', { class: 'mk-menu tbl-menu' }, el('div', { class: 'afm-h', text: '▦ Tabela — escolha o tamanho' }), grid, lab,
+      el('label', { class: 'sl-ck small' }, head, ' Primeira linha como cabeçalho'));
+    box.addEventListener('pointerdown', e => { if (!e.target.closest('input')) e.preventDefault(); });
+    document.body.append(box);
+    const a = $('#add-float.show') || document.activeElement, r0 = (range && range.getBoundingClientRect().top ? range.getBoundingClientRect() : a?.getBoundingClientRect?.()) || { left: innerWidth / 2, bottom: innerHeight / 3 };
+    box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r0.left)) + 'px';
+    box.style.top = Math.max(8, Math.min(innerHeight - box.offsetHeight - 8, r0.bottom + 6)) + 'px';
+    paint();
+    setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  },
+  save(t) { const b = t.closest('.b-body'); b?.dispatchEvent(new Event('input', { bubbles: true })); },
+  at(td) { const tr = td.parentElement, t = td.closest('table'); return { tr, t, ci: [...tr.children].indexOf(td), rows: [...t.rows] }; },
+  addRow(td, below = true) {
+    const { tr } = this.at(td), n = tr.cloneNode(true);
+    n.querySelectorAll('th').forEach(x => { const d = document.createElement('td'); x.replaceWith(d); });
+    n.querySelectorAll('td').forEach(x => { x.innerHTML = '<br>'; x.removeAttribute('rowspan'); });
+    if (tr.parentElement.tagName === 'THEAD') { const tb = tr.closest('table').tBodies[0] || tr.closest('table').createTBody(); tb.prepend(n); }
+    else below ? tr.after(n) : tr.before(n);
+    this.focus(n.cells[Math.min(this.at(td).ci, n.cells.length - 1)]); this.save(n);
+  },
+  addCol(td, right = true) {
+    const { ci, rows } = this.at(td);
+    rows.forEach(r => { const ref = r.cells[Math.min(ci, r.cells.length - 1)]; const c = document.createElement(ref?.tagName === 'TH' ? 'th' : 'td'); c.innerHTML = '<br>'; if (!ref) r.append(c); else right ? ref.after(c) : ref.before(c); });
+    this.save(td);
+  },
+  delRow(td) { const { tr, t } = this.at(td); if (t.rows.length <= 1) return this.delTable(td); const nx = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); this.save(t); nx?.cells[0] && this.focus(nx.cells[0]); },
+  delCol(td) { const { ci, rows, t } = this.at(td); if (rows.every(r => r.cells.length <= 1)) return this.delTable(td); rows.forEach(r => r.cells[ci]?.remove()); this.save(t); },
+  delTable(td) { const w = td.closest('.tbl-wrap') || td.closest('table'), b = w.closest('.b-body'); w.remove(); b?.dispatchEvent(new Event('input', { bubbles: true })); this.hideBar(); },
+  focus(c) { if (!c) return; const r = document.createRange(); r.selectNodeContents(c); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); },
+  /* barrinha sobre a tabela onde está o cursor */
+  showBar(td) {
+    const t = td.closest('table'); if (!this.bar) {
+      const B = (txt, title, fn) => { const b = el('button', { class: 'tb-b', title, text: txt, onclick: () => { const c = this.cur; if (c?.isConnected) fn(c); } }); b.addEventListener('pointerdown', e => e.preventDefault()); return b; };
+      this.bar = el('div', { class: 'tbl-bar' },
+        B('＋ Linha', 'Inserir linha abaixo', c => this.addRow(c, true)), B('＋ Coluna', 'Inserir coluna à direita', c => this.addCol(c, true)),
+        B('− Linha', 'Apagar esta linha', c => this.delRow(c)), B('− Coluna', 'Apagar esta coluna', c => this.delCol(c)),
+        B('🗑', 'Apagar a tabela', c => this.delTable(c)));
+      document.body.append(this.bar);
+    }
+    this.cur = td; const r = t.getBoundingClientRect();
+    this.bar.hidden = false;
+    this.bar.style.left = Math.max(8, Math.min(innerWidth - this.bar.offsetWidth - 8, r.right - this.bar.offsetWidth)) + 'px';
+    this.bar.style.top = Math.max(8, r.top - this.bar.offsetHeight - 4) + 'px';
+  },
+  hideBar() { if (this.bar) this.bar.hidden = true; this.cur = null; },
+  init() {
+    const q = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; const c = this.cell(); c && !document.body.classList.contains('page-ro') ? this.showBar(c) : this.hideBar(); }); };
+    document.addEventListener('selectionchange', q); $('#editor')?.addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
+    /* Tab / Shift+Tab andam pelas células; Tab na última cria uma linha nova */
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+      const c = this.cell(); if (!c) return;
+      e.preventDefault(); e.stopPropagation();
+      const all = [...c.closest('table').querySelectorAll('th,td')], i = all.indexOf(c);
+      if (e.shiftKey) { if (i > 0) this.focus(all[i - 1]); return; }
+      if (i < all.length - 1) this.focus(all[i + 1]); else this.addRow(c, true);
+    }, true);
   },
 };
 
