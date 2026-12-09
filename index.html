@@ -896,10 +896,10 @@ body.focus-mode #split-pane .split-head{margin-top:52px}
 .topbar.tf4 .cl-x{display:none}.topbar.tf4 .pr-l{display:none}.topbar.tf4 .btn.preach{padding:6px 12px}
 .topbar.tf5 .cl-t{display:none}.topbar.tf5 .cloud-btn{padding-left:9px;padding-right:9px}.topbar.tf5 .rtab{padding:8px 6px;font-size:13px}.topbar.tf5 #btn-theme{display:none}
 .topbar.tf6{flex-wrap:wrap;height:auto;min-height:48px;row-gap:2px;padding-top:6px}.topbar.tf6 .top-right{margin-left:auto}.topbar.tf6 .rtabs{order:9;width:100%;height:40px}.topbar.tf6 .rtab{padding:8px 10px;font-size:14px}
-/* 🔖 Marcador “Parei aqui” */
+/* 🔖 Marcador “Continuar daqui” */
 .ss-bm{display:none}
 #blocks .ss-bm{display:inline-flex;align-items:center;gap:3px;margin:0 3px;padding:0 8px 0 6px;border-radius:10px;background:#ffb900;color:#3b2a00;font-size:.78em;font-weight:700;font-style:normal;line-height:1.6;vertical-align:.08em;cursor:pointer;user-select:none;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-#blocks .ss-bm::before{content:"🔖 Parei aqui"}
+#blocks .ss-bm::before{content:"🔖 Continuar daqui"}
 #blocks .ss-bm[data-note]::after{content:"· " attr(data-note);font-weight:500;max-width:22em;overflow:hidden;text-overflow:ellipsis}
 #blocks .ss-bm.flash{animation:bmflash 1.5s ease}@keyframes bmflash{0%,100%{box-shadow:0 0 0 0 rgba(255,185,0,.0)}30%{box-shadow:0 0 0 6px rgba(255,185,0,.45)}}
 .bm-bar{display:flex;align-items:center;gap:10px;margin:4px 0 10px;flex-wrap:wrap}.bm-go{border-color:#ffb900;background:rgba(255,185,0,.12)}
@@ -1276,7 +1276,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
       <button class="rb rb-tbl" title="Tabela no meio do texto (Tab anda pelas células)" onmousedown="event.preventDefault()" onclick="Table.insert()">▦ Tabela</button>
     </div>
     <div class="rgroup">
-      <button class="rb" id="rb-bookmark" title="Marca no texto o ponto onde você parou de escrever (Ctrl+Alt+M)" onmousedown="event.preventDefault()" onclick="Bookmark.insert()">🔖 Parei aqui</button>
+      <button class="rb" id="rb-bookmark" title="Marca no texto o ponto de onde continuar depois (Ctrl+Alt+M)" onmousedown="event.preventDefault()" onclick="Bookmark.insert()">🔖 Continuar daqui</button>
       <button class="rb" id="rb-rem" title="Criar lembrete no texto e conectar ao Google Calendar (Ctrl+Alt+L)" onmousedown="event.preventDefault()" onclick="Reminders.insert()">⏰ Lembrete</button>
       <button class="rb" id="rb-dictate" title="Ditar texto por voz com Whisper (Ctrl+Alt+D)" onmousedown="event.preventDefault()" onclick="Dictate.toggle()">🎙 Ditar</button>
     </div>
@@ -1406,7 +1406,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.89", "code": "773b37", "at": "09/12 09:57", "notes": [{"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}, {"v": "3.12.78", "d": "12/08/2026", "items": ["Chaves de IA e Voz no menu da nuvem (`☁`): adicionado o botão ✦ Chaves de IA e Voz direto dentro do painel da nuvem para facilitar o acesso às chaves do Claude, Gemini e ditado por voz.", "Barra de progresso no Backup do Google Drive: agora o painel de backup mostra em tempo real o andamento da compactação e do envio (porcentagem e tamanho enviado)."]}]};
+<script>window.SS_BUILD = {"version": "3.12.90", "code": "2404a0", "at": "09/12 10:10", "notes": [{"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}, {"v": "3.12.79", "d": "12/08/2026", "items": ["Ajuste no painel da nuvem (`☁`): os botões agora se ajustam sem gerar barra de rolagem horizontal (e o botão foi encurtado para ✦ IA e Voz)."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2627,7 +2627,7 @@ const App = {
           el('input', { type: 'checkbox', checked: on, onchange: e => {
             if (this._shift && this._lastSel != null) { const [a2, b2] = [Math.min(this._lastSel, myIdx), Math.max(this._lastSel, myIdx)]; for (let i = a2; i <= b2; i++) this.sel.add(vis[i]); this._shift = false; this._lastSel = myIdx; this.renderPages(); return; }
             e.target.checked ? this.sel.add(s.id) : this.sel.delete(s.id); this._lastSel = myIdx; this.renderBulk(); e.target.closest('.page').classList.toggle('active', e.target.checked); } }),
-          el('span', {}, el('div', { class: 'page-title' }, s.title || 'Sem título', Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Parei aqui”', text: ' 🔖' }) : ''), el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : ''))));
+          el('span', {}, el('div', { class: 'page-title' }, s.title || 'Sem título', Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''), el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : ''))));
         continue;
       }
       const row = el('div', { class: `page lv${lv}` + (this.cur?.id === s.id ? ' active' : ''), 'data-id': s.id, draggable: 'true', onclick: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return this.startSelect(e.shiftKey && this.cur ? (() => { const v = items.map(x => x.id), i1 = v.indexOf(this.cur.id), i2 = v.indexOf(s.id); return i1 < 0 ? [s.id] : v.slice(Math.min(i1, i2), Math.max(i1, i2) + 1); })() : [this.cur?.id, s.id]); this.open(s.id); },
@@ -2635,7 +2635,7 @@ const App = {
         ondragend: () => { document.body.classList.remove('dragging'); this._drag = null; } },
         hasKids ? el('button', { class: 'pg-tog', title: s.collapsed ? 'Mostrar subpáginas' : 'Recolher subpáginas', text: s.collapsed ? '▸' : '▾', onclick: e => { e.stopPropagation(); this.toggleCollapse(s.id); } }) : el('span', { class: 'pg-tog sp' }),
         el('div', { class: 'pg-main' },
-          el('div', { class: 'page-title' }, (s.title || 'Sem título') + (s.collapsed && hasKids ? ' …' : ''), Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Parei aqui”', text: ' 🔖' }) : ''),
+          el('div', { class: 'page-title' }, (s.title || 'Sem título') + (s.collapsed && hasKids ? ' …' : ''), Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''),
           Book.is(s) ? Book.pageSub(s) : el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', preview].filter(Boolean).join(' · '))),
         flat ? null : el('button', { class: 'pg-menu icon-btn sm', title: 'Ordem, subpágina, mover…', text: '⋯', onclick: e => { e.stopPropagation(); this.pageMenu(s); } }));
       if (!flat) {
@@ -8401,7 +8401,7 @@ const FloatBar = {
       has ? B('📖 Virar versículo', 'O trecho selecionado vira um bloco de versículo', () => { this.hide(); Verseify.toVerse(); }) : null,
       has ? (() => { const b = B('⇄ Virar outro tipo…', 'Intertítulo, ponto, ilustração, aplicação, frase-chave…', () => { const r = b.getBoundingClientRect(); this.hide(); Verseify.menu({ getBoundingClientRect: () => r }); }); return b; })() : null,
       B(has ? '✂ Separar em bloco' : '✂ Dividir aqui', has ? 'O trecho selecionado vira um bloco próprio' : 'Divide o bloco em dois no ponto do cursor', () => { this.hide(); Verseify.split(); }),
-      B('🔖 Parei aqui', 'Marca este ponto para continuar depois (Ctrl+Alt+M)', () => { this.hide(); Bookmark.insert(); }),
+      B('🔖 Continuar daqui', 'Marca este ponto para continuar depois (Ctrl+Alt+M)', () => { this.hide(); Bookmark.insert(); }),
       B('⏰ Lembrete', 'Cria um lembrete neste ponto e conecta ao Google Calendar (Ctrl+Alt+L)', () => { this.hide(); Reminders.insert(); }),
       B('Selecionar tudo', 'Seleciona o texto deste bloco', () => { const r = document.createRange(); r.selectNodeContents(body); s.removeAllRanges(); s.addRange(r); this.hide(); setTimeout(() => this.update(), 50); })));
     /* sem marca do app: pergunta ao corretor sobre a palavra clicada e põe as sugestões no topo do menu */
@@ -10178,7 +10178,7 @@ const FindView = {
     const sort = el('select', { class: 'inp', title: 'Ordem' }, opt('rel', 'Mais relevantes', st.sort), opt('date', 'Mais recentes', st.sort));
     const titles = el('label', { class: 'fv-chk' }, el('input', { type: 'checkbox', checked: st.titles }), ' Só nos títulos');
     const nBm = [...App.sermons.values()].filter(s => Bookmark.has(s)).length;
-    const bm = el('label', { class: 'fv-chk fv-bm' + (st.bm ? ' on' : ''), title: 'Só as páginas com o marcador “Parei aqui” — o que falta terminar' }, el('input', { type: 'checkbox', checked: st.bm }), ` 🔖 Para terminar${nBm ? ` (${nBm})` : ''}`);
+    const bm = el('label', { class: 'fv-chk fv-bm' + (st.bm ? ' on' : ''), title: 'Só as páginas com o marcador “Continuar daqui” — o que falta terminar' }, el('input', { type: 'checkbox', checked: st.bm }), ` 🔖 Para terminar${nBm ? ` (${nBm})` : ''}`);
     const out = el('div', { class: 'fv-results' });
     const go = () => {
       Object.assign(st, { q: q.value.trim(), where: where.value, kind: kind.value, mark: mark.value, period: period.value, sort: sort.value, titles: titles.firstChild.checked, bm: bm.firstChild.checked }); bm.classList.toggle('on', st.bm); this.save();
@@ -10507,7 +10507,7 @@ const Recent = {
   },
 };
 
-/* ===== 🔖 Marcador “Parei aqui”: uma marca dentro do texto que diz onde continuar.
+/* ===== 🔖 Marcador “Continuar daqui”: uma marca dentro do texto que diz onde continuar.
    É um <span class="ss-bm"> vazio (o rótulo vem do CSS), então não entra em contagem de palavras,
    corretor, tradução, PDF, Word, Pregar nem link de leitura. ===== */
 const Bookmark = {
@@ -10532,7 +10532,7 @@ const Bookmark = {
     const m = document.createElement('span');
     m.className = 'ss-bm'; m.contentEditable = 'false'; m.dataset.at = Date.now();
     if (note) m.dataset.note = note;
-    m.title = 'Parei aqui — clique para opções';
+    m.title = 'Continuar daqui — clique para opções';
     return m;
   },
   /* coloca a marca onde está o cursor (ou no fim da seleção) */
@@ -10547,7 +10547,7 @@ const Bookmark = {
     rr.insertNode(sp); rr.insertNode(m);
     const c = document.createRange(); c.setStartAfter(sp); c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
     b.html = body.innerHTML; App.touch(); this.paint(); App.renderPages();
-    UI.toast('🔖 Marcado: “Parei aqui”. Ache depois em Pesquisar › 🔖 Para terminar.');
+    UI.toast('🔖 Marcado: “Continuar daqui”. Ache depois em Pesquisar › 🔖 Para terminar.');
   },
   sync(m) {
     const body = m.closest('.b-body'), wrap = m.closest('.block'), b = App.cur?.blocks.find(x => x.id === wrap?.dataset.id);
@@ -10569,7 +10569,7 @@ const Bookmark = {
     note.onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); this.close(); this.goTo(m); } };
     const at = +m.dataset.at;
     const p = el('div', { class: 'bm-pop' },
-      el('div', { class: 'bm-pop-h' }, el('b', { text: '🔖 Parei aqui' }), at ? el('span', { class: 'muted small', text: ' · ' + (typeof Recent !== 'undefined' ? Recent.ago(at) : new Date(at).toLocaleString(DL())) }) : null),
+      el('div', { class: 'bm-pop-h' }, el('b', { text: '🔖 Continuar daqui' }), at ? el('span', { class: 'muted small', text: ' · ' + (typeof Recent !== 'undefined' ? Recent.ago(at) : new Date(at).toLocaleString(DL())) }) : null),
       note,
       el('div', { class: 'row-btns' },
         el('button', { class: 'btn sm primary', text: '✍ Continuar daqui', onclick: () => { this.close(); this.goTo(m); } }),
