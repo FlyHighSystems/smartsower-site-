@@ -1180,6 +1180,51 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 .tbl-menu .muted,.tbl-menu .sl-ck{padding:2px 10px 6px}
 .tbl-bar{position:fixed;z-index:250;display:flex;gap:2px;background:var(--modal,var(--panel));border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);padding:3px}
 .tbl-bar[hidden]{display:none}.tb-b{border:none;background:none;padding:4px 8px;border-radius:7px;font-size:12px;cursor:pointer;color:inherit}.tb-b:hover{background:var(--hover,rgba(127,127,127,.12))}
+
+/* ===== 🎵 Músicas: letra e cifra ===== */
+.sg{line-height:1.35}
+.sg-sec{margin:0 0 1.1em;break-inside:avoid;page-break-inside:avoid}
+.sg-name{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#d13438;margin:0 0 .3em}
+.sg-again .sg-name::after{content:' · repete';font-weight:400;text-transform:none;letter-spacing:0;opacity:.7}
+.sg-rep{display:inline-block;padding:0 .4em;border-radius:1em;background:rgba(209,52,56,.14)}
+.sg-l{min-height:1.2em;white-space:pre-wrap}
+.sg-gap{height:.6em}
+.sg-p{white-space:normal;margin-top:.15em}
+.sg-s{display:inline-flex;flex-direction:column;vertical-align:bottom}
+.sg-c{color:#c25e00;font-weight:700;font-size:.8em;line-height:1.15;white-space:pre;padding-right:.35em}
+.sg-s:not(.sg-w)>.sg-c{display:block;width:0;overflow:visible}
+.sg-t{white-space:pre}
+.sg-co{white-space:pre;font-size:.9em}
+.sg-co .sg-c{font-size:1em;padding:0}
+html[data-theme=dark] .sg-c{color:#ffb35c}
+.sg-meta{color:#d13438;font-size:.62em;margin:-.1em 0 1em;font-weight:600}
+.sg-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 10px;padding:8px 10px;border:1px solid var(--line,#e1dfdd);border-left:4px solid #d13438;border-radius:8px;font-size:.88em}
+.sg-head label{display:inline-flex;align-items:center;gap:4px}
+.sg-head input,.sg-head select{padding:3px 5px}
+.sg-block{display:flex;flex-direction:column;gap:6px}
+.sg-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sg-bar .seg-sm{display:inline-flex;gap:2px}
+.sg-bar .btn.on{background:#d13438;color:#fff;border-color:#d13438}
+.sg-tr{display:inline-flex;align-items:center;gap:4px}
+.sg-key{min-width:4.5em;text-align:center;font-weight:600;font-size:.9em}
+.sg-edit{width:100%;box-sizing:border-box;min-height:160px;font:15px/1.45 Consolas,"Cascadia Mono","Courier New",monospace;padding:10px;border:1px solid var(--line,#c8c6c4);border-radius:8px;background:var(--bg,transparent);color:inherit;resize:vertical;tab-size:4}
+.sg-view{font-size:1.05em;padding:4px 2px}
+.sg-help pre{background:rgba(127,127,127,.1);padding:8px;border-radius:6px;font-size:.85em;overflow:auto}
+.p-song .sg-c{color:#c25e00}
+/* modo Cantar */
+#reader .sg-c{color:#ffb35c}
+#reader[data-theme=sepia] .sg-c,#reader[data-theme=light] .sg-c{color:#b04a00}
+#reader .sg-name{color:var(--rpoint)}
+#reader .sg-meta{color:var(--rmuted)}
+#reader:not(.song) .only-song{display:none}
+#reader.song #r-mic{display:none}
+#reader[data-mode=fit] .only-scroll,#reader[data-mode=fit] #r-play{display:none}
+#reader[data-mode=fit] #r-scroll{overflow:hidden}
+#r-content.r-fit{max-width:none;padding:1.2vh 2.5vw;box-sizing:border-box;column-gap:2.2em;column-fill:auto;column-rule:1px solid var(--rline);overflow:hidden}
+#r-content.r-fit .r-h1{font-size:.9em;margin:0}
+#r-content.r-fit .sg-meta{margin:0 0 .5em}
+#r-content.r-fit .sg-sec{margin-bottom:.7em}
+#r-btn.on,#reader .r-btn.on{color:var(--rpoint)}
 </style>
 </head>
 <body>
@@ -1386,9 +1431,12 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
   <div class="r-top">
     <button class="r-btn" id="r-close" title="Sair (Esc)">✕</button>
     <div class="r-title" id="r-title"></div>
-    <div class="r-seg" id="r-modes"><button data-mode="scroll">Rolagem</button><button data-mode="points">Pontos</button></div>
+    <div class="r-seg" id="r-modes"><button data-mode="scroll">Rolagem</button><button data-mode="points">Pontos</button><button data-mode="fit" hidden title="A letra inteira numa tela, em colunas">Tela</button></div>
     <div class="r-grp"><button class="r-btn" id="r-smaller" title="Letra menor">A−</button><span id="r-size" class="r-val"></span><button class="r-btn" id="r-bigger" title="Letra maior">A+</button></div>
     <div class="r-grp only-scroll"><button class="r-btn" id="r-slower" title="Mais devagar">−</button><span class="r-val" title="Velocidade">⇣<span id="r-speed"></span></span><button class="r-btn" id="r-faster" title="Mais rápido">+</button></div>
+    <div class="r-grp only-song"><button class="r-btn" id="r-tdown" title="Descer meio tom">♭</button><span id="r-key" class="r-val" title="Tom"></span><button class="r-btn" id="r-tup" title="Subir meio tom">♯</button></div>
+    <button class="r-btn only-song" id="r-chords" title="Mostrar ou esconder as cifras">🎸</button>
+    <button class="r-btn only-song" id="r-cols" title="Colunas no modo Tela (Auto, 1, 2, 3, 4)">▥</button>
     <button class="r-btn" id="r-play" title="Rolar / pausar">▶</button>
     <button class="r-btn" id="r-mic" title="Transcrever a pregação (microfone)">🎙</button>
     <button class="r-btn" id="r-font" title="Estilo da letra (com ou sem serifa)">Aa</button>
@@ -1406,7 +1454,7 @@ html[data-theme=dark] .ss-rem.synced{color:#6cb6ff;border-color:color-mix(in srg
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.91", "code": "54366c", "at": "09/12 11:10", "notes": [{"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}, {"v": "3.12.80", "d": "12/08/2026", "items": ["Correção na sincronização: “All object keys must match”. Quando um aparelho tinha páginas apagadas e páginas normais para enviar ao mesmo tempo, o servidor recusava o lote inteiro, porque elas levavam campos diferentes, e nada sincronizava. Agora cada tipo vai num envio separado."]}]};
+<script>window.SS_BUILD = {"version": "3.12.92", "code": "245776", "at": "12/12 22:21", "notes": [{"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}, {"v": "3.12.84", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” e as tags trazem a lista na hora. Ao marcar \"Para terminar\" ou escolher uma tag, a palavra que estava digitada é apagada e o alcance volta para \"Todo o app\". Assim aparecem todas as páginas com aquela marca, e não só as que também tinham a palavra."]}, {"v": "3.12.83", "d": "12/08/2026", "items": ["📅 Calendário com as datas reais."]}, {"v": "3.12.82", "d": "12/08/2026", "items": ["📅 Calendário de ministrações (botão 📅 ao lado de \"＋ Página\", ou Exibir › Calendário).", "✦ Começar uma página com IA (em \"＋ Página ▾\" ou no calendário). Você descreve a ideia e/ou o texto-base e escolhe o tipo. A IA devolve um esboço (introdução, pontos com tópicos, versículos, ilustrações, aplicação e conclusão) para você conferir antes de criar."]}, {"v": "3.12.81", "d": "12/08/2026", "items": ["↶ Desfazer / ↷ Refazer na página (Ctrl+Z / Ctrl+Y, ou os botões no começo da guia Início). Volta qualquer mudança da página:", "Guarda até 100 passos por página enquanto o app está aberto. O aviso de \"bloco removido\" também passa a ter \"↶ Desfazer\"."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2325,6 +2373,7 @@ const BLOCK_TYPES = {
   ink: { label: 'Desenho' },
   mind: { label: 'Mapa mental' },
   image: { label: 'Imagem' },
+  song: { label: 'Letra e cifra' },
 };
 /* Blocos de destaque (com rótulo e cor). Inclui os tipos criados pelo usuário. */
 const CALLOUTS = ['intro', 'illus', 'app', 'quote', 'concl'];
@@ -2479,6 +2528,7 @@ const App = {
         el('button', { class: 'on-item', onclick: () => { m.close(); newEmpty(); } }, el('b', { text: '🎤 Caderno — ' + NbPanel.gname('ser') }), el('span', { class: 'muted small', text: 'Ministrações, devocionais, estudos, insights' })),
         el('button', { class: 'on-item', onclick: async () => { m.close(); const n = await UI.ask('Novo livro', '', 'Título do livro'); if (n) Book.create(n); } }, el('b', { text: '📖 Livro' }), el('span', { class: 'muted small', text: 'Partes, capítulos, metas, notas de rodapé e exportação do manuscrito' })),
         el('button', { class: 'on-item', onclick: async () => { m.close(); const n = await UI.ask('Novo caderno de anotações', '', 'Ex.: Projetos SOW, Reuniões, Ideias'); if (n) Notes.create(n); } }, el('b', { text: '🗒 Caderno de Anotações' }), el('span', { class: 'muted small', text: 'Reuniões, projetos, organogramas, fluxos, mapas e prints' })),
+        el('button', { class: 'on-item', onclick: async () => { m.close(); const n = await UI.ask('Novo caderno de músicas', 'Músicas', 'Ex.: Composições, Repertório do louvor'); if (n) Notes.create(n, true); } }, el('b', { text: '🎵 Caderno de Músicas' }), el('span', { class: 'muted small', text: 'Composições e repertório: letra, cifra, tom e modo Cantar' })),
         el('button', { class: 'on-item', onclick: () => { m.close(); Porter.notebookImport(); } }, el('b', { text: 'Importar caderno do OneNote' }), el('span', { class: 'muted small', text: 'Com as seções, a partir dos arquivos exportados' }))) });
     };
     const newEmpty = async () => { const n = await UI.ask('Novo caderno', '', 'Ex.: Conferência 2027'); if (!n) return; const nb = { id: uid(), name: n, color: SECTION_COLORS[this.meta.notebooks.length % 10] }; this.meta.notebooks.push(nb); const sec = { id: uid(), nb: nb.id, name: 'Geral', color: SECTION_COLORS[0] }; this.meta.sections.push(sec); this.meta.currentNb = nb.id; this.meta.currentSec = sec.id; this.saveMeta(); this.renderNav(); };
@@ -2689,7 +2739,7 @@ const App = {
     if (!this.meta.currentSec) { UI.toast('Crie uma seção primeiro'); return; }
     const inBook = Book.isNb(Book.nbOf(this.meta.currentSec)), inNotes = Notes.isNb(Book.nbOf(this.meta.currentSec));
     if (inBook) { data = { ...Book.blankChapter(), ...data }; Book.ensureOrder(this.meta.currentSec); }
-    else if (inNotes || NOTE_KINDS.includes(data.kind)) { const k = data.kind || 'anotacao'; data = { title: { projeto: 'Novo projeto', reuniao: 'Reunião ' + new Date().toLocaleDateString(DL()), anotacao: 'Nova anotação' }[k] || 'Nova anotação', passage: '', duration: 0, durSet: false, blocks: Notes.blank(k), ...data, kind: k }; }
+    else if (inNotes || NOTE_KINDS.includes(data.kind)) { const k = data.kind || (Book.nbOf(this.meta.currentSec)?.songs ? 'musica' : 'anotacao'); data = { title: { musica: 'Nova música', projeto: 'Novo projeto', reuniao: 'Reunião ' + new Date().toLocaleDateString(DL()), anotacao: 'Nova anotação' }[k] || 'Nova anotação', passage: '', duration: 0, durSet: false, blocks: Notes.blank(k), ...(k === 'musica' ? { song: { status: 'compondo' } } : {}), ...data, kind: k }; }
     const s = Object.assign(blankSermon(this.meta.currentSec), data);
     if (Shared.inShared(s)) { s.shareMode ||= Shared.mode(s); s.author = { email: Shared.myEmail() }; }
     this.sermons.set(s.id, s);
@@ -2806,9 +2856,11 @@ const App = {
       $('#s-hist').onclick = () => { this.flush(); History.open(s); };
       C2aPublish.paint(s);
     }
+    if (Song.isPage(s)) ed.append(Song.head(s));
     ed.append(el('div', { id: 'blocks' }));
     this.updateEstimate();
     const add = Book.is(s) ? Book.addBar(s) : Notes.simple(s) ? el('div', { class: 'add-bar' }, el('span', { class: 'muted', text: 'Adicionar:' }),
+      el('button', { class: 'chip t-song', text: '+ 🎵 Letra e cifra', title: 'Música: letra com cifra, tom e modo Cantar', onclick: () => this.insertBlock('song', { text: '' }, Infinity) }),
       ...['subhead', 'text', 'verse'].map(t => el('button', { class: 'chip t-' + t, 'data-t': t, text: '+ ' + (t === 'subhead' ? 'Título' : BLOCK_TYPES[t].label), onclick: () => this.insertBlock(t, {}, Infinity) })),
       ...Mind.LAYOUTS.map(([id, l]) => el('button', { class: 'chip t-mind', 'data-l': id, text: '+ ' + l, onclick: () => Mind.insert(id, Infinity) })),
       el('button', { class: 'chip t-ink', 'data-t': 'ink', text: '+ ✎ Desenho', onclick: () => this.insertBlock('ink', {}, Infinity) }),
@@ -2865,6 +2917,7 @@ const App = {
       return wrap;
     }
     if (b.type === 'mind') { wrap.append(Mind.el(b)); return wrap; }
+    if (b.type === 'song') { wrap.append(Song.el(b)); return wrap; }
     if (b.type === 'image') {
       wrap.append(el('img', { class: 'b-img', src: b.src, alt: '' }));
       const cap = el('div', { class: 'b-body b-caption', contenteditable: 'true', 'data-ph': 'Legenda (opcional)', html: b.html || '' });
@@ -3896,14 +3949,15 @@ const Reader = {
     if (!s) return; App.flush();
     this.s = s; s.settings ||= {}; const st = s.settings;
     st.fontSize ||= 34; st.mode ||= 'scroll'; st.speed ||= 3;
+    this.song = Song.isPage(s); if (st.mode === 'fit' && !this.song) st.mode = 'scroll';
     this.active = true; this.playing = false; this.seg = 0; this.t0 = Date.now();
-    const R = $('#reader'); R.hidden = false; document.body.classList.add('reading');
+    const R = $('#reader'); R.hidden = false; R.classList.toggle('song', this.song); document.body.classList.add('reading');
     $('#r-title').textContent = s.title;
     try { document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { }
     this.keepAwake();
     this.applyLook(); this.build();
     this.est = Estimate.sermon(s);
-    Track.begin(s);
+    if (!this.song) Track.begin(s);
     this.clock = setInterval(() => { this.updateClock(); Track.tick(); }, 1000); this.updateClock();
     this.bindOnce();
   },
@@ -3914,7 +3968,7 @@ const Reader = {
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
     try { this.wake && this.wake.release(); } catch (e) { } this.wake = null;
     App.touch(this.s);
-    const sess = Track.end(), s = this.s;
+    const sess = this.song ? null : Track.end(), s = this.s;
     if (sess) {
       App.renderEditor();
       if (sess.minutes >= 5 && sess.words > 30) UI.toast(`Pregou ${sess.minutes} min? Use para calibrar as estimativas.`, { label: 'Usar', fn: () => { sess.calib = true; App.touch(s); App.updateEstimate(); UI.toast('Pronto. Relatório em 📊 Pregações.'); } });
@@ -3927,11 +3981,13 @@ const Reader = {
     R.dataset.theme = Theme.reader(); $('#r-theme').textContent = { auto: 'Tema: Auto', dark: 'Escuro', sepia: 'Sépia', light: 'Claro' }[Theme.readerMode()]; R.dataset.mode = st.mode; R.classList.toggle('serif', !!App.meta.readerSerif);
     $('#r-content').style.fontSize = st.fontSize + 'px';
     $('#r-size').textContent = Math.round(st.fontSize);
-    $('#r-speed').textContent = st.speed;
-    $$('#r-modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === st.mode));
+    $('#r-speed').textContent = (this.song && Song.speedLabel(this)) || st.speed;
+    $$('#r-modes button').forEach(b => { b.classList.toggle('on', b.dataset.mode === st.mode); if (b.dataset.mode === 'points') b.textContent = this.song ? 'Seções' : 'Pontos'; if (b.dataset.mode === 'fit') b.hidden = !this.song; });
+    if (this.song) { const k = Song.key(this.s), sh = this.s.song?.shift || 0; $('#r-key').textContent = k ? Song.shiftKey(k, sh) : (sh ? (sh > 0 ? '+' : '') + sh : 'Tom'); $('#r-chords').classList.toggle('on', st.chords !== false); $('#r-cols').textContent = '▥ ' + (st.cols || 'Auto'); }
   },
   /* Constrói os segmentos: introdução + cada ponto com seus blocos */
   build() {
+    if (this.song) { this.render(); return; }
     const blocks = this.s.blocks; const segs = []; let cur = { point: null, blocks: [] };
     for (const b of blocks) { if (b.type === 'point') { if (cur.blocks.length) segs.push(cur); cur = { point: b, blocks: [b] }; } else cur.blocks.push(b); }
     if (cur.blocks.length) segs.push(cur);
@@ -3942,6 +3998,8 @@ const Reader = {
     this.inks.forEach(i => i.destroy()); this.inks = [];
     const C = $('#r-content'); C.innerHTML = '';
     const st = this.s.settings;
+    C.classList.toggle('r-fit', st.mode === 'fit'); if (st.mode !== 'fit') { C.style.height = ''; C.style.columnCount = ''; C.style.fontSize = st.fontSize + 'px'; }
+    if (this.song) { Song.render(this, C); ensureContrast(C); $('#r-scroll').scrollTop = 0; this.pos = 0; this.status(); if (st.mode === 'fit') requestAnimationFrame(() => Song.fit(this)); return; }
     let pointNo = 0; const numbers = new Map(); this.s.blocks.forEach(b => { if (b.type === 'point') numbers.set(b.id, ++pointNo); });
     const list = st.mode === 'points' ? this.segments[this.seg].blocks : this.s.blocks;
     if (st.mode === 'scroll' || this.seg === 0) {
@@ -3985,19 +4043,21 @@ const Reader = {
     const st = this.s.settings, S = $('#r-status');
     if (st.mode === 'points') {
       const sg = this.segments[this.seg];
-      const name = sg.point ? htmlToText(sg.point.html) || 'Ponto' : 'Introdução';
+      const name = this.song ? (sg.name || 'Parte ' + (this.seg + 1)) : sg.point ? htmlToText(sg.point.html) || 'Ponto' : 'Introdução';
       S.innerHTML = '';
       S.append(el('span', { text: `${this.seg + 1} / ${this.segments.length} · ${name}` }),
         el('span', { class: 'r-dots' }, this.segments.map((_, i) => el('i', { class: i === this.seg ? 'on' : (i < this.seg ? 'done' : '') }))));
-    } else S.textContent = this.playing ? '▶ Rolando — toque para pausar' : '❚❚ Pausado — toque na tela para rolar';
+    } else if (st.mode === 'fit') S.textContent = 'Tela inteira';
+    else S.textContent = this.playing ? '▶ Rolando — toque para pausar' : '❚❚ Pausado — toque na tela para rolar';
     $('#r-play').textContent = this.playing ? '❚❚' : '▶';
   },
+  setStatusText(t) { $('#r-status').textContent = t; },
   updateClock() {
     const sec = Math.floor((Date.now() - this.t0) / 1000), mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
     const T = $('#r-timer'); T.textContent = `${mm}:${ss}`;
-    const dur = PageKinds.planned(this.s) * 60;
+    const dur = this.song ? (this.s.song?.dur || 0) : PageKinds.planned(this.s) * 60;
     T.className = 'r-timer' + (dur ? (sec >= dur ? ' over' : sec >= dur * 0.8 ? ' red' : sec >= dur * 0.5 ? ' yellow' : '') : '');
-    T.title = dur ? `Duração planejada: ${PageKinds.planned(this.s)} min` : 'Toque para zerar';
+    T.title = dur ? `Duração planejada: ${this.song ? Song.fmtDur(dur) : PageKinds.planned(this.s) + ' min'}` : 'Toque para zerar';
     $('#r-clock').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     this.updateEstimate(sec);
   },
@@ -4011,7 +4071,7 @@ const Reader = {
     return total ? (before + cur * (sc.scrollHeight > sc.clientHeight ? frac : 0)) / total : 0;
   },
   updateEstimate(sec) {
-    const E = $('#r-est'); if (!E || !this.est) return;
+    const E = $('#r-est'); if (!E || !this.est) return; if (this.song) { E.textContent = ''; return; }
     const total = this.est.minutes, left = Math.max(0, total * (1 - this.progress()));
     const finish = sec / 60 + left, dur = PageKinds.planned(this.s);
     E.textContent = `≈ ${Estimate.fmt(total)} · ` + (left < 1 ? 'falta < 1 min' : `faltam ≈ ${Estimate.fmt(left)}`);
@@ -4019,7 +4079,7 @@ const Reader = {
     E.title = `Estimativa ${Estimate.label(this.est)}.` + (dur ? ` Pelo ritmo de agora você termina em ≈ ${Estimate.fmt(finish)} (planejado: ${dur} min).` : '');
   },
   /* ---- rolagem automática ---- */
-  pxps() { return this.s.settings.speed * this.s.settings.fontSize * 0.22; },
+  pxps() { if (this.song) { const v = Song.pxps(this); if (v) return v; } return this.s.settings.speed * this.s.settings.fontSize * 0.22; },
   play() {
     if (this.s.settings.mode !== 'scroll') return;
     const sc = $('#r-scroll'); if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) sc.scrollTop = 0;
@@ -4030,7 +4090,7 @@ const Reader = {
       const dt = this.lt ? Math.min(0.05, (t - this.lt) / 1000) : 0; this.lt = t;
       if (Math.abs(sc.scrollTop - this.pos) > 4) this.pos = sc.scrollTop; // usuário arrastou
       this.pos += this.pxps() * dt; sc.scrollTop = this.pos;
-      if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1) { this.pause(); $('#r-status').textContent = '■ Fim da ministração'; return; }
+      if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1) { this.pause(); $('#r-status').textContent = this.song ? '■ Fim da música' : '■ Fim da ministração'; return; }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -4040,11 +4100,13 @@ const Reader = {
   flash(sym) { const f = $('#r-flash'); f.textContent = sym; f.classList.remove('show'); void f.offsetWidth; f.classList.add('show'); },
   /* ---- ponto a ponto ---- */
   next() {
+    if (this.s.settings.mode === 'fit') return;
     const sc = $('#r-scroll');
     if (sc.scrollTop + sc.clientHeight < sc.scrollHeight - 8) { sc.scrollBy({ top: sc.clientHeight * 0.8, behavior: 'smooth' }); return; }
     if (this.seg < this.segments.length - 1) { this.seg++; this.render(); this.anim('next'); } else this.flash('■');
   },
   prev() {
+    if (this.s.settings.mode === 'fit') return;
     const sc = $('#r-scroll');
     if (sc.scrollTop > 8) { sc.scrollBy({ top: -sc.clientHeight * 0.8, behavior: 'smooth' }); return; }
     if (this.seg > 0) { this.seg--; this.render(); this.anim('prev'); }
@@ -4052,7 +4114,7 @@ const Reader = {
   anim(dir) { const c = $('#r-content'); c.classList.remove('in-next', 'in-prev'); void c.offsetWidth; c.classList.add('in-' + dir); },
   setMode(m) { this.pause(); this.s.settings.mode = m; this.seg = 0; this.applyLook(); this.render(); App.touch(this.s); },
   setFont(px, keepAnchor = true) {
-    const st = this.s.settings, sc = $('#r-scroll');
+    const st = this.s.settings, sc = $('#r-scroll'); if (st.mode === 'fit') return;
     const ratio = sc.scrollHeight > sc.clientHeight ? sc.scrollTop / (sc.scrollHeight - sc.clientHeight) : 0;
     st.fontSize = clamp(px, 14, 120); $('#r-content').style.fontSize = st.fontSize + 'px'; $('#r-size').textContent = Math.round(st.fontSize);
     if (keepAnchor) { sc.scrollTop = ratio * (sc.scrollHeight - sc.clientHeight); this.pos = sc.scrollTop; }
@@ -4067,9 +4129,14 @@ const Reader = {
     $('#r-play').onclick = () => this.s.settings.mode === 'scroll' ? this.toggle() : this.next();
     $('#r-smaller').onclick = () => this.setFont(this.s.settings.fontSize / 1.12);
     $('#r-bigger').onclick = () => this.setFont(this.s.settings.fontSize * 1.12);
-    $('#r-slower').onclick = () => { this.s.settings.speed = clamp(this.s.settings.speed - 1, 1, 20); this.applyLook(); App.touch(this.s); };
-    $('#r-faster').onclick = () => { this.s.settings.speed = clamp(this.s.settings.speed + 1, 1, 20); this.applyLook(); App.touch(this.s); };
+    $('#r-slower').onclick = () => { if (this.song && this.s.song?.dur) { this.s.settings.songMul = clamp((this.s.settings.songMul || 1) / 1.08, 0.3, 3); this.applyLook(); App.touch(this.s); return; } this.s.settings.speed = clamp(this.s.settings.speed - 1, 1, 20); this.applyLook(); App.touch(this.s); };
+    $('#r-faster').onclick = () => { if (this.song && this.s.song?.dur) { this.s.settings.songMul = clamp((this.s.settings.songMul || 1) * 1.08, 0.3, 3); this.applyLook(); App.touch(this.s); return; } this.s.settings.speed = clamp(this.s.settings.speed + 1, 1, 20); this.applyLook(); App.touch(this.s); };
     $$('#r-modes button').forEach(b => b.onclick = () => this.setMode(b.dataset.mode));
+    const tr = d => { const g = (this.s.song ||= {}); let n = (g.shift || 0) + d; if (n > 6) n -= 12; if (n < -5) n += 12; if (n) g.shift = n; else delete g.shift; App.touch(this.s); this.applyLook(); this.render(); };
+    $('#r-tdown').onclick = () => tr(-1); $('#r-tup').onclick = () => tr(1);
+    $('#r-chords').onclick = () => { const st = this.s.settings; st.chords = st.chords === false ? true : false; App.touch(this.s); this.applyLook(); this.render(); };
+    $('#r-cols').onclick = () => { const st = this.s.settings; st.cols = ((st.cols || 0) + 1) % 5 || undefined; App.touch(this.s); this.applyLook(); if (st.mode !== 'fit') this.setMode('fit'); else Song.fit(this); };
+    addEventListener('resize', debounce(() => { if (this.active && this.s.settings.mode === 'fit') Song.fit(this); }, 150));
     $('#r-theme').onclick = () => { const th = ['auto', 'dark', 'sepia', 'light']; App.meta.readerTheme = th[(th.indexOf(Theme.readerMode()) + 1) % 4]; App.saveMeta(); this.applyLook(); this.render(); };
     $('#r-font').onclick = () => { App.meta.readerSerif = !App.meta.readerSerif; App.saveMeta(); this.applyLook(); };
     $('#r-timer').onclick = () => { this.t0 = Date.now(); this.updateClock(); };
@@ -4113,6 +4180,7 @@ const Reader = {
       if (!this.active) return;
       const m = this.s.settings.mode;
       if (e.key === 'Escape') { if (!document.fullscreenElement) this.close(); return; }
+      if (this.song && m !== 'points' && ['ArrowRight', 'PageDown', 'ArrowDown', 'ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'scroll') Song.jump(this, ['ArrowRight', 'PageDown', 'ArrowDown'].includes(e.key) ? 1 : -1); return; }
       if (['ArrowRight', 'PageDown', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (m === 'scroll' && (e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown')) this.toggle(); else if (m === 'points') this.next(); else sc.scrollBy({ top: 80 }); }
       if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'points') this.prev(); else sc.scrollBy({ top: -80 }); }
       if (e.key === '+' || e.key === '=') this.setFont(this.s.settings.fontSize * 1.1);
@@ -4651,6 +4719,7 @@ const DocxWriter = {
           body += para(run((BLOCK_TYPES[b.type]?.label || 'Destaque').toUpperCase(), { b: 1, color: col, sz: 18 }), { ind: 360, border: col, spacing: 0 });
           body += htmlParas(b.html, { ind: 360, border: col }, b.type === 'quote' ? { b: 1 } : {});
         } else if (b.type === 'image' && b.src) { const src = await toPNGIfNeeded(b.src); if (src) { const [w, h] = await imgSize(src); body += para(image(src, w, h)); } if (b.html) body += htmlParas(b.html, {}, { i: 1 }); }
+        else if (b.type === 'song') body += Song.docx(b, pg);
         else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); const w = Math.min(600, im.w); body += para(image(im.src, w, Math.round(im.h * w / im.w))); }
         else if (b.type === 'ink' && b.ink?.strokes?.length) { const view = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; body += para(image(inkToDataURL(view, 1200, '#ffffff'), 600, 600 * view.hr)); }
       }
@@ -4901,6 +4970,7 @@ const Porter = {
         else if (b.type === 'verse') P.append(Marks.tag(el('blockquote', { class: 'p-verse' }, el('b', { text: (b.ref || '') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : '') }), el('div', { html: b.html || '' })), b));
         else if (isCallout(b.type)) P.append(Marks.tag(el('div', { class: 'p-call p-' + b.type, style: { borderColor: blockColor(b.type) } }, el('small', { text: BLOCK_TYPES[b.type]?.label || '', style: { color: blockColor(b.type) } }), el('div', { html: b.html || '' })), b));
         else if (b.type === 'image') P.append(Marks.tag(el('figure', {}, el('img', { src: b.src }), b.html ? el('figcaption', { html: b.html }) : null), b));
+        else if (b.type === 'song') P.append(el('div', { class: 'p-song', html: Song.html(b.text || htmlToText(b.html), { shift: pg.song?.shift || 0, key: Song.key(pg), chords: !pg.song?.hide }) }));
         else if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); P.append(Marks.tag(el('img', { class: 'p-ink p-mind', src: im.src, style: { width: Math.min(100, im.w / 7) + '%' } }), b)); }
         else if (b.type === 'ink' && b.ink?.strokes?.length) { const v = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; P.append(el('img', { class: 'p-ink', src: inkToDataURL(v, 1400) })); }
         else P.append(Marks.tag(el('div', { class: 'p-text', html: b.html || '' }), b));
@@ -10023,21 +10093,22 @@ const PAGE_KINDS = [
   ['estudo', 'Estudo', '📖', '#0f6cbd', 'Estudo bíblico / ensino'],
   ['celula', 'Célula / PG', '👥', '#107c10', 'Palavra para pequeno grupo'],
   ['insight', 'Insight', '💡', '#b4009e', 'Ideia, anotação, semente de mensagem'],
+  ['musica', 'Música', '🎵', '#d13438', 'Letra, cifra, tom e modo Cantar', 'all'],
   ['projeto', 'Projeto', '📐', '#0e7a8a', 'Organogramas, fluxos, mapas, prints', 'all'],
   ['anotacao', 'Anotação', '🗒', '#5c6b7a', 'Anotação livre', 'notes'],
   ['reuniao', 'Reunião', '🤝', '#8a5a00', 'Pauta, decisões, próximos passos', 'notes'],
   ['outro', 'Outro', '📝', '#605e5c', 'Qualquer outro tipo'],
 ];
 /* onde cada tipo aparece: 'notes' só em caderno de anotações; 'all' em qualquer um; sem marca, nos de ministração */
-const NOTE_KINDS = ['projeto', 'anotacao', 'reuniao'];
+const NOTE_KINDS = ['projeto', 'anotacao', 'reuniao', 'musica'];
 // tempo de cada tipo: [como medir, minutos padrão]
-const KIND_TIME = { projeto: ['nenhum', 0], anotacao: ['nenhum', 0], reuniao: ['nenhum', 0], sermao: ['fala', 40], estudo: ['fala', 50], celula: ['fala', 20], devocional: ['leitura', 5], insight: ['nenhum', 0], outro: ['fala', 0] };
+const KIND_TIME = { musica: ['nenhum', 0], projeto: ['nenhum', 0], anotacao: ['nenhum', 0], reuniao: ['nenhum', 0], sermao: ['fala', 40], estudo: ['fala', 50], celula: ['fala', 20], devocional: ['leitura', 5], insight: ['nenhum', 0], outro: ['fala', 0] };
 const READ_WPM = 200; // leitura silenciosa em português (conservador)
 const PageKinds = {
   forNb(nb) {
     nb ||= App.meta.notebooks.find(n => n.id === App.meta.currentNb);
     const notes = Notes.isNb(nb);
-    if (notes) { const O = ['anotacao', 'reuniao', 'projeto', 'insight', 'outro']; return O.map(id => PAGE_KINDS.find(k => k[0] === id)); }
+    if (notes) { const O = nb?.songs ? ['musica', 'anotacao', 'insight', 'outro'] : ['anotacao', 'reuniao', 'projeto', 'musica', 'insight', 'outro']; return O.map(id => PAGE_KINDS.find(k => k[0] === id)); }
     return PAGE_KINDS.filter(k => k[5] !== 'notes');
   },
   timeMode(s) { return KIND_TIME[this.eff(s)]?.[0] || 'fala'; },
@@ -10065,7 +10136,7 @@ const PageKinds = {
     const k = this.get(this.of(s)); if (!k) return null;
     return el('span', { class: 'pk-badge', style: { '--pk': k[3] }, title: k[1], text: k[2] + ' ' + k[1] });
   },
-  set(s, id) { const was = this.timeMode(s); s.kind = id || undefined; if (!id) delete s.kind; if (!this.userSetDur(s) || was !== this.timeMode(s)) { s.durSet = false; s.duration = this.planned(s); } App.touch(s); if (App.cur === s) { this.paintTime(s); App.updateEstimate(); Notes.paint(s); } },
+  set(s, id) { const was = this.timeMode(s); s.kind = id || undefined; if (!id) delete s.kind; if (id === 'musica') Song.ensure(s); if (!this.userSetDur(s) || was !== this.timeMode(s)) { s.durSet = false; s.duration = this.planned(s); } App.touch(s); if (App.cur === s) { this.paintTime(s); App.updateEstimate(); Notes.paint(s); } },
   // ── criar página já com o tipo
   addMenu(anchor) {
     $('.mk-menu')?.remove();
@@ -10139,13 +10210,16 @@ const Notes = {
   isNb(nb) { return nb?.kind === 'notes'; },
   is(s) { return !!s && this.isNb(Book.nbOf(s.sec)); },
   simple(s) { return !!s && !Book.is(s) && (this.is(s) || NOTE_KINDS.includes(s.kind)); },
-  create(name) {
-    const M = App.meta, nb = { id: uid(), name, kind: 'notes', color: '#0e7a8a' }; M.notebooks.push(nb);
-    const sec = { id: uid(), nb: nb.id, name: 'Geral', color: SECTION_COLORS[2] }; M.sections.push(sec);
+  create(name, songs) {
+    const M = App.meta, nb = { id: uid(), name, kind: 'notes', color: songs ? '#d13438' : '#0e7a8a', ...(songs ? { songs: true } : {}) }; M.notebooks.push(nb);
+    const sec = { id: uid(), nb: nb.id, name: songs ? 'Composições' : 'Geral', color: SECTION_COLORS[songs ? 9 : 2] }; M.sections.push(sec);
+    if (songs) M.sections.push({ id: uid(), nb: nb.id, name: 'Repertório', color: SECTION_COLORS[4] });
     M.currentNb = nb.id; M.currentSec = sec.id; App.saveMeta(); App.renderNav();
+    if (songs) { App.newSermon({ kind: 'musica' }); UI.toast('🎵 Caderno de músicas criado. Escreva ou cole a letra com a cifra; 🎤 Cantar abre em tela cheia.'); return; }
     App.newSermon({ kind: 'anotacao' }); UI.toast('🗒 Caderno de anotações criado. Use “＋ Página” para escolher: Anotação, Reunião ou Projeto.');
   },
   blank(kind) {
+    if (kind === 'musica') return Song.blank();
     if (kind === 'projeto') return [{ id: uid(), type: 'subhead', html: 'Visão geral' }, { id: uid(), type: 'text', html: '' }];
     if (kind === 'reuniao') return [{ id: uid(), type: 'subhead', html: 'Pauta' }, { id: uid(), type: 'text', html: '<ul><li><br></li></ul>' }, { id: uid(), type: 'subhead', html: 'Decisões' }, { id: uid(), type: 'text', html: '' }, { id: uid(), type: 'subhead', html: 'Próximos passos' }, { id: uid(), type: 'text', html: '<ul class="cl"><li><br></li></ul>' }];
     return [{ id: uid(), type: 'text', html: '' }];
@@ -10154,6 +10228,280 @@ const Notes = {
     const on = this.simple(s); document.body.classList.toggle('pg-simple', on);
     const t = $('#s-title'); if (t) t.placeholder = on ? 'Título' : 'Título da ministração';
   },
+};
+
+/* ===== 🎵 Músicas: letra e cifra, transposição e modo Cantar =====
+   O texto da música fica em b.text (texto puro), em qualquer um destes formatos:
+   - cifra em cima da letra (como no Cifra Club):   G        D
+                                                     Grande é o Senhor
+   - cifra no meio da letra (ChordPro):              [G]Grande é o [D]Senhor
+   - seções: [Verso 1], [Refrão], Ponte:, {c: Refrão}. Repetir uma seção = escrever o nome dela de novo, sem nada embaixo.
+   - "x2" / "(2x)" ao lado do nome da seção mostra ×2.
+   b.html guarda uma versão pronta (com estilos embutidos) para PDF, link de leitura, busca e telão. ===== */
+const Song = {
+  STATUS: [['ideia', '💡 Ideia'], ['compondo', '✍️ Compondo'], ['arranjo', '🎸 Arranjo'], ['ensaio', '🎤 Ensaiando'], ['pronta', '✅ Pronta']],
+  SHARP: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
+  FLAT: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
+  FLAT_KEYS: ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Dm', 'Gm', 'Cm', 'Fm', 'Bbm', 'Ebm'],
+  CHORD: /^[A-G][#b♯♭]?(?:m|min|maj|M|dim|aug|sus|add|°|º|ø|\+)?(?:\d+|maj\d*|M|sus\d*|add\d+|dim|aug|[#b♯♭+\-]\d+|\((?:(?:add|sus|maj|[#b♯♭+\-])?\d+M?[,\/ ]?)+\)|°|º|ø|\+|\/\d+)*(?:\/[A-G][#b♯♭]?)?$/,
+  LABEL: /^(intro(?:dução|ducao)?|verso|estrofe|parte|pr[ée][- ]?refr[ãa]o|refr[ãa]o|coro|ponte|bridge|chorus|verse|pre[- ]?chorus|final|outro|solo|interl[úu]dio|instrumental|tag|ending|coda|vamp)\b/i,
+
+  isChord(t) { return this.CHORD.test(t.replace(/[.,;]+$/, '')); },
+  isChordLine(line) {
+    const toks = line.trim().split(/\s+/).filter(Boolean); if (!toks.length) return false;
+    let n = 0;
+    for (const t of toks) { if (this.isChord(t)) n++; else if (!/^(\||\/|-+|%|\.+|[x×]\d+|\(?\d+\s*[x×]\)?|\(|\)|:\|\|?|\|\|?:)$/i.test(t)) return false; }
+    return n > 0;
+  },
+  /* nome da seção, ou null */
+  section(line) {
+    const t = line.trim(); let m;
+    if ((m = t.match(/^\{(?:c|comment|ci|comment_italic)\s*:\s*(.+?)\}$/i))) return this.secName(m[1]);
+    if (/^\{(soc|start_of_chorus)\}$/i.test(t)) return { name: 'Refrão', rep: 0 };
+    if ((m = t.match(/^\[([^\]]+)\]\s*(.*)$/)) && !this.isChord(m[1].trim()) && (!m[2] || /^\(?\d+\s*[x×]\)?$|^[x×]\s*\d+$/i.test(m[2]))) return this.secName(m[1] + ' ' + m[2]);
+    if (this.LABEL.test(t) && !this.isChordLine(t) && (/:\s*(\(?\d+\s*[x×]\)?|[x×]\s*\d+)?$/i.test(t) || t.split(/\s+/).length <= 3)) return this.secName(t.replace(/:\s*/, ' '));
+    return null;
+  },
+  secName(raw) {
+    let rep = 0; const s = String(raw).trim().replace(/\(?\s*(\d+)\s*[x×]\s*\)?$|[x×]\s*(\d+)$/i, (_, a, b) => { rep = +(a || b); return ''; }).replace(/[:\s]+$/, '').trim();
+    return { name: s || 'Seção', rep };
+  },
+  /* ---- transposição ---- */
+  semi(root) { const r = root.replace('♯', '#').replace('♭', 'b'); let i = this.SHARP.indexOf(r); if (i < 0) i = this.FLAT.indexOf(r); return i; },
+  useFlat(key, shift) { const k = this.shiftKey(key, shift); return !!k && this.FLAT_KEYS.includes(k); },
+  shiftNote(root, n, flat) { const i = this.semi(root); if (i < 0) return root; return (flat ? this.FLAT : this.SHARP)[((i + n) % 12 + 12) % 12]; },
+  transpose(ch, n, flat) {
+    if (!n) return ch;
+    return ch.replace(/^([A-G][#b♯♭]?)/, r => this.shiftNote(r, n, flat)).replace(/\/([A-G][#b♯♭]?)$/, (_, r) => '/' + this.shiftNote(r, n, flat));
+  },
+  shiftKey(key, n, flat) {
+    const m = String(key || '').trim().match(/^([A-G][#b♯♭]?)(m?)/); if (!m) return '';
+    if (flat === undefined) flat = this.FLAT_KEYS.includes(this.shiftNote(m[1], n, true) + m[2]);
+    return this.shiftNote(m[1], n, flat) + m[2];
+  },
+  /* ---- leitura do texto ---- */
+  parse(text) {
+    const lines = String(text || '').replace(/\r/g, '').replace(/\t/g, '    ').split('\n');
+    const secs = []; let cur = { name: '', rep: 0, lines: [] }; secs.push(cur);
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], t = raw.trim();
+      if (/^\{(eoc|end_of_chorus|title|t|subtitle|st|artist|key|capo|tempo|.*?:.*?)\}$/i.test(t) && !/^\{(c|comment|ci)\s*:/i.test(t)) continue;
+      const lc = t.match(/^([^:]{1,25}):\s*(.+)$/);
+      if (lc && this.LABEL.test(lc[1]) && this.isChordLine(lc[2])) { cur = { ...this.secName(lc[1]), lines: [{ k: 'ch', t: lc[2] }] }; secs.push(cur); continue; }
+      const sec = t && this.section(t);
+      if (sec) { cur = { ...sec, lines: [] }; secs.push(cur); continue; }
+      if (!t) { cur.lines.push({ k: 'gap' }); continue; }
+      if (/\[[^\]]+\]/.test(raw) && raw.match(/\[([^\]]+)\]/g).every(x => this.isChord(x.slice(1, -1)))) { cur.lines.push({ k: 'pair', segs: this.inline(raw) }); continue; }
+      if (this.isChordLine(raw)) {
+        const nx = lines[i + 1];
+        if (nx != null && nx.trim() && !this.isChordLine(nx) && !this.section(nx.trim()) && !/\[[^\]]+\]/.test(nx)) { cur.lines.push({ k: 'pair', segs: this.over(raw, nx.replace(/\t/g, '    ')) }); i++; continue; }
+        cur.lines.push({ k: 'ch', t: raw.replace(/\s+$/, '') }); continue;
+      }
+      cur.lines.push({ k: 'lyr', t: t });
+    }
+    // tira linhas vazias das pontas e seções vazias sem nome
+    for (const s of secs) { while (s.lines[0]?.k === 'gap') s.lines.shift(); while (s.lines.at(-1)?.k === 'gap') s.lines.pop(); }
+    // repetição: seção com o nome de uma anterior e sem nada embaixo
+    const seen = new Map();
+    for (const s of secs) {
+      const key = stripAccents(s.name.toLowerCase()).replace(/\s+/g, ' ');
+      if (!s.lines.length && s.name && seen.has(key)) { s.lines = seen.get(key).lines; s.again = true; }
+      else if (s.lines.length && s.name) seen.set(key, s);
+    }
+    return secs.filter(s => s.name || s.lines.length);
+  },
+  inline(raw) { // [G]Grande é o [D]Senhor
+    const segs = []; let last = 0, chord = ''; const re = /\[([^\]]+)\]/g; let m;
+    while ((m = re.exec(raw))) { if (m.index > last || chord) segs.push({ c: chord, t: raw.slice(last, m.index) }); chord = m[1]; last = re.lastIndex; }
+    segs.push({ c: chord, t: raw.slice(last) });
+    return this.words(segs.filter(s => s.c || s.t));
+  },
+  over(chLine, lyr) { // cifra em cima da letra
+    const pos = []; const re = /\S+/g; let m; while ((m = re.exec(chLine))) pos.push({ c: m[0], i: m.index });
+    const width = Math.max(lyr.length, (pos.at(-1)?.i || 0) + 1); lyr = lyr.padEnd(width);
+    const segs = []; if (pos[0]?.i > 0) segs.push({ c: '', t: lyr.slice(0, pos[0].i) });
+    pos.forEach((p, k) => segs.push({ c: p.c, t: lyr.slice(p.i, k + 1 < pos.length ? pos[k + 1].i : undefined) }));
+    return this.words(segs);
+  },
+  words(segs) { // quebra cada pedaço em palavras, para a linha poder quebrar no celular
+    const out = [];
+    for (const s of segs) {
+      const parts = s.t.match(/\S*\s*/g).filter(Boolean); if (!parts.length) parts.push('');
+      parts.forEach((p, i) => out.push({ c: i === 0 ? s.c : '', t: p, j: i === 0 && out.length && !/\s$/.test(out.at(-1).t) && !/^\s/.test(p) }));
+    }
+    while (out.length > 1 && !out.at(-1).c && !out.at(-1).t.trim()) out.pop();
+    return out;
+  },
+  /* ---- HTML ---- */
+  html(text, o = {}) {
+    const secs = this.parse(text), sh = o.shift || 0, flat = this.useFlat(o.key || this.guessKey(text), sh), showC = o.chords !== false;
+    const C = c => esc(this.transpose(c, sh, flat));
+    const line = l => {
+      if (l.k === 'gap') return '<div class="sg-gap"></div>';
+      if (l.k === 'lyr') return `<div class="sg-l">${esc(l.t)}</div>`;
+      if (l.k === 'ch') return showC ? `<div class="sg-l sg-co">${esc(l.t).replace(/\S+/g, t => this.isChord(t) ? `<b class="sg-c">${C(t)}</b>` : t)}</div>` : '';
+      if (!showC) { const t = l.segs.map(s => s.t).join('').replace(/\s+/g, ' ').trim(); return t ? `<div class="sg-l">${esc(t)}</div>` : ''; }
+      return `<div class="sg-l sg-p">${l.segs.map((s, i) => `<span class="sg-s${s.j ? ' sg-j' : ''}${l.segs[i + 1]?.c || i === l.segs.length - 1 ? ' sg-w' : ''}"><b class="sg-c">${s.c ? C(s.c) : '&nbsp;'}</b><span class="sg-t">${esc(s.t) || '&nbsp;'}</span></span>`).join('')}</div>`;
+    };
+    return `<div class="sg${showC ? '' : ' sg-nochords'}">` + secs.map((s, i) => `<section class="sg-sec${s.again ? ' sg-again' : ''}" data-i="${i}">${s.name ? `<div class="sg-name">${esc(s.name)}${s.rep > 1 ? ` <span class="sg-rep">×${s.rep}</span>` : ''}</div>` : ''}${s.lines.map(line).join('')}</section>`).join('') + '</div>';
+  },
+  /* versão com estilos embutidos, para quem não conhece as classes (PDF, link, telão, busca) */
+  plainHTML(text) {
+    const secs = this.parse(text);
+    const line = l => l.k === 'gap' ? '<div><br></div>'
+      : l.k === 'lyr' ? `<div>${esc(l.t)}</div>`
+      : l.k === 'ch' ? `<div style="color:#c25e00;font-weight:700;white-space:pre">${esc(l.t)}</div>`
+      : `<div style="margin-top:.2em">${l.segs.map(s => `<span style="display:inline-flex;flex-direction:column;vertical-align:bottom;white-space:pre"><b style="color:#c25e00;font-size:.82em;line-height:1.1">${s.c ? esc(s.c) : '&nbsp;'}</b><span>${esc(s.t) || '&nbsp;'}</span></span>`).join('')}</div>`;
+    return secs.map(s => (s.name ? `<div style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.82em;opacity:.75;margin-top:.8em">${esc(s.name)}${s.rep > 1 ? ' ×' + s.rep : ''}</div>` : '') + s.lines.map(line).join('')).join('');
+  },
+  /* linhas de texto (cifra em cima da letra), para o Word e para copiar */
+  textLines(text, sh = 0, key) {
+    const flat = this.useFlat(key || this.guessKey(text), sh), out = [];
+    for (const s of this.parse(text)) {
+      if (s.name) out.push({ k: 'name', t: s.name + (s.rep > 1 ? ' ×' + s.rep : '') });
+      for (const l of s.lines) {
+        if (l.k === 'gap') out.push({ k: 'gap', t: '' });
+        else if (l.k === 'lyr') out.push({ k: 'lyr', t: l.t });
+        else if (l.k === 'ch') out.push({ k: 'ch', t: l.t.replace(/\S+/g, t => this.isChord(t) ? this.transpose(t, sh, flat) : t) });
+        else { let c = '', t = ''; for (const g of l.segs) { const ch = g.c ? this.transpose(g.c, sh, flat) : ''; if (ch) { c = c.padEnd(t.length) + ch + ' '; } t += g.t; } if (c.trim()) out.push({ k: 'ch', t: c.replace(/\s+$/, '') }); out.push({ k: 'lyr', t: t.replace(/\s+$/, '') }); }
+      }
+    }
+    return out;
+  },
+  docx(b, s) {
+    const X = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const r = (t, pr = '') => `<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>${pr}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+    const p = (runs, after = 0) => `<w:p><w:pPr><w:spacing w:after="${after}" w:line="240" w:lineRule="auto"/></w:pPr>${runs}</w:p>`;
+    return this.textLines(b.text, s?.song?.shift || 0, s?.song?.key).map(l => l.k === 'name' ? p(r(l.t.toUpperCase(), '<w:b/><w:color w:val="7719AA"/><w:sz w:val="20"/>'), 40)
+      : l.k === 'ch' ? p(r(l.t, '<w:b/><w:color w:val="C25E00"/>')) : l.k === 'gap' ? p('') : p(r(l.t))).join('');
+  },
+  guessKey(text) { // primeiro acorde da música
+    for (const s of this.parse(text)) for (const l of s.lines) { if (l.k === 'pair') { const c = l.segs.find(x => x.c); if (c) return c.c.match(/^[A-G][#b]?m?(?!aj)/)?.[0] || ''; } if (l.k === 'ch') { const t = l.t.trim().split(/\s+/).find(x => this.isChord(x)); if (t) return t.match(/^[A-G][#b]?m?(?!aj)/)?.[0] || ''; } }
+    return '';
+  },
+  hasChords(text) { return this.parse(text).some(s => s.lines.some(l => l.k === 'ch' || (l.k === 'pair' && l.segs.some(x => x.c)))); },
+
+  /* ---- página de música ---- */
+  isPage(s) { return !!s && !Book.is(s) && (s.kind === 'musica' || (s.blocks || []).some(b => b.type === 'song')); },
+  blank() { return [{ id: uid(), type: 'song', html: '', text: '' }]; },
+  ensure(s) {
+    s.song ||= { status: 'compondo' };
+    if (!s.blocks.some(b => b.type === 'song')) { s.blocks.push(...this.blank()); UI.toast('🎵 Bloco de letra e cifra adicionado no fim da página'); }
+  },
+  key(s) { return s.song?.key || this.guessKey((s.blocks.find(b => b.type === 'song') || {}).text); },
+  fmtDur(sec) { return sec ? Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') : ''; },
+  parseDur(v) { v = String(v || '').trim(); if (!v) return 0; const m = v.match(/^(\d+)(?:[:.,'h](\d{1,2}))?$/); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : 0; },
+  head(s) {
+    s.song ||= { status: 'compondo' }; const g = s.song;
+    const set = (k, v) => { if (v === '' || v == null) delete g[k]; else g[k] = v; App.touch(s); };
+    const inp = (lbl, k, attrs, conv = v => v) => { const i = el('input', { value: k === 'dur' ? this.fmtDur(g.dur) : (g[k] ?? ''), ...attrs }); i.oninput = () => set(k, conv(i.value.trim())); return el('label', {}, lbl + ' ', i); };
+    const st = el('select', { title: 'Em que fase está a música' }, ...this.STATUS.map(([id, l]) => el('option', { value: id, text: l, selected: (g.status || 'compondo') === id })));
+    st.onchange = () => set('status', st.value);
+    const keyIn = inp('Tom', 'key', { placeholder: this.key(s) || 'G', style: 'width:3.4em', list: 'sg-keys' });
+    const dl = el('datalist', { id: 'sg-keys' }, ...[...this.SHARP, ...this.FLAT.filter(f => f.includes('b'))].flatMap(k => [el('option', { value: k }), el('option', { value: k + 'm' })]));
+    return el('div', { class: 'sg-head' },
+      el('label', {}, 'Fase ', st), keyIn, dl,
+      inp('Capo', 'capo', { type: 'number', min: 0, max: 12, style: 'width:3.2em' }, v => v ? +v : ''),
+      inp('BPM', 'bpm', { type: 'number', min: 30, max: 260, style: 'width:4em' }, v => v ? +v : ''),
+      inp('Duração', 'dur', { placeholder: '4:30', style: 'width:4em', title: 'Duração da música (m:ss). O modo Cantar usa para ajustar a rolagem sozinho.' }, v => this.parseDur(v) || ''),
+      inp('Autores', 'authors', { placeholder: 'Quem compôs', style: 'width:12em' }),
+      el('button', { class: 'btn sm primary', text: '🎤 Cantar', title: 'Abrir a letra em tela cheia (F5)', onclick: () => { App.flush(); Reader.open(s); } }));
+  },
+  /* ---- bloco no editor ---- */
+  modes: new Map(),
+  PH: '[Verso 1]\nG              D\nGrande é o Senhor\n\n[Refrão]\nC          G\nDigno de louvor\n\n[Verso 2]\n...\n\n[Refrão]   ← repetir: escreva só o nome de novo\n\nTambém aceita [G]cifra no [D]meio da letra.',
+  el(b) {
+    const s = App.cur; b.text ??= htmlToText(b.html || '');
+    let mode = this.modes.get(b.id) || (b.text.trim() ? 'view' : 'edit');
+    const box = el('div', { class: 'sg-block' });
+    const ta = el('textarea', { class: 'sg-edit', spellcheck: 'false', placeholder: this.PH });
+    ta.value = b.text;
+    const view = el('div', { class: 'sg-view' });
+    const keyLbl = el('span', { class: 'sg-key' });
+    const paint = () => {
+      const sh = s?.song?.shift || 0, k = this.key(s || {}) || this.guessKey(b.text);
+      view.innerHTML = b.text.trim() ? this.html(b.text, { shift: sh, key: k, chords: !(s?.song?.hide) }) : '<div class="muted">Nada escrito ainda. Toque em ✏️ Escrever.</div>';
+      keyLbl.textContent = k ? 'Tom ' + this.shiftKey(k, sh) + (sh ? ` (${sh > 0 ? '+' : ''}${sh})` : '') : (sh ? (sh > 0 ? '+' : '') + sh : 'Tom');
+      ta.hidden = mode !== 'edit'; view.hidden = mode !== 'view';
+      bE.classList.toggle('on', mode === 'edit'); bV.classList.toggle('on', mode === 'view');
+      bC.classList.toggle('on', !s?.song?.hide);
+    };
+    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(160, ta.scrollHeight + 4) + 'px'; };
+    const save = debounce(() => { b.html = this.plainHTML(b.text); App.touch(); }, 300);
+    ta.oninput = () => { b.text = ta.value; fit(); save(); App.touch(); };
+    ta.onkeydown = e => { e.stopPropagation(); if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '    '); } };
+    const setMode = m => { mode = m; this.modes.set(b.id, m); if (m === 'view') { b.html = this.plainHTML(b.text); App.touch(); } paint(); if (m === 'edit') { requestAnimationFrame(fit); ta.focus(); } };
+    const shift = d => { if (!s) return; s.song ||= {}; let n = (s.song.shift || 0) + d; if (n > 6) n -= 12; if (n < -5) n += 12; s.song.shift = n || undefined; if (!n) delete s.song.shift; App.touch(s); paint(); };
+    const bE = el('button', { class: 'btn sm', text: '✏️ Escrever', onclick: () => setMode('edit') });
+    const bV = el('button', { class: 'btn sm', text: '👁 Ver', onclick: () => setMode('view') });
+    const bC = el('button', { class: 'btn sm', text: '🎸 Cifras', title: 'Mostrar ou esconder as cifras', onclick: () => { if (!s) return; s.song ||= {}; s.song.hide = !s.song.hide || undefined; App.touch(s); paint(); } });
+    const bar = el('div', { class: 'sg-bar' }, el('div', { class: 'seg-sm' }, bE, bV),
+      el('span', { class: 'sg-tr' }, el('button', { class: 'btn sm', text: '♭', title: 'Descer meio tom', onclick: () => shift(-1) }), keyLbl, el('button', { class: 'btn sm', text: '♯', title: 'Subir meio tom', onclick: () => shift(1) })),
+      bC, el('button', { class: 'btn sm', text: '?', title: 'Como escrever', onclick: () => this.help() }));
+    box.append(bar, ta, view);
+    paint(); if (mode === 'edit') requestAnimationFrame(fit);
+    return box;
+  },
+  help() {
+    UI.modal({ title: '🎵 Como escrever letra e cifra', body: el('div', { class: 'sg-help' },
+      el('p', { text: 'Escreva ou cole do jeito que você já usa. O app entende sozinho:' }),
+      el('pre', { text: 'G              D\nGrande é o Senhor        ← cifra em cima da letra\n\n[G]Grande é o [D]Senhor     ← cifra no meio da letra' }),
+      el('p', { html: '<b>Seções:</b> <code>[Verso 1]</code>, <code>[Refrão]</code>, <code>[Ponte]</code> ou <code>Refrão:</code>. Ponha <code>x2</code> do lado para mostrar ×2.' }),
+      el('p', { html: '<b>Repetir o refrão:</b> escreva <code>[Refrão]</code> de novo, sem nada embaixo. Na hora de cantar ele aparece inteiro outra vez.' }),
+      el('p', { html: '<b>Tom:</b> ♭ e ♯ mudam o tom só na visualização. O texto que você escreveu não muda.' }),
+      el('p', { html: '<b>Cantar:</b> 🎤 Cantar (ou F5). <b>Rolagem</b> ajusta a velocidade pela duração da música; <b>Seções</b> mostra uma parte por vez; <b>Tela</b> encaixa a letra inteira numa tela, em colunas. Pedal Bluetooth ou setas ↓ ↑ pulam de seção em seção.' })) });
+  },
+
+  /* ---- modo Cantar (usado pelo Reader) ---- */
+  render(R, C) {
+    const s = R.s, st = s.settings, g = s.song || {}, sh = g.shift || 0, k = this.key(s);
+    const meta = [k ? 'Tom ' + this.shiftKey(k, sh) : '', g.capo ? 'capo ' + g.capo : '', g.bpm ? g.bpm + ' BPM' : '', g.authors || ''].filter(Boolean).join(' · ');
+    C.append(el('h1', { class: 'r-h1', text: s.title }), meta ? el('div', { class: 'sg-meta', text: meta }) : null);
+    for (const b of s.blocks) {
+      if (b.type === 'song') { const d = el('div', { html: this.html(b.text || htmlToText(b.html), { shift: sh, key: k, chords: st.chords !== false }) }); C.append(...d.childNodes); }
+      else if (htmlToText(b.html) || b.type === 'image' || b.type === 'ink') C.append(R.blockEl(b));
+    }
+    const secs = [...C.querySelectorAll('.sg-sec')];
+    R.segments = secs.length ? secs.map(n => ({ node: n, name: n.querySelector('.sg-name')?.textContent || '' })) : [{ node: null, name: '' }];
+    R.seg = clamp(R.seg, 0, R.segments.length - 1);
+    if (st.mode === 'points' && secs.length) { secs.forEach((n, i) => n.hidden = i !== R.seg); if (R.seg > 0) C.querySelectorAll('.r-h1, .sg-meta').forEach(x => x.hidden = true); C.querySelectorAll(':scope > :not(.sg):not(.r-h1):not(.sg-meta)').forEach(x => x.hidden = R.seg !== R.segments.length - 1); }
+    if (st.mode === 'scroll') C.append(el('div', { class: 'r-end', text: '— fim —' }));
+  },
+  /* Tela: a letra inteira numa tela, em colunas, com a maior letra que couber */
+  fit(R) {
+    const C = $('#r-content'), sc = $('#r-scroll'); if (!C || R.s.settings.mode !== 'fit') return;
+    const H = sc.clientHeight, W = sc.clientWidth; if (!H || !W) return;
+    C.style.height = (H - 2) + 'px';
+    const want = R.s.settings.cols || 0, tries = want ? [want] : [1, 2, 3, 4];
+    const fits = () => C.scrollWidth <= C.clientWidth + 1 && C.scrollHeight <= C.clientHeight + 1;
+    let best = { cols: tries[0], px: 12 };
+    for (const n of tries) {
+      C.style.columnCount = n; let lo = 10, hi = Math.min(90, H / 4), ok = 0;
+      for (let k = 0; k < 9; k++) { const mid = (lo + hi) / 2; C.style.fontSize = mid + 'px'; if (fits()) { ok = mid; lo = mid; } else hi = mid; }
+      if (ok > best.px * 1.12 || (ok && best.px === 12)) best = { cols: n, px: ok || 10 };
+    }
+    C.style.columnCount = best.cols; C.style.fontSize = best.px + 'px';
+    $('#r-size').textContent = Math.round(best.px); $('#r-cols').textContent = '▥ ' + (want || 'Auto') + (want ? '' : ` (${best.cols})`);
+    R.setStatusText?.(fits() ? `Tela inteira · ${best.cols} coluna${best.cols > 1 ? 's' : ''}` : 'A letra é longa demais para uma tela: use Rolagem ou Seções');
+  },
+  /* pula para a próxima/anterior seção na rolagem (pedal Bluetooth, setas) */
+  jump(R, d) {
+    const sc = $('#r-scroll'), top = sc.getBoundingClientRect().top, pad = sc.clientHeight * 0.08;
+    const secs = [...$$('#r-content .sg-sec')]; if (!secs.length) return false;
+    const ys = secs.map(n => n.getBoundingClientRect().top - top + sc.scrollTop - pad);
+    let t;
+    if (d > 0) t = ys.find(y => y > sc.scrollTop + 4); else t = [...ys].reverse().find(y => y < sc.scrollTop - 4);
+    if (t == null) t = d > 0 ? sc.scrollHeight : 0;
+    sc.scrollTo({ top: Math.max(0, t), behavior: 'smooth' }); setTimeout(() => R.pos = sc.scrollTop, 400);
+    return true;
+  },
+  /* rolagem pela duração da música */
+  pxps(R) {
+    const d = R.s.song?.dur; if (!d) return null; const sc = $('#r-scroll');
+    const end = $('#r-content .r-end'); const dist = Math.max(1, (end ? end.offsetTop - sc.clientHeight * 0.5 : sc.scrollHeight - sc.clientHeight));
+    return dist / d * (R.s.settings.songMul || 1);
+  },
+  speedLabel(R) { const d = R.s.song?.dur; return d ? '⏱' + this.fmtDur(Math.round(d / (R.s.settings.songMul || 1))) : null; },
 };
 
 /* ===== Aba Pesquisar: busca no app inteiro (palavras, "frase exata", tipo, caderno, período) =====
