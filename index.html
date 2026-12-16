@@ -1228,6 +1228,20 @@ html[data-theme=dark] .sg-c{color:#ffb35c}
 
 /* nada do editor flutuando por cima do modo Tocar/Pregar */
 body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.reading .mk-menu{display:none!important}
+
+/* ===== Séries ===== */
+.sr-form{display:flex;flex-direction:column;gap:10px}.sr-form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+.sr-form input,.sr-form textarea,.sr-form select{font:inherit;font-weight:400}.sr-form textarea{resize:vertical;min-height:120px}
+.sr-row{display:flex;gap:12px;flex-wrap:wrap}.sr-row label{flex:1;min-width:130px}
+.sr-panel{margin:6px 0 14px;padding:12px 14px;border:1px solid color-mix(in srgb,#8764b8 35%,transparent);border-radius:12px;background:color-mix(in srgb,#8764b8 7%,transparent)}
+.sr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sr-top .btn{margin-left:auto}
+.sr-list{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:4px}
+.sr-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;cursor:pointer;background:var(--surface,transparent)}
+.sr-item:hover{background:color-mix(in srgb,#8764b8 12%,transparent)}.sr-item.next{outline:2px solid color-mix(in srgb,#8764b8 55%,transparent)}
+.sr-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#8764b8;color:#fff}
+.sr-t{flex:1;min-width:0;display:flex;flex-direction:column}.sr-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-st{flex:none;font-size:12px;color:var(--muted)}.sr-st.pregada{color:#107c10}.sr-st.em-preparo{color:#c27c0e}
+.sr-hint{margin-top:6px}.page-sub.sr-sub{color:#8764b8}[data-theme=dark] .page-sub.sr-sub{color:#b9a3e3}
 </style>
 </head>
 <body>
@@ -1457,7 +1471,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.96", "code": "b2c414", "at": "15/12 22:19", "notes": [{"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}, {"v": "3.12.85", "d": "12/08/2026", "items": ["Pesquisar: “🔖 Para terminar” limpa os outros filtros. Antes, uma tag que tinha ficado escolhida (ex.: “Para o livro”) somava com \"Para terminar\" e não aparecia nada. Agora:"]}]};
+<script>window.SS_BUILD = {"version": "3.12.97", "code": "3d47e4", "at": "15/12 22:56", "notes": [{"v": "3.12.97", "d": "15/12/2026", "items": ["📚 Séries de mensagens. Em “＋ Página ▾ › Nova série…”, dê o nome, os temas (um por linha, com o texto-base depois de um travessão se quiser), a data da 1ª mensagem e a frequência. O app cria a página da série e uma página para cada mensagem, já como subpáginas, numeradas e com as datas.", "A página da série mostra o resumo: mensagens numeradas, texto-base, data, situação (vazia, em preparo, pregada) e qual é a próxima. Tem também o botão ＋ Mensagem. No menu lateral, a série aparece com 📚, a contagem e a próxima mensagem.", "📚 Agrupar em série no modo Selecionar: marque as páginas e agrupe; cada uma leva as subpáginas junto. Uma página que já tinha subpáginas (do jeito do OneNote) pode virar série pelo menu ⋯ › “Transformar em série” ou pelo campo Tipo.", "Conector do Claude/Gemini: novas funções para criar uma série inteira e para pôr páginas dentro de uma série."]}, {"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}, {"v": "3.12.86", "d": "12/08/2026", "items": ["Faixa enxuta. Cada aba passa a ter uma linha só, com o essencial à vista e o resto em menus ▾:", "O botão ⌄ no fim da faixa mostra tudo (faixa completa) e o ⌃ volta.", "Exibir › Faixa › Esconder: ficam só os nomes das abas. Tocar numa aba abre a faixa por cima do texto, e ela fecha sozinha depois de usar.", "Os botões ↶ ↷ repetidos no fim de Formatação saíram: o ↶ ↷ do começo já desfaz tudo da página."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2503,6 +2517,7 @@ const App = {
       el('button', { class: 'on-item', onclick: () => { m.close(); this.indentPage(s.id, -1); } }, el('b', { text: '← Promover' }), el('span', { class: 'muted small', text: 'Volta um nível' })),
       el('button', { class: 'on-item', onclick: async () => { m.close(); const r = await SectionPicker.pick(`“${s.title}”`, true); if (r) this.moveSermons([s.id], r.sec, r.copy); } }, el('b', { text: '⇢ Mover / Copiar para outra seção' })),
       s.id !== this.cur?.id ? el('button', { class: 'on-item', onclick: () => { m.close(); Split.open(s.id); } }, el('b', { text: '◫ Abrir ao lado' }), el('span', { class: 'muted small', text: 'Consulta esta página enquanto escreve na atual' })) : null,
+      Series.is(s) ? el('button', { class: 'on-item', onclick: () => { m.close(); Series.addMessage(s); } }, el('b', { text: '＋ Mensagem nesta série' })) : Series.nbOk(s.sec) && !Book.is(s) ? el('button', { class: 'on-item', onclick: () => { m.close(); Series.convert(s); } }, el('b', { text: '📚 Transformar em série' }), el('span', { class: 'muted small', text: 'As subpáginas viram as mensagens numeradas' })) : null,
       el('button', { class: 'on-item', onclick: () => { m.close(); this.startSelect([s.id]); } }, el('b', { text: '☑ Selecionar várias' }), el('span', { class: 'muted small', text: 'Para mover, copiar ou excluir várias de uma vez' })),
       el('button', { class: 'on-item', onclick: () => { m.close(); this.open(s.id); this.deleteSermon(); } }, el('b', { class: 'danger-text', text: 'Excluir' }))) });
   },
@@ -2667,6 +2682,7 @@ const App = {
     this.sel ||= new Set(); this.renderBulk();
     if (!items.length) list.append(el('p', { class: 'muted pad', text: q ? 'Nada encontrado.' : kf ? 'Nenhuma página deste tipo neste caderno.' : 'Nenhuma ministração nesta seção.' }));
     if (!flat) { this.normalizeLevels(items); }
+    const sNum = {}; if (!flat) items.forEach(x => { if (Series.is(x)) Series.kids(x, items).forEach((k, i) => sNum[k.id] = i + 1); });
     const hidden = new Set(); { const stack = []; items.forEach((s, i) => { const lv = flat ? 0 : (s.level || 0); while (stack.length && stack.at(-1).lv >= lv) stack.pop(); if (stack.some(x => x.collapsed)) hidden.add(s.id); stack.push({ lv, collapsed: !!s.collapsed }); }); }
     for (const [idx, s] of items.entries()) {
       if (!flat && hidden.has(s.id)) continue;
@@ -2689,8 +2705,8 @@ const App = {
         ondragend: () => { document.body.classList.remove('dragging'); this._drag = null; } },
         hasKids ? el('button', { class: 'pg-tog', title: s.collapsed ? 'Mostrar subpáginas' : 'Recolher subpáginas', text: s.collapsed ? '▸' : '▾', onclick: e => { e.stopPropagation(); this.toggleCollapse(s.id); } }) : el('span', { class: 'pg-tog sp' }),
         el('div', { class: 'pg-main' },
-          el('div', { class: 'page-title' }, (s.title || 'Sem título') + (s.collapsed && hasKids ? ' …' : ''), Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''),
-          Book.is(s) ? Book.pageSub(s) : el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', preview].filter(Boolean).join(' · '))),
+          el('div', { class: 'page-title' }, (Series.is(s) ? '📚 ' : '') + (!flat && sNum[s.id] ? sNum[s.id] + ' · ' : '') + (s.title || 'Sem título') + (s.collapsed && hasKids ? ' …' : ''), Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''),
+          Book.is(s) ? Book.pageSub(s) : Series.is(s) && !flat ? el('div', { class: 'page-sub sr-sub' }, Series.sub(s, items)) : el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', preview].filter(Boolean).join(' · '))),
         flat ? null : el('button', { class: 'pg-menu icon-btn sm', title: 'Ordem, subpágina, mover…', text: '⋯', onclick: e => { e.stopPropagation(); this.pageMenu(s); } }));
       if (!flat) {
         row.addEventListener('dragover', e => { if (!this._drag || this._drag === s.id) return; e.preventDefault(); const r = row.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2; row.classList.toggle('drop-after', after); row.classList.toggle('drop-before', !after); });
@@ -2719,7 +2735,7 @@ const App = {
     } });
     const exp = el('button', { class: 'btn sm', text: 'Exportar…', disabled: !n, onclick: () => { const list = ids().map(id => this.sermons.get(id)).filter(Boolean); const sec = this.meta.sections.find(x => x.id === this.meta.currentSec); Porter.exportMany(list, sec ? sec.name : 'paginas'); } });
     this._bulkDel = del;
-    bar.append(el('span', { class: 'small', text: n ? `${n} selecionada(s)` : 'Toque nas páginas' }), all, mv, cp, PageKinds.bulkButton(ids, n), exp, del);
+    bar.append(el('span', { class: 'small', text: n ? `${n} selecionada(s)` : 'Toque nas páginas' }), all, mv, cp, PageKinds.bulkButton(ids, n), Series.bulkButton(ids, n), exp, del);
   },
   /* Move ou copia ministrações para outra seção */
   moveSermons(ids, secId, copy) {
@@ -2862,6 +2878,7 @@ const App = {
       C2aPublish.paint(s);
     }
     if (Song.isPage(s)) ed.append(Song.head(s));
+    if (Series.is(s)) ed.append(Series.panel(s));
     ed.append(el('div', { id: 'blocks' }));
     this.updateEstimate();
     const add = Book.is(s) ? Book.addBar(s) : Notes.simple(s) ? el('div', { class: 'add-bar' }, el('span', { class: 'muted', text: 'Adicionar:' }),
@@ -10110,18 +10127,19 @@ const PAGE_KINDS = [
   ['anotacao', 'Anotação', '🗒', '#5c6b7a', 'Anotação livre', 'notes'],
   ['reuniao', 'Reunião', '🤝', '#8a5a00', 'Pauta, decisões, próximos passos', 'notes'],
   ['outro', 'Outro', '📝', '#605e5c', 'Qualquer outro tipo'],
+  ['serie', 'Série', '📚', '#8764b8', 'Agrupa as mensagens de uma série', 'serie'],
 ];
 /* onde cada tipo aparece: 'notes' só em caderno de anotações; 'all' em qualquer um; sem marca, nos de ministração */
 const NOTE_KINDS = ['projeto', 'anotacao', 'reuniao', 'musica'];
 // tempo de cada tipo: [como medir, minutos padrão]
-const KIND_TIME = { musica: ['nenhum', 0], projeto: ['nenhum', 0], anotacao: ['nenhum', 0], reuniao: ['nenhum', 0], sermao: ['fala', 40], estudo: ['fala', 50], celula: ['fala', 20], devocional: ['leitura', 5], insight: ['nenhum', 0], outro: ['fala', 0] };
+const KIND_TIME = { musica: ['nenhum', 0], projeto: ['nenhum', 0], anotacao: ['nenhum', 0], reuniao: ['nenhum', 0], sermao: ['fala', 40], estudo: ['fala', 50], celula: ['fala', 20], devocional: ['leitura', 5], insight: ['nenhum', 0], outro: ['fala', 0], serie: ['nenhum', 0] };
 const READ_WPM = 200; // leitura silenciosa em português (conservador)
 const PageKinds = {
   forNb(nb) {
     nb ||= App.meta.notebooks.find(n => n.id === App.meta.currentNb);
     const notes = Notes.isNb(nb);
     if (notes) { const O = nb?.songs ? ['musica', 'anotacao', 'insight', 'outro'] : ['anotacao', 'reuniao', 'projeto', 'musica', 'insight', 'outro']; return O.map(id => PAGE_KINDS.find(k => k[0] === id)); }
-    return PAGE_KINDS.filter(k => k[5] !== 'notes');
+    return PAGE_KINDS.filter(k => k[5] !== 'notes' && k[5] !== 'serie');
   },
   timeMode(s) { return KIND_TIME[this.eff(s)]?.[0] || 'fala'; },
   userSetDur(s) { return s.durSet === true || (s.durSet === undefined && !!s.duration && s.duration !== 40); }, // páginas antigas: 40 era o padrão de toda página
@@ -10156,7 +10174,8 @@ const PageKinds = {
       Notes.isNb(Book.nbOf(App.meta.currentSec)) ? null : el('button', { class: 'mk-item ais-item', onclick: () => { box.remove(); AIStart.open(); } }, el('span', { class: 'pk-ic', text: '✦' }), el('span', { class: 'mk-l', text: 'Começar com IA…' }), el('kbd', { text: 'tema, texto ou continuar série' })),
       ...this.forNb().map(([id, label, ic, color, hint]) => el('button', { class: 'mk-item', onclick: () => { box.remove(); try { localStorage.setItem('ss-last-kind', id); } catch (e) { } App.newSermon({ kind: id, duration: KIND_TIME[id][1], durSet: false }); } },
         el('span', { class: 'pk-ic', style: { color }, text: ic }), el('span', { class: 'mk-l', text: label }), el('kbd', { text: hint }))),
-      el('button', { class: 'mk-item muted', onclick: () => { box.remove(); App.newSermon(); } }, el('span', { class: 'pk-ic', text: '▫' }), el('span', { class: 'mk-l', text: 'Sem tipo' }), el('kbd', { text: 'decido depois' })));
+      el('button', { class: 'mk-item muted', onclick: () => { box.remove(); App.newSermon(); } }, el('span', { class: 'pk-ic', text: '▫' }), el('span', { class: 'mk-l', text: 'Sem tipo' }), el('kbd', { text: 'decido depois' })),
+      Series.nbOk(App.meta.currentSec) ? el('button', { class: 'mk-item', onclick: () => { box.remove(); Series.create(); } }, el('span', { class: 'pk-ic', style: { color: '#8764b8' }, text: '📚' }), el('span', { class: 'mk-l', text: 'Nova série…' }), el('kbd', { text: 'nome + temas → páginas das mensagens' })) : null);
     document.body.append(box); const r = anchor.getBoundingClientRect();
     box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px'; box.style.top = Math.min(r.bottom + 4, innerHeight - box.offsetHeight - 8) + 'px';
     setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
@@ -10197,7 +10216,7 @@ const PageKinds = {
   // ── seletor no cabeçalho da página
   headSelect(s) {
     const sel = el('select', { id: 's-kind', title: 'O que é esta página — usado no filtro "Tipo" e na revisão com IA' },
-      el('option', { value: '', text: '— sem tipo —' }), ...this.forNb(Book.nbOf(s.sec)).map(([id, label, ic]) => el('option', { value: id, text: ic + ' ' + label, selected: s.kind === id })));
+      el('option', { value: '', text: '— sem tipo —' }), ...[...this.forNb(Book.nbOf(s.sec)), ...(Series.nbOk(s.sec) || s.kind === 'serie' ? [this.get('serie')] : [])].map(([id, label, ic]) => el('option', { value: id, text: ic + ' ' + label, selected: s.kind === id })));
     sel.onchange = () => { const was = Notes.simple(s); this.set(s, sel.value); App.renderPages(); if (was !== Notes.simple(s)) { App.flush(); App.renderEditor(); } };
     return el('label', { class: 'pk-head' }, 'Tipo ', sel);
   },
@@ -10239,6 +10258,149 @@ const Notes = {
   paint(s) {
     const on = this.simple(s); document.body.classList.toggle('pg-simple', on); Song.paintButton(s);
     const t = $('#s-title'); if (t) t.placeholder = on ? 'Título' : 'Título da ministração';
+  },
+};
+
+/* ===== Séries de mensagens =====
+   Uma série é uma página do tipo "serie" com as mensagens como subpáginas (como no OneNote).
+   - "Nova série": nome + temas → cria a página da série e uma página (vazia) para cada tema.
+   - "Agrupar em série" (modo Selecionar): junta as páginas marcadas debaixo de uma série nova.
+   - A página da série mostra o resumo: mensagens numeradas, datas, texto-base, próxima a pregar. */
+const Series = {
+  is(s) { return !!s && s.kind === 'serie'; },
+  nbOk(sec) { const nb = Book.nbOf(sec); return nb && !Book.isNb(nb) && !Notes.isNb(nb); },
+  // filhos diretos (e o fim do bloco) de uma série dentro da lista da seção
+  kids(s, list) {
+    list ||= App.pageList(s.sec); const i = list.findIndex(x => x.id === s.id); if (i < 0) return [];
+    const lv = s.level || 0, out = [];
+    for (let k = i + 1; k < list.length && (list[k].level || 0) > lv; k++) if ((list[k].level || 0) === lv + 1) out.push(list[k]);
+    return out;
+  },
+  num(s, list) { // número da mensagem dentro da série (ou 0)
+    list ||= App.pageList(s.sec); const i = list.findIndex(x => x.id === s.id); if (i <= 0) return 0;
+    const lv = s.level || 0; if (!lv) return 0;
+    for (let k = i - 1; k >= 0; k--) { const l = list[k].level || 0; if (l < lv) return this.is(list[k]) && l === lv - 1 ? this.kids(list[k], list).indexOf(s) + 1 : 0; }
+    return 0;
+  },
+  words(s) { return Estimate.ofBlocks(s.blocks || [], 1).words || 0; },
+  status(s) {
+    if ((s.preached || []).length) return ['pregada', '✅'];
+    const w = this.words(s); return w < 25 ? ['vazia', '○'] : ['em preparo', '✎'];
+  },
+  next(kids) { const t = todayISO(); return kids.find(k => !(k.preached || []).length && (!k.date || k.date >= t)) || null; }, // na ordem da série; datas passadas não contam
+  fdate(d) { return d ? new Date(d + 'T12:00').toLocaleDateString(DL(), { day: '2-digit', month: '2-digit' }) : ''; },
+  sub(s, list) { // linha de baixo no menu lateral
+    const k = this.kids(s, list), n = this.next(k);
+    return `${k.length} mensage${k.length === 1 ? 'm' : 'ns'}` + (n ? ` · próxima: ${n.title || 'sem título'}${n.date ? ' ' + this.fdate(n.date) : ''}` : k.length && k.every(x => (x.preached || []).length) ? ' · todas pregadas' : '');
+  },
+  addDays(iso, n) { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); },
+  // "Título — Rm 8:28" ou "Título | Rm 8:28"
+  parseTheme(line) { const m = line.match(/^(.*?)\s+(?:—|–|-{1,2}|\|)\s+(.+)$/); return m ? { title: m[1].trim(), passage: m[2].trim() } : { title: line.trim(), passage: '' }; },
+
+  /* ---- insere páginas na seção na posição certa (ordem manual + níveis) ---- */
+  place(secId, pages, at) {
+    const l = App.sectionSermons(secId).filter(x => !pages.includes(x));
+    const manual = l.some(x => x.order != null);
+    if (at == null) { // seção por data → série no topo; ordem manual → logo abaixo da página aberta (ou no fim)
+      if (!manual) at = 0;
+      else { const ci = App.cur ? l.findIndex(x => x.id === App.cur.id) : -1; at = ci >= 0 ? App.blockEnd(l, ci) + 1 : l.length; }
+    }
+    l.splice(at, 0, ...pages); App.normalizeLevels(l);
+    l.forEach((x, i) => { if (x.order !== i) { x.order = i; if (!pages.includes(x)) App.touch(x); } });
+  },
+
+  /* ---- Nova série ---- */
+  create(prefill = {}) {
+    if (!App.meta.currentSec) return UI.toast('Crie uma seção primeiro');
+    if (!this.nbOk(App.meta.currentSec)) return UI.toast('Séries ficam em cadernos de ministrações.');
+    const kindOpts = PageKinds.forNb().filter(k => !NOTE_KINDS.includes(k[0])).map(([id, l, ic]) => `<option value="${id}" ${id === 'sermao' ? 'selected' : ''}>${ic} ${l}</option>`).join('');
+    const nextSun = (() => { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); return d.toISOString().slice(0, 10); })();
+    const body = el('div', { class: 'sr-form' });
+    body.innerHTML = `
+      <label>Nome da série <input id="sr-name" placeholder="Ex.: O Som dos Adoradores" value="${esc(prefill.name || '')}"></label>
+      <label>Texto-base da série <span class="muted small">(opcional)</span> <input id="sr-passage" placeholder="Ex.: Mc 4"></label>
+      <label>Temas das mensagens <span class="muted small">— um por linha; se quiser, o texto-base depois de um travessão</span>
+        <textarea id="sr-themes" rows="6" placeholder="O Som que Cria e Semeia — Gn 1:1-3\nO Som que Atrai o Fogo — Rm 12:1-2\nO Solo antes da Colheita — Mc 4:3-20\nA Semente que Não Volta Vazia — Is 55:10-11"></textarea></label>
+      <div class="sr-row">
+        <label>Tipo <select id="sr-kind">${kindOpts}</select></label>
+        <label>1ª mensagem <input type="date" id="sr-start" value="${nextSun}"></label>
+        <label>Frequência <select id="sr-freq"><option value="7" selected>Semanal</option><option value="14">Quinzenal</option><option value="1">Diária</option><option value="0">Sem datas</option></select></label>
+      </div>
+      <p class="muted small">Cria a página da série e uma página vazia para cada tema, já como subpáginas. Dá para acrescentar, tirar ou mudar a ordem depois.</p>`;
+    UI.modal({ title: '📚 Nova série', body, wide: true, actions: [{ label: 'Cancelar' }, { label: 'Criar série', primary: true, onClick: () => {
+      const name = $('#sr-name').value.trim(); if (!name) { UI.toast('Dê um nome para a série'); return false; }
+      const themes = $('#sr-themes').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => this.parseTheme(x));
+      this.build({ name, passage: $('#sr-passage').value.trim(), kind: $('#sr-kind').value, start: $('#sr-start').value, freq: +$('#sr-freq').value, themes });
+    } }] });
+  },
+  build({ name, passage = '', kind = 'sermao', start = '', freq = 7, themes = [] }) {
+    const sec = App.meta.currentSec, lv = 0;
+    const head = Object.assign(blankSermon(sec), { title: name, passage, kind: 'serie', duration: 0, durSet: false, date: start || todayISO(), level: lv,
+      blocks: [{ id: uid(), type: 'text', html: '' }] });
+    const kids = themes.map((t, i) => Object.assign(blankSermon(sec), { title: t.title, passage: t.passage, kind, duration: KIND_TIME[kind]?.[1] ?? 40, durSet: false,
+      date: start && freq ? this.addDays(start, i * freq) : (start || todayISO()), level: lv + 1 }));
+    [head, ...kids].forEach(p => App.sermons.set(p.id, p));
+    this.place(sec, [head, ...kids]);
+    [head, ...kids].forEach(p => App.touch(p)); App.flush(); App.renderNav(); App.open(head.id);
+    UI.toast(`📚 Série “${name}” criada${kids.length ? ` com ${kids.length} mensage${kids.length === 1 ? 'm' : 'ns'}` : ''}.`);
+    return head;
+  },
+
+  /* ---- Agrupar páginas selecionadas ---- */
+  async group(ids) {
+    const sec = App.meta.currentSec, l = App.pageList(sec);
+    const sel = l.filter(x => ids.includes(x.id)); if (!sel.length) return UI.toast('Marque as páginas desta seção.');
+    if (!this.nbOk(sec)) return UI.toast('Séries ficam em cadernos de ministrações.');
+    const name = await UI.ask('Nome da série', '', 'Ex.: O Som dos Adoradores'); if (!name) return;
+    // cada página marcada leva junto as subpáginas dela (que não estejam marcadas)
+    const taken = new Set(), blocks = [];
+    for (const s of sel) { if (taken.has(s.id)) continue; const i = l.indexOf(s), j = App.blockEnd(l, i); const blk = l.slice(i, j + 1).filter(x => !taken.has(x.id) && (x === s || !ids.includes(x.id))); blk.forEach(x => taken.add(x.id)); blocks.push(blk); }
+    const first = l.indexOf(sel[0]), baseLv = Math.min(1, sel[0].level || 0);
+    const head = Object.assign(blankSermon(sec), { title: name, kind: 'serie', duration: 0, durSet: false, date: sel.map(x => x.date).filter(Boolean).sort()[0] || todayISO(), level: baseLv, blocks: [{ id: uid(), type: 'text', html: '' }] });
+    App.sermons.set(head.id, head);
+    const rest = l.filter(x => !taken.has(x.id)); let at = rest.findIndex((x, k) => l.indexOf(x) > first); if (at < 0) at = rest.length;
+    const moved = [];
+    for (const blk of blocks) { const shift = baseLv + 1 - (blk[0].level || 0); blk.forEach(x => { x.level = Math.max(0, Math.min(2, (x.level || 0) + shift)); moved.push(x); }); }
+    rest.splice(at, 0, head, ...moved); App.normalizeLevels(rest);
+    rest.forEach((x, i) => { x.order = i; App.touch(x); });
+    App.flush(); App.sel = new Set(); App.selMode = false; App.renderNav(); App.open(head.id);
+    UI.toast(`📚 ${blocks.length} página(s) agrupada(s) na série “${name}”.`);
+  },
+  bulkButton(ids, n) {
+    if (!this.nbOk(App.meta.currentSec)) return null;
+    return el('button', { class: 'btn sm', text: '📚 Agrupar em série', disabled: !n, title: 'Cria uma série com as páginas marcadas como mensagens', onclick: () => this.group(ids()) });
+  },
+  // transformar uma página que já tem subpáginas (do jeito antigo) em série
+  convert(s) { PageKinds.set(s, 'serie'); App.flush(); App.renderNav(); if (App.cur === s) App.renderEditor(); UI.toast('📚 Agora esta página é uma série: as subpáginas viram as mensagens.'); },
+
+  /* ---- mensagem nova no fim da série ---- */
+  addMessage(s) {
+    const l = App.pageList(s.sec), i = l.findIndex(x => x.id === s.id), j = App.blockEnd(l, i), k = this.kids(s, l), last = k[k.length - 1];
+    const kind = last?.kind && last.kind !== 'serie' ? last.kind : 'sermao';
+    let date = todayISO(); if (k.length >= 2 && k.at(-1).date && k.at(-2).date) { const gap = Math.round((new Date(k.at(-1).date) - new Date(k.at(-2).date)) / 864e5); date = this.addDays(k.at(-1).date, gap > 0 ? gap : 7); } else if (last?.date) date = this.addDays(last.date, 7);
+    const p = Object.assign(blankSermon(s.sec), { title: `Mensagem ${k.length + 1}`, kind, duration: KIND_TIME[kind]?.[1] ?? 40, durSet: false, date, level: (s.level || 0) + 1 });
+    App.sermons.set(p.id, p); this.place(s.sec, [p], j + 1); App.touch(p); App.flush(); App.renderNav(); App.open(p.id);
+    setTimeout(() => { const t = $('#s-title'); t && (t.focus(), t.select()); }, 50);
+  },
+
+  /* ---- resumo dentro da página da série ---- */
+  panel(s) {
+    const l = App.pageList(s.sec), k = this.kids(s, l), nx = this.next(k);
+    const box = el('div', { class: 'sr-panel' });
+    box.append(el('div', { class: 'sr-top' },
+      el('b', { text: `📚 ${k.length} mensage${k.length === 1 ? 'm' : 'ns'}` }),
+      el('span', { class: 'muted small', text: [k.filter(x => (x.preached || []).length).length + ' pregada(s)', nx ? `próxima: ${nx.title || 'sem título'}${nx.date ? ' em ' + this.fdate(nx.date) : ''}` : ''].filter(Boolean).join(' · ') }),
+      el('button', { class: 'btn sm', text: '＋ Mensagem', title: 'Acrescentar uma mensagem no fim da série', onclick: () => this.addMessage(s) })));
+    if (!k.length) box.append(el('p', { class: 'muted small', text: 'Nenhuma mensagem ainda. Use “＋ Mensagem” ou arraste páginas para baixo desta, como subpáginas.' }));
+    const ol = el('ol', { class: 'sr-list' });
+    k.forEach((m, i) => { const [st, ic] = this.status(m);
+      ol.append(el('li', { class: 'sr-item' + (m === nx ? ' next' : ''), onclick: () => App.open(m.id) },
+        el('span', { class: 'sr-n', text: String(i + 1) }),
+        el('span', { class: 'sr-t' }, el('b', { text: m.title || 'Sem título' }), el('span', { class: 'muted small', text: [m.passage, m.date ? this.fdate(m.date) : ''].filter(Boolean).join(' · ') })),
+        el('span', { class: 'sr-st ' + st.replace(' ', '-'), title: st, text: ic + ' ' + st }))); });
+    box.append(ol);
+    box.append(el('div', { class: 'muted small sr-hint', text: 'Abaixo: anotações gerais da série (objetivo, público, ideias que atravessam as mensagens).' }));
+    return box;
   },
 };
 
