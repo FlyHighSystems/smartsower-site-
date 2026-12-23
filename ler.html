@@ -27,6 +27,7 @@ h2{color:var(--accent);font-size:1.25em;margin:1.4em 0 .4em;line-height:1.25}
 .call{margin:.8em 0;padding:.5em .9em;border-radius:.4em;background:var(--card);border-left:.18em solid var(--accent)}
 .call small{display:block;font-size:.6em;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent)}
 .text div{margin-bottom:.35em}
+table{border-collapse:collapse;max-width:100%;margin:.6em 0}td,th{border:1px solid color-mix(in srgb,currentColor 20%,transparent);padding:.35em .6em;vertical-align:top;text-align:left}
 figure{margin:1em 0}img{max-width:100%;border-radius:.3em}figcaption{font-size:.7em;color:var(--muted)}
 img.ink{background:#fff;padding:.4em;border-radius:.4em}
 .msg{text-align:center;color:var(--muted);padding:80px 20px;font-size:18px}
@@ -64,7 +65,7 @@ ul.cl>li.done::before{background-color:var(--cl-c);border-color:var(--cl-c);back
   document.getElementById('th').onclick = function () { th = { light: 'sepia', sepia: 'dark', dark: 'light' }[th] || 'light'; apply(); };
   function msg(t) { C.innerHTML = ''; var d = document.createElement('div'); d.className = 'msg'; d.textContent = t; C.appendChild(d); }
   // Sanitiza o HTML recebido (só marcas de formatação; imagens apenas data:)
-  var OK = { H1: 1, H2: 1, H3: 1, P: 1, DIV: 1, SPAN: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, SUP: 1, SUB: 1, BR: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, FIGURE: 1, FIGCAPTION: 1, IMG: 1, SMALL: 1, MARK: 1 };
+  var OK = { H1: 1, H2: 1, H3: 1, P: 1, DIV: 1, SPAN: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, SUP: 1, SUB: 1, BR: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, FIGURE: 1, FIGCAPTION: 1, IMG: 1, SMALL: 1, MARK: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1 };
   function clean(html) {
     var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html'), root = doc.body.firstChild;
     (function walk(n) {
@@ -72,7 +73,7 @@ ul.cl>li.done::before{background-color:var(--cl-c);border-color:var(--cl-c);back
         if (c.nodeType !== 1) { if (c.nodeType !== 3) c.remove(); return; }
         if (!OK[c.tagName]) { while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
         Array.prototype.slice.call(c.attributes).forEach(function (a) {
-          var keep = a.name === 'class' || (c.tagName === 'IMG' && a.name === 'src' && /^data:image\/(png|jpe?g|gif|webp);/i.test(a.value)) || (a.name === 'style' && /^(\s*(color|background-color|text-align)\s*:[^;]{1,40};?){1,3}\s*$/.test(a.value)) || (c.tagName === 'IMG' && a.name === 'style' && /^\s*width:\s*\d{1,3}%;?\s*$/.test(a.value)) || a.name === 'alt';
+          var keep = a.name === 'class' || (c.tagName === 'IMG' && a.name === 'src' && /^data:image\/(png|jpe?g|gif|webp);/i.test(a.value)) || (a.name === 'style' && /^(\s*(color|background-color|text-align)\s*:[^;]{1,40};?){1,3}\s*$/.test(a.value)) || (c.tagName === 'IMG' && a.name === 'style' && /^\s*width:\s*(\d{1,3}%|\d{1,4}px);?\s*$/.test(a.value)) || a.name === 'alt' || (/^T[DH]$/.test(c.tagName) && /^(col|row)span$/.test(a.name) && /^\d{1,3}$/.test(a.value));
           if (!keep) c.removeAttribute(a.name);
         });
         if (c.tagName === 'IMG' && !c.getAttribute('src')) { c.remove(); return; }

@@ -163,6 +163,8 @@ body[data-inktool=eraser] .ink-canvas{cursor:cell}
 .img-h.nw,.img-h.se{cursor:nwse-resize}.img-h.ne,.img-h.sw{cursor:nesw-resize}.img-h.w,.img-h.e{cursor:ew-resize}
 .img-pct{display:none;position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;border-radius:6px;padding:2px 7px;pointer-events:none}.img-box.sizing .img-pct{display:block}
 body.page-ro .img-h{display:none}
+.b-body img,.r-text img,#print-area td img{max-width:100%;height:auto;border-radius:6px;vertical-align:top}
+.img-float{position:fixed;z-index:40;pointer-events:none;box-shadow:0 0 0 2px var(--accent);border-radius:6px}.img-float[hidden]{display:none}.img-float .img-h{opacity:1;pointer-events:auto}.img-float.sizing .img-pct{display:block}
 .b-caption{font-size:calc(14px*var(--ez));color:var(--muted);margin-top:4px}
 .add-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:26px;padding-top:14px;border-top:1px dashed var(--line)}
 .chip{border:1px solid var(--line);background:var(--input);border-radius:999px;padding:6px 12px;min-height:34px;font-size:14px}
@@ -1481,7 +1483,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.98", "code": "b6017b", "at": "23/12 14:16", "notes": [{"v": "3.12.98", "d": "23/12/2026", "items": ["🖼 Redimensionar imagem. Passe o mouse ou toque na imagem e arraste os quadradinhos das bordas: ela diminui ou aumenta sem deformar, e a porcentagem aparece enquanto você arrasta. Duplo clique num quadradinho volta ao tamanho original, e ↶ Desfazer também funciona.", "O tamanho escolhido vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.97", "d": "15/12/2026", "items": ["📚 Séries de mensagens. Em “＋ Página ▾ › Nova série…”, dê o nome, os temas (um por linha, com o texto-base depois de um travessão se quiser), a data da 1ª mensagem e a frequência. O app cria a página da série e uma página para cada mensagem, já como subpáginas, numeradas e com as datas.", "A página da série mostra o resumo: mensagens numeradas, texto-base, data, situação (vazia, em preparo, pregada) e qual é a próxima. Tem também o botão ＋ Mensagem. No menu lateral, a série aparece com 📚, a contagem e a próxima mensagem.", "📚 Agrupar em série no modo Selecionar: marque as páginas e agrupe; cada uma leva as subpáginas junto. Uma página que já tinha subpáginas (do jeito do OneNote) pode virar série pelo menu ⋯ › “Transformar em série” ou pelo campo Tipo.", "Conector do Claude/Gemini: novas funções para criar uma série inteira e para pôr páginas dentro de uma série."]}, {"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}]};
+<script>window.SS_BUILD = {"version": "3.12.98", "code": "32478f", "at": "23/12 14:19", "notes": [{"v": "3.12.98", "d": "23/12/2026", "items": ["🖼 Redimensionar imagem. Passe o mouse ou toque na imagem e arraste os quadradinhos das bordas: ela diminui ou aumenta sem deformar, e a porcentagem aparece enquanto você arrasta. Duplo clique num quadradinho volta ao tamanho original, e ↶ Desfazer também funciona.", "Imagem dentro de tabela (ou no meio do texto) também ganha os quadradinhos. Ela agora aparece no link de leitura e nos livros em PDF/EPUB; antes sumia. O link de leitura passou a mostrar as tabelas.", "O tamanho escolhido vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.97", "d": "15/12/2026", "items": ["📚 Séries de mensagens. Em “＋ Página ▾ › Nova série…”, dê o nome, os temas (um por linha, com o texto-base depois de um travessão se quiser), a data da 1ª mensagem e a frequência. O app cria a página da série e uma página para cada mensagem, já como subpáginas, numeradas e com as datas.", "A página da série mostra o resumo: mensagens numeradas, texto-base, data, situação (vazia, em preparo, pregada) e qual é a próxima. Tem também o botão ＋ Mensagem. No menu lateral, a série aparece com 📚, a contagem e a próxima mensagem.", "📚 Agrupar em série no modo Selecionar: marque as páginas e agrupe; cada uma leva as subpáginas junto. Uma página que já tinha subpáginas (do jeito do OneNote) pode virar série pelo menu ⋯ › “Transformar em série” ou pelo campo Tipo.", "Conector do Claude/Gemini: novas funções para criar uma série inteira e para pôr páginas dentro de uma série."]}, {"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}, {"v": "3.12.90", "d": "12/09/2026", "items": ["🔖 “Parei aqui” agora se chama “Continuar daqui”: no texto, na faixa Inserir, no botão direito, na lista de páginas e nas dicas. Os marcadores que já existiam passam a mostrar o nome novo sozinhos."]}, {"v": "3.12.89", "d": "12/09/2026", "items": ["Tabelas com visual moderno: cantos arredondados, cabeçalho levemente colorido, linhas alternadas bem suaves e bordas finas. Funciona no editor, nos temas claro e escuro, no modo Pregar, no telão, no link de leitura e no PDF. O Word continua com cantos retos, porque o formato do Word não tem tabela arredondada."]}, {"v": "3.12.88", "d": "12/08/2026", "items": ["▦ Tabelas no meio do texto.", "⇄ Transformar o trecho em… (barra flutuante ao selecionar, e menu do botão direito): o texto selecionado vira um bloco de Intertítulo, Ponto, Introdução, Ilustração, Aplicação, Frase-chave, Conclusão, Versículo ou outro tipo seu. O texto antes e depois continua no bloco original."]}, {"v": "3.12.87", "d": "12/08/2026", "items": ["Topo da página mais limpo.", "Na faixa completa (⌄), tudo volta a aparecer como antes."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2444,6 +2446,7 @@ const App = {
     this.safe('Undo', () => Undo.init());
     this.safe('Faixa', () => Rib.init());
     this.safe('Tabela', () => Table.init());
+    this.safe('Tamanho da imagem', () => ImgSize.init());
     this.booted = true; Boot.done();
     if (DB.volatile) UI.toast('Atenção: armazenamento local indisponível aqui. Faça backup (Exportar › Backup).');
     document.addEventListener('keydown', e => {
@@ -3291,6 +3294,12 @@ function sanitizeHTML(html, inlineOnly = false) {
       if (['SCRIPT', 'STYLE', 'META', 'LINK', 'TITLE', 'XML', 'HEAD'].includes(c.tagName) || c.tagName.includes(':')) { c.remove(); continue; }
       walk(c);
       const st = c.getAttribute('style') || '';
+      /* imagem no meio do texto: só as guardadas na própria página (data:), com a largura escolhida */
+      if (c.tagName === 'IMG' && !inlineOnly && /^data:image\/(png|jpe?g|gif|webp|bmp);/i.test(c.getAttribute('src') || '')) {
+        const w = (st.match(/(?:^|;)\s*width:\s*(\d{1,4})(?:\.\d+)?px/i) || [])[1];
+        [...c.attributes].forEach(a => { if (a.name !== 'src' && a.name !== 'alt') c.removeAttribute(a.name); });
+        if (w) c.setAttribute('style', `width:${w}px`); continue;
+      }
       /* “embrulhos”: o navegador às vezes envolve todo o trecho copiado num <span>/<b> com o negrito do 1º título
          (ou o Google Docs num <b style="font-weight:normal">). Se o embrulho contém parágrafos/listas, ou diz
          “peso normal”, ele é desfeito — o negrito fica só onde ele é de verdade. */
@@ -3460,7 +3469,7 @@ const ImgSize = {
   /* largura em px para o Word, onde a página tem maxPx de largura */
   px(w, h, pct, maxPx) { return pct ? [Math.round(maxPx * pct / 100), Math.round(maxPx * pct / 100 * h / w)] : [w, h]; },
   el(b) {
-    const box = el('div', { class: 'img-box', tabindex: '0', title: 'Arraste os quadradinhos para mudar o tamanho', style: this.style(b) }, el('img', { class: 'b-img', src: b.src, alt: '', draggable: 'false' }));
+    const box = el('div', { class: 'img-box', tabindex: '0', title: 'Arraste os quadradinhos para mudar o tamanho', style: this.style(b) }, el('img', { class: 'b-img', src: b.src, alt: '' }));
     const tip = el('span', { class: 'img-pct' });
     for (const d of ['nw', 'ne', 'sw', 'se', 'w', 'e']) {
       const h = el('span', { class: 'img-h ' + d, title: 'Arraste para mudar o tamanho · duplo clique volta ao original' });
@@ -3481,6 +3490,42 @@ const ImgSize = {
     }
     box.append(tip); return box;
   },
+  /* imagem no meio do texto (ex.: arrastada para dentro de uma tabela): a moldura flutua por cima e nunca entra no texto salvo.
+     Largura em px no style da própria imagem (em % a coluna da tabela mudaria junto). */
+  editable(n) { return n?.tagName === 'IMG' && n.closest('#blocks .b-body[contenteditable="true"]') && Shared.canEdit(App.cur) ? n : null; },
+  place() {
+    const i = this.cur; if (!i) return;
+    if (!this.editable(i)) return this.hide();
+    const r = i.getBoundingClientRect(), v = $('#editor').getBoundingClientRect();
+    Object.assign(this.box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', visibility: r.bottom < v.top || r.top > v.bottom ? 'hidden' : 'visible' });
+  },
+  show(i) { this.cur = i; this.box.hidden = false; this.place(); },
+  hide() { this.cur = null; this.sel = false; this.box.hidden = true; },
+  init() {
+    const tip = el('span', { class: 'img-pct' }), box = this.box = el('div', { class: 'img-float', hidden: true }, tip);
+    for (const d of ['nw', 'ne', 'sw', 'se', 'w', 'e']) {
+      const h = el('span', { class: 'img-h ' + d, title: 'Arraste para mudar o tamanho · duplo clique volta ao original' });
+      h.addEventListener('pointerdown', e => {
+        const i = this.cur; if (e.button || !this.editable(i)) return;
+        e.preventDefault(); this.sel = true; h.setPointerCapture(e.pointerId);
+        const x0 = e.clientX, w0 = i.offsetWidth, max = i.closest('.b-body').clientWidth, dir = d.includes('w') ? -1 : 1; let moved = false;
+        const mv = ev => {
+          if (!moved && Math.abs(ev.clientX - x0) < 3) return; moved = true;
+          i.style.width = Math.round(clamp(w0 + dir * (ev.clientX - x0), 24, max)) + 'px'; tip.textContent = i.offsetWidth + ' px'; box.classList.add('sizing'); this.place();
+        };
+        const end = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', end); h.removeEventListener('pointercancel', end); box.classList.remove('sizing'); if (moved) this.save(i); };
+        h.addEventListener('pointermove', mv); h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+      });
+      h.addEventListener('dblclick', () => { const i = this.cur; if (!this.editable(i) || !i.style.width) return; i.style.width = ''; this.save(i); });
+      box.append(h);
+    }
+    document.body.append(box);
+    document.addEventListener('pointermove', e => { if (e.buttons || box.contains(e.target)) return; const i = this.editable(e.target); if (i) { if (i !== this.cur) this.sel = false; this.show(i); } else if (!this.sel) this.hide(); });
+    document.addEventListener('pointerdown', e => { if (box.contains(e.target)) return; const i = this.editable(e.target); if (i) { this.show(i); this.sel = true; } else this.hide(); }, true);
+    const q = () => { if (this.cur) requestAnimationFrame(() => this.place()); };
+    document.addEventListener('scroll', q, true); document.addEventListener('input', q); addEventListener('resize', q);
+  },
+  save(i) { i.closest('.b-body')?.dispatchEvent(new Event('input', { bubbles: true })); this.place(); },
 };
 function imageFileToDataURL(file, maxW = 1600) {
   return new Promise((res, rej) => {
@@ -4770,7 +4815,7 @@ const DocxWriter = {
       if (meta) body += para(run(meta, { color: '605E5C' }), { spacing: 240 });
       let n = 0;
       for (const b of pg.blocks || []) {
-        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
+        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !/<img/i.test(b.html || '') && !b.ref) continue;
         if (b.type === 'point') body += para(run(`${++n}. ${htmlToText(b.html)}`), { style: 'Heading1' });
         else if (b.type === 'text') body += htmlParas(b.html);
         else if (b.type === 'subhead') body += para(run(htmlToText(b.html), { b: 1 }), { style: 'Heading2' });
@@ -5025,7 +5070,7 @@ const Porter = {
       if (meta) P.append(el('div', { class: 'p-meta', text: meta }));
       let n = 0;
       for (const b of pg.blocks || []) {
-        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !b.ref) continue;
+        if (b.type !== 'image' && b.type !== 'ink' && !htmlToText(b.html) && !/<img/i.test(b.html || '') && !b.ref) continue;
         if (b.type === 'point') P.append(Marks.tag(el('h2', { text: `${++n}. ${htmlToText(b.html)}` }), b));
         else if (b.type === 'subhead') P.append(Marks.tag(el('h3', { text: htmlToText(b.html) }), b));
         else if (b.type === 'verse') P.append(Marks.tag(el('blockquote', { class: 'p-verse' }, el('b', { text: (b.ref || '') + (b.version ? ' (' + (Bible.info(b.version)?.short || '') + ')' : '') }), el('div', { html: b.html || '' })), b));
@@ -7678,7 +7723,7 @@ const Share = {
     if (meta) box.append(el('p', { class: 'meta', text: meta }));
     let n = 0;
     for (const b of s.blocks) {
-      if (b.type !== 'image' && b.type !== 'ink' && b.type !== 'mind' && !htmlToText(b.html) && !b.ref) continue;
+      if (b.type !== 'image' && b.type !== 'ink' && b.type !== 'mind' && !htmlToText(b.html) && !/<img/i.test(b.html || '') && !b.ref) continue;
       if (b.type === 'point') box.append(Marks.tag(el('h2', { text: `${++n}. ${htmlToText(b.html)}` }), b, true));
       else if (b.type === 'verse') box.append(Marks.tag(el('blockquote', { class: 'verse' }, el('div', { class: 'ref', text: (b.ref || '') + (b.version ? ' · ' + (Bible.info(b.version)?.short || '') : b.verLabel ? ' · ' + b.verLabel : '') }), el('div', { html: sanitizeHTML(b.html || '') })), b, true));
       else if (isCallout(b.type)) box.append(Marks.tag(el('div', { class: 'call', 'data-c': blockColor(b.type) }, el('small', { text: BLOCK_TYPES[b.type]?.label || '' }), el('div', { html: sanitizeHTML(b.html || '') })), b, true));
@@ -9770,7 +9815,7 @@ const BookExport = {
       if (b.type === 'ink') { if (b.ink?.strokes?.length) { const v = { hr: inkContentHR(b.ink), strokes: b.ink.strokes }; out.push({ k: 'img', src: inkToDataURL(v, 1200, '#ffffff'), w: 600, h: 600 * v.hr }); } continue; }
       if (b.type === 'mind' && b.mind) { const im = Mind.png(b.mind); out.push({ k: 'img', src: im.src, w: Math.min(600, im.w), h: Math.round(im.h * Math.min(600, im.w) / im.w) }); continue; }
       if (b.type === 'image') { if (b.src) out.push({ k: 'img', src: b.src, cap: b.html, pct: b.w }); continue; }
-      if (!htmlToText(b.html || '') && !b.ref) continue;
+      if (!htmlToText(b.html || '') && !/<img/i.test(b.html || '') && !b.ref) continue;
       if (b.type === 'subhead' || b.type === 'point') out.push({ k: 'h', html: b.html });
       else if (b.type === 'verse') out.push({ k: 'verse', html: b.html, ref: (b.ref || '') + (b.version ? ', ' + (Bible.info(b.version)?.short || '') : b.verLabel ? ', ' + b.verLabel : '') });
       else if (b.type === 'quote') out.push({ k: 'q', html: b.html });
