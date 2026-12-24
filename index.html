@@ -773,7 +773,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .tr-bibles{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px}
 .tr-opt{display:flex;align-items:center;gap:8px;font-size:14px}.tr-opt.off span{opacity:.6}.tr-opt .btn{margin-left:auto}
 
-.app-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 6px}.app-foot .app-ver{margin-top:0;padding:10px 6px}
+.app-foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:0 6px}.app-foot .app-ver{margin-top:0;padding:10px 6px}
 .tour-block{position:fixed;inset:0;z-index:9990;background:transparent}
 .tour-hole{position:fixed;z-index:9991;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,6,20,.62);outline:2px solid #c98cff;pointer-events:none;transition:all .25s ease}
 .tour-card{position:fixed;z-index:9992;background:var(--panel,#fff);color:var(--text);border-radius:14px;padding:16px 18px 12px;box-shadow:0 18px 50px #0006;transition:top .25s,left .25s}
@@ -1260,6 +1260,11 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 .sr-t{flex:1;min-width:0;display:flex;flex-direction:column}.sr-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sr-st{flex:none;font-size:12px;color:var(--muted)}.sr-st.pregada{color:#107c10}.sr-st.em-preparo{color:#c27c0e}
 .sr-hint{margin-top:6px}.page-sub.sr-sub{color:#8764b8}[data-theme=dark] .page-sub.sr-sub{color:#b9a3e3}
+.ky-list{margin-top:10px}.ky-list h4{margin:16px 0 2px}.ky-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.ky-l{flex:1 1 45%;min-width:0}.ky-k{flex:0 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.ky-c{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding-left:8px}.ky-c kbd{font:inherit;font-size:13px;white-space:nowrap}
+.ky-c button{border:0;background:none;color:var(--muted);cursor:pointer;padding:5px 8px;font-size:11px}.ky-c button:hover{color:var(--text)}
+.ky-row .btn.on{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1418,7 +1423,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
     </div>
     <div id="sec-list"></div>
     <button class="btn link" id="sec-add">＋ Adicionar seção</button>
-    <div class="app-foot"><button class="app-ver" id="app-guide" title="Ver o guia de como usar o app">❓ Guia</button><button class="app-ver" id="app-dl" title="Baixar instaladores para Windows e Android">⬇ Apps</button><button class="app-ver" id="app-ver" title="Novidades desta versão"></button></div>
+    <div class="app-foot"><button class="app-ver" id="app-guide" title="Ver o guia de como usar o app">❓ Guia</button><button class="app-ver" title="Ver e trocar os atalhos do teclado" onclick="Keys.open()">⌨ Atalhos</button><button class="app-ver" id="app-dl" title="Baixar instaladores para Windows e Android">⬇ Apps</button><button class="app-ver" id="app-ver" title="Novidades desta versão"></button></div>
   </nav>
   <nav id="pages-pane">
     <div class="pane-head">
@@ -1489,7 +1494,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.102", "code": "7076eb", "at": "24/12 09:39", "notes": [{"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}, {"v": "3.12.99", "d": "23/12/2026", "items": ["🖼 Alinhar imagem. O bloco de imagem ganhou três botões ao lado do nome “Imagem”: esquerda, centro e direita. A legenda acompanha.", "O alinhamento vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.98", "d": "23/12/2026", "items": ["🖼 Redimensionar imagem. Passe o mouse ou toque na imagem e arraste os quadradinhos das bordas: ela diminui ou aumenta sem deformar, e a porcentagem aparece enquanto você arrasta. Duplo clique num quadradinho volta ao tamanho original, e ↶ Desfazer também funciona.", "Imagem dentro de tabela (ou no meio do texto) também ganha os quadradinhos. Ela agora aparece no link de leitura e nos livros em PDF/EPUB; antes sumia. O link de leitura passou a mostrar as tabelas.", "O tamanho escolhido vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.97", "d": "15/12/2026", "items": ["📚 Séries de mensagens. Em “＋ Página ▾ › Nova série…”, dê o nome, os temas (um por linha, com o texto-base depois de um travessão se quiser), a data da 1ª mensagem e a frequência. O app cria a página da série e uma página para cada mensagem, já como subpáginas, numeradas e com as datas.", "A página da série mostra o resumo: mensagens numeradas, texto-base, data, situação (vazia, em preparo, pregada) e qual é a próxima. Tem também o botão ＋ Mensagem. No menu lateral, a série aparece com 📚, a contagem e a próxima mensagem.", "📚 Agrupar em série no modo Selecionar: marque as páginas e agrupe; cada uma leva as subpáginas junto. Uma página que já tinha subpáginas (do jeito do OneNote) pode virar série pelo menu ⋯ › “Transformar em série” ou pelo campo Tipo.", "Conector do Claude/Gemini: novas funções para criar uma série inteira e para pôr páginas dentro de uma série."]}, {"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}, {"v": "3.12.91", "d": "12/09/2026", "items": ["Colar texto formatado sem deixar tudo em negrito.", "Colar Markdown (o botão \"Copiar\" do Claude e do ChatGPT): `## títulos`, `negrito`, `*itálico*`, listas `-` e `1.`, citações `>` e tabelas `| a | b |` viram formatação de verdade, em vez de aparecer com os símbolos."]}]};
+<script>window.SS_BUILD = {"version": "3.12.103", "code": "502985", "at": "24/12 09:52", "notes": [{"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}, {"v": "3.12.99", "d": "23/12/2026", "items": ["🖼 Alinhar imagem. O bloco de imagem ganhou três botões ao lado do nome “Imagem”: esquerda, centro e direita. A legenda acompanha.", "O alinhamento vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.98", "d": "23/12/2026", "items": ["🖼 Redimensionar imagem. Passe o mouse ou toque na imagem e arraste os quadradinhos das bordas: ela diminui ou aumenta sem deformar, e a porcentagem aparece enquanto você arrasta. Duplo clique num quadradinho volta ao tamanho original, e ↶ Desfazer também funciona.", "Imagem dentro de tabela (ou no meio do texto) também ganha os quadradinhos. Ela agora aparece no link de leitura e nos livros em PDF/EPUB; antes sumia. O link de leitura passou a mostrar as tabelas.", "O tamanho escolhido vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.97", "d": "15/12/2026", "items": ["📚 Séries de mensagens. Em “＋ Página ▾ › Nova série…”, dê o nome, os temas (um por linha, com o texto-base depois de um travessão se quiser), a data da 1ª mensagem e a frequência. O app cria a página da série e uma página para cada mensagem, já como subpáginas, numeradas e com as datas.", "A página da série mostra o resumo: mensagens numeradas, texto-base, data, situação (vazia, em preparo, pregada) e qual é a próxima. Tem também o botão ＋ Mensagem. No menu lateral, a série aparece com 📚, a contagem e a próxima mensagem.", "📚 Agrupar em série no modo Selecionar: marque as páginas e agrupe; cada uma leva as subpáginas junto. Uma página que já tinha subpáginas (do jeito do OneNote) pode virar série pelo menu ⋯ › “Transformar em série” ou pelo campo Tipo.", "Conector do Claude/Gemini: novas funções para criar uma série inteira e para pôr páginas dentro de uma série."]}, {"v": "3.12.96", "d": "14/12/2026", "items": ["🤖 Salvar do Claude ou do Gemini direto no SmartSower. Novo conector (MCP): na conversa com a IA, peça “salva esse esboço no SmartSower, caderno X, seção Y” e a página é criada com os blocos certos (introdução, pontos, versículos, ilustrações, aplicação, conclusão). A IA também lista cadernos, cria seções, lê páginas e acrescenta blocos no fim de uma página. Por enquanto é só para a conta do administrador.", "Quando uma página da IA chega, o app avisa (🤖 com botão Abrir) e preenche sozinho o texto dos versículos que vieram só com a referência."]}, {"v": "3.12.95", "d": "12/12/2026", "items": ["Escrever a letra não pula mais a tela. Ao digitar ou apagar no bloco de letra e cifra, a página ficava descendo sozinha. Agora a tela fica parada e o cursor continua à vista.", "Tom errado nas músicas antigas: quando o Tom tinha sido gravado sem as cifras mudarem (ex.: Tom A com cifras em G), o campo passa a mostrar o tom em que as cifras estão de verdade. Daí escolher outro tom transpõe certo.", "Modo Tocar/Pregar limpo: o ＋ flutuante e a barrinha Aa do editor não aparecem mais por cima da tela cheia."]}, {"v": "3.12.94", "d": "12/12/2026", "items": ["Tom virou lista de escolha. O campo Tom agora mostra sempre todos os tons (maiores e menores). Antes ele escondia os outros tons depois que você escolhia um. Escolher o tom já reescreve as cifras na hora e o aviso diz quantos acordes mudaram.", "Música escrita num bloco de Texto: quando a página vira 🎵 Música, a letra que estava em blocos de texto passa para o bloco de letra e cifra, e o alinhamento da cifra em cima da letra continua. Antes a letra ficava no texto comum e o tom não mudava as cifras."]}, {"v": "3.12.93", "d": "12/12/2026", "items": ["🎵 Cadernos de músicas com grupo e ícone próprios. Na lista de cadernos eles ficam em Músicas, separados de Anotações, com o ícone 🎵. Um caderno que já existe vira caderno de músicas pelo ⋯ › 🎵 Transformar em caderno de músicas.", "Mudar o tom reescreve as cifras. Trocar o campo Tom (ex.: G → Bb), ou tocar em ♭ e ♯ no editor ou no modo Tocar, regrava todos os acordes no tom novo e mantém cada um em cima da mesma sílaba. Funciona com cifra em cima da letra e com `[G]cifra no meio`. Maior ↔ menor só troca o nome do tom.", "▶ Tocar: em página de música, o botão do topo vira ▶ Tocar e abre a letra direto em tela cheia, sem menu."]}, {"v": "3.12.92", "d": "12/12/2026", "items": ["🎵 Músicas: letra e cifra.", "🎤 Cantar (ou F5) em três modos:", "A música vai junto para o PDF e o Word (cifra em cima da letra, com fonte de largura fixa)."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2461,6 +2466,7 @@ const App = {
     this.safe('Faixa', () => Rib.init());
     this.safe('Tabela', () => Table.init());
     this.safe('Tamanho da imagem', () => ImgSize.init());
+    this.safe('Atalhos', () => Keys.init());
     this.booted = true; Boot.done();
     if (DB.volatile) UI.toast('Atenção: armazenamento local indisponível aqui. Faça backup (Exportar › Backup).');
     document.addEventListener('keydown', e => {
@@ -3439,7 +3445,8 @@ const Ribbon = {
     $$('.ribbon-body button, .ribbon-body .no-focus').forEach(b => { b.addEventListener('pointerdown', e => { if (!b.matches('select,input')) e.preventDefault(); }); b.addEventListener('mousedown', e => { if (!b.matches('select,input')) e.preventDefault(); }); });
     $$('[data-cmd]').forEach(b => b.onclick = () => {
       if (b.dataset.cmd === 'insertUnorderedList' || b.dataset.cmd === 'insertOrderedList') return Checklist.apply(b.dataset.cmd === 'insertOrderedList' ? 'ol' : 'ul');
-      document.execCommand('styleWithCSS', false, b.dataset.css === '1'); document.execCommand(b.dataset.cmd, false, b.dataset.val || null);
+      document.execCommand('styleWithCSS', false, b.dataset.css === '1'); const go = () => document.execCommand(b.dataset.cmd, false, b.dataset.val || null);
+      /^justify/.test(b.dataset.cmd) ? Checklist.withoutDone(Checklist.nodeAtSel()?.closest('.b-body'), go) : go();
     });
     $$('[data-insert]').forEach(b => b.onclick = () => b.dataset.insert === 'image' ? this.insertImage() : App.insertBlock(b.dataset.insert));
     $$('[data-color]').forEach(b => b.onclick = () => { document.execCommand('styleWithCSS', false, true); document.execCommand('foreColor', false, b.dataset.color); });
@@ -3837,7 +3844,17 @@ const Checklist = {
     const saved = body ? [...body.querySelectorAll('ul.cl > li.done')].filter(x => !skip?.has(x)) : [];
     if (skip) skip.forEach(x => x.classList.remove('done'));
     saved.forEach(x => x.classList.remove('done'));
-    try { return fn(); } finally { saved.forEach(x => { if (x.isConnected && x.matches('ul.cl > li')) x.classList.add('done'); }); }
+    /* ao tirar a lista, o navegador "congela" no texto o fundo e o tamanho de letra da tela: tira o que não existia antes */
+    const vals = p => body ? [...body.querySelectorAll('[style]')].map(x => x.style[p]).filter(Boolean) : [], had = { backgroundColor: new Set(vals('backgroundColor')), fontSize: new Set(vals('fontSize')) };
+    const thaw = () => {
+      if (!body) return; const sel = getSelection(), k = [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset]; let cut = false;
+      body.querySelectorAll('span[style]').forEach(x => {
+        let ch = false; for (const p in had) if (x.style[p] && !had[p].has(x.style[p])) { x.style[p] = ''; ch = true; }
+        if (ch && !x.getAttribute('style')) { x.removeAttribute('style'); if (!x.attributes.length) { x.replaceWith(...x.childNodes); cut = true; } }
+      });
+      if (cut && body.contains(k[0]) && body.contains(k[2])) { try { sel.setBaseAndExtent(...k); } catch (e) { } }
+    };
+    try { const r = fn(); thaw(); return r; } finally { saved.forEach(x => { if (x.isConnected && x.matches('ul.cl > li')) x.classList.add('done'); }); }
   },
   nodeAtSel() {
     const sel = getSelection(); if (!sel.rangeCount) return null;
@@ -5811,7 +5828,7 @@ const Cloud = {
   /* Cadernos/seções/tipos: une por id; o mais recente vence nos itens em comum; exclusões viajam como lista */
   metaPayload() {
     const m = App.meta;
-    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
+    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
   },
   async syncMeta() {
     const r = await this.rest('/rest/v1/user_meta?select=data,updated_at,server_updated');
@@ -5842,6 +5859,7 @@ const Cloud = {
       m.customTypes = merge(m.customTypes || [], rd.customTypes, 'customTypes');
       if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
       try { AI.fromCloud(rd.ai); } catch (e) { }
+      Keys.fromCloud(rd.keys);
       if (rd.groupNames && remote.updated_at > m.metaUpdated) m.groupNames = rd.groupNames;
       if (rd.tourDone && !m.tourDone) m.tourDone = rd.tourDone;
       if (rd.follow) { // continuar de onde parei em outro aparelho
@@ -8986,6 +9004,7 @@ const ViewTab = {
       g('Letra', rb('A−', 'Diminuir (Ctrl+Alt+−)', () => EditorView.zoom(-0.1)), this.zv, rb('A+', 'Aumentar (Ctrl+Alt+=)', () => EditorView.zoom(0.1))),
       g('Mostrar', ck('nav', 'Cadernos e páginas', 'Painéis da esquerda (☰)'), ck('meta', 'Dados da página', 'Linha com tipo, data, passagem, situação e botões da página'), ck('tags', 'Nomes dos blocos', 'Rótulos como TEXTO, VERSÍCULO, ILUSTRAÇÃO acima de cada bloco')),
       g('Data', ...[['us', 'MM/DD/AAAA', 'Padrão americano: 11/24/2026'], ['br', 'DD/MM/AAAA', 'Padrão brasileiro: 24/11/2026']].map(([id, l, t]) => rb(l, t + ' — vale para a tela, WhatsApp, Word, PDF e link', () => { App.meta.dateFmt = id; App.saveMeta(); App.renderPages(); App.renderEditor(); }, 'd:' + id))),
+      g('Teclado', rb('⌨ Atalhos', 'Ver e trocar os atalhos do teclado', () => Keys.open())),
       g('Tema', ...[['auto', '◐ Automático'], ['light', '☀ Claro'], ['dark', '☾ Escuro']].map(([id, l]) => rb(l, 'Tema do app', () => { App.meta.theme = id; App.saveMeta(); Theme.apply(); }, 't:' + id))));
     document.addEventListener('fullscreenchange', () => this.sync());
     new MutationObserver(() => this.sync()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -13452,7 +13471,7 @@ const Rib = {
       ],
       view: [
         { label: 'Aparência', title: 'Largura da página, tamanho da letra e tema claro/escuro', els: () => [...grp('view', 'Largura'), ...grp('view', 'Letra'), ...grp('view', 'Tema')] },
-        { label: 'Preferências', title: 'O que mostrar na tela e formato da data', els: () => [...grp('view', 'Mostrar'), ...grp('view', 'Data')] },
+        { label: 'Preferências', title: 'O que mostrar na tela, formato da data e atalhos do teclado', els: () => [...grp('view', 'Teclado'), ...grp('view', 'Mostrar'), ...grp('view', 'Data')] },
       ],
     };
   },
@@ -14255,6 +14274,153 @@ const OneNoteImport = {
     return out;
   }
 };
+
+/* ===== ⌨ Atalhos do teclado: cada ação pode ter um ou mais, e a pessoa troca em Exibir › Preferências › Atalhos.
+   Só o que foi mudado fica guardado (App.meta.keys = { t, map: { ação: ['Ctrl+.'] } }) e vai para a nuvem.
+   Este ouvinte roda antes dos antigos (window, captura): executa o atalho escolhido e segura o padrão que foi trocado. ===== */
+const Keys = {
+  /* f = funciona também dentro de campos (pesquisa, letra de música…); view = não altera a página; b = botão com o atalho na dica */
+  LIST: (() => {
+    const btn = s => () => Keys.btn(s)?.click(), cmd = c => ({ b: `[data-cmd="${c}"]`, run: btn(`[data-cmd="${c}"]`) }), ins = t => ({ run: btn(`[data-insert="${t}"]`) });
+    return [
+      ['Listas', [
+        { id: 'ul', label: 'Lista com marcadores', d: ['Ctrl+.'], ...cmd('insertUnorderedList') },
+        { id: 'ol', label: 'Lista numerada', d: ['Ctrl+;', 'Ctrl+/'], ...cmd('insertOrderedList') },
+        { id: 'cl', label: 'Checklist', d: ['Ctrl+Shift+L'], b: '#rb-check', run: btn('#rb-check') },
+        { id: 'in', label: 'Aumentar recuo / subitem (além do Tab)', d: [], run: () => indentSel(1) },
+        { id: 'out', label: 'Diminuir recuo (além do Shift+Tab)', d: [], run: () => indentSel(-1) },
+      ]],
+      ['Texto', [
+        { id: 'bold', label: 'Negrito', d: ['Ctrl+B'], ...cmd('bold') },
+        { id: 'italic', label: 'Itálico', d: ['Ctrl+I'], ...cmd('italic') },
+        { id: 'under', label: 'Sublinhado', d: ['Ctrl+U'], ...cmd('underline') },
+        { id: 'strike', label: 'Tachado', d: [], ...cmd('strikeThrough') },
+        { id: 'hl', label: 'Marca-texto', d: ['Ctrl+Alt+H'], run: btn('[data-hl]:not([data-hl="transparent"])') },
+        { id: 'clear', label: 'Limpar formatação', d: [], ...cmd('removeFormat') },
+        { id: 'left', label: 'Alinhar à esquerda', d: [], ...cmd('justifyLeft') },
+        { id: 'center', label: 'Centralizar', d: [], ...cmd('justifyCenter') },
+        { id: 'right', label: 'Alinhar à direita', d: [], ...cmd('justifyRight') },
+        { id: 'full', label: 'Justificar', d: [], ...cmd('justifyFull') },
+      ]],
+      ['Inserir', [
+        { id: 'point', label: 'Ponto', d: [], ...ins('point') }, { id: 'text', label: 'Texto', d: [], ...ins('text') },
+        { id: 'verse', label: 'Versículo', d: [], ...ins('verse') }, { id: 'illus', label: 'Ilustração', d: [], ...ins('illus') },
+        { id: 'app', label: 'Aplicação', d: [], ...ins('app') }, { id: 'quote', label: 'Frase-chave', d: [], ...ins('quote') },
+        { id: 'intro', label: 'Introdução', d: [], ...ins('intro') }, { id: 'concl', label: 'Conclusão', d: [], ...ins('concl') },
+        { id: 'image', label: 'Imagem', d: [], ...ins('image') }, { id: 'table', label: 'Tabela', d: [], run: () => Table.insert() },
+        { id: 'note', label: 'Nota de rodapé', d: ['Ctrl+Alt+N'], b: '#rb-fn', run: btn('#rb-fn') },
+        { id: 'mark', label: 'Continuar daqui', d: ['Ctrl+Alt+M'], b: '#rb-bookmark', run: btn('#rb-bookmark') },
+        { id: 'rem', label: 'Lembrete', d: ['Ctrl+Alt+L'], b: '#rb-rem', run: btn('#rb-rem') },
+      ]],
+      ['Aplicativo', [
+        { id: 'bible', label: 'Abrir ou fechar a Bíblia', d: [], f: 1, view: 1, run: () => BiblePane.toggle() },
+        { id: 'find', label: 'Pesquisar em tudo', d: ['Ctrl+Shift+F'], f: 1, view: 1, run: () => { document.body.classList.remove('nav-collapsed'); const i = $('#page-search'); i.focus(); i.select(); } },
+        { id: 'split', label: 'Tela dividida', d: [], f: 1, view: 1, run: () => Split.toggle() },
+        { id: 'focus', label: 'Modo foco', d: ['Ctrl+Alt+F'], f: 1, view: 1, run: () => Focus.toggle() },
+        { id: 'marks', label: 'Resumo das marcações', d: ['Ctrl+Shift+M'], b: '#page-marks', f: 1, view: 1, run: () => MarkSummary.open() },
+        { id: 'spell', label: 'Ortografia e gramática', d: ['F7'], b: '#rb-spell', f: 1, view: 1, run: btn('#rb-spell') },
+        { id: 'dictate', label: 'Ditar por voz', d: ['Ctrl+Alt+D'], b: '#rb-dictate', f: 1, run: () => Dictate.toggle() },
+        { id: 'newpage', label: 'Nova página', d: [], f: 1, view: 1, run: btn('#page-add') },
+      ]],
+    ];
+  })(),
+  /* já têm função fixa no app, no texto ou no navegador */
+  FIXED: new Set(['Ctrl+C', 'Ctrl+V', 'Ctrl+X', 'Ctrl+A', 'Ctrl+Z', 'Ctrl+Y', 'Ctrl+Shift+Z', 'Ctrl+Shift+V', 'Ctrl+S', 'Ctrl+K', 'Ctrl+Shift+E', 'Ctrl+Enter', 'Ctrl+Shift+Enter', 'F5',
+    'Ctrl+Alt+=', 'Ctrl+Alt++', 'Ctrl+Alt+-', 'Ctrl+Alt+0', 'Ctrl+Alt+[', 'Ctrl+Alt+]', 'Ctrl+=', 'Ctrl++', 'Ctrl+-', 'Ctrl+0', 'Alt+F4', 'Alt+Shift+ArrowUp', 'Alt+Shift+ArrowDown']),
+  BROWSER: new Set(['Ctrl+N', 'Ctrl+T', 'Ctrl+W', 'Ctrl+Shift+N', 'Ctrl+Shift+T', 'Ctrl+Shift+W', 'Ctrl+R', 'Ctrl+Shift+R', 'Ctrl+L', 'F11', 'F12', 'Ctrl+Shift+I']),
+  /* na faixa Simplificada, os botões dos menus ▾ fechados ficam fora do documento */
+  btn(s) { return $(s) || (Rib.built || []).map(x => x.pop.querySelector(s)).find(Boolean); },
+  all() { return this.LIST.flatMap(g => g[1]); },
+  of(a) { const m = App.meta.keys?.map?.[a.id]; return Array.isArray(m) ? m : a.d; },
+  /* tecla apertada → 'Ctrl+Shift+L' (null = só modificador, ou AltGr digitando um caractere) */
+  combo(e) {
+    let k = e.key; if (!k || /^(Control|Shift|Alt|AltGraph|Meta|Dead|Process|Unidentified|CapsLock)$/.test(k)) return null;
+    const letter = (e.code || '').match(/^Key([A-Z])$/)?.[1], digit = (e.code || '').match(/^Digit(\d)$/)?.[1];
+    if (e.getModifierState?.('AltGraph') && k.length === 1 && k.toUpperCase() !== (letter || digit)) return null;
+    if (/^[a-z]$/i.test(k)) k = k.toUpperCase(); else if (letter && e.altKey) k = letter; else if (digit) k = digit; else if (k === ' ') k = 'Space';
+    return (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey ? 'Shift+' : '') + k;
+  },
+  show(c) { return c.replace('Space', 'Espaço').replace('ArrowUp', '↑').replace('ArrowDown', '↓').replace('ArrowLeft', '←').replace('ArrowRight', '→'); },
+  /* motivo para não aceitar, ou '' */
+  refuse(c) {
+    const key = c.replace(/^(Ctrl\+)?(Alt\+)?(Shift\+)?/, '');
+    if (!/^(Ctrl|Alt)\+/.test(c) && !/^(Shift\+)?F\d+$/.test(c)) return 'Use Ctrl ou Alt junto com outra tecla (ou uma tecla F).';
+    if (this.BROWSER.has(c)) return `${this.show(c)} é do navegador. Escolha outro.`;
+    if (/^Alt\+\d$/.test(c)) return `${c} já serve para as marcações dos blocos.`;
+    if (this.FIXED.has(c) || /^(Tab|Backspace|Delete|Home|End|Escape|Arrow(Left|Right|Up|Down))$/.test(key)) return `${this.show(c)} já tem uma função fixa. Escolha outro.`;
+    return '';
+  },
+  onKey(e) {
+    if (this.rec || !this.ready || $('.modal-back') || Reader.active) return;
+    const c = this.combo(e); if (!c || !/^(Ctrl|Alt|(Shift\+)?F\d)/.test(c)) return;
+    const a = this.all().find(x => this.of(x).includes(c));
+    const hold = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (!a) { if (this.all().some(x => x.d.includes(c))) hold(); return; }   // padrão que a pessoa tirou
+    const t = e.target, field = t?.matches?.('input, textarea, select');
+    if (field && !a.f) return;
+    if (!a.f && (!$('#editor')?.offsetParent || !(t === document.body || t.closest?.('#editor')))) return;
+    hold(); if (e.repeat) return;
+    if (!a.view && (!App.cur || (typeof Shared !== 'undefined' && !Shared.canEdit(App.cur)))) return UI.toast('Página somente leitura.');
+    a.run();
+  },
+  set(id, list) {
+    const a = this.all().find(x => x.id === id), map = { ...(App.meta.keys?.map || {}) };
+    if (JSON.stringify(list) === JSON.stringify(a.d)) delete map[id]; else map[id] = list;
+    App.meta.keys = { t: Date.now(), map }; App.saveMeta(); this.titles();
+  },
+  /* liga o atalho à ação; se era de outra, sai de lá. Devolve a ação que o perdeu */
+  add(id, c) {
+    const was = this.all().find(x => x.id !== id && this.of(x).includes(c)); if (was) this.set(was.id, this.of(was).filter(x => x !== c));
+    const mine = this.of(this.all().find(x => x.id === id)); if (!mine.includes(c)) this.set(id, [...mine, c]);
+    return was;
+  },
+  /* vindo da nuvem: vale o mais recente */
+  fromCloud(k) { if (k && k.map && (k.t || 0) > (App.meta.keys?.t || 0)) { App.meta.keys = k; this.titles(); } },
+  titles() {
+    for (const a of this.all()) {
+      const b = a.b && this.btn(a.b); if (!b) continue;
+      b._t0 ??= b.title.replace(/\s*\((Ctrl\+[^)]*|F7)\)/, ''); const k = this.of(a).map(x => this.show(x)).join(' ou ');
+      b.title = b._t0 + (k ? ` (${k})` : '');
+    }
+  },
+  open() {
+    const find = el('input', { class: 'inp', placeholder: 'Procurar uma ação…' }), list = el('div', { class: 'ky-list' });
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const stop = () => { if (this.rec) { removeEventListener('keydown', this.rec, true); this.rec = null; } };
+    const record = (a, b) => {
+      const again = b.classList.contains('on'); stop(); paint(); if (again) return;
+      b = list.querySelector(`[data-rec="${a.id}"]`); b.classList.add('on'); b.textContent = 'Aperte as teclas…'; b.focus();
+      this.rec = e => {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (e.key === 'Escape') { stop(); paint(); return; }
+        const c = this.combo(e); if (!c) return;
+        const no = this.refuse(c); if (no) return UI.toast(no);
+        stop(); const was = this.add(a.id, c); paint();
+        UI.toast(`${this.show(c)} → ${a.label}` + (was ? ` (saiu de “${was.label}”)` : ''));
+      };
+      addEventListener('keydown', this.rec, true);
+    };
+    const paint = () => {
+      const q = norm(find.value.trim()); list.replaceChildren();
+      for (const [g, acts] of this.LIST) {
+        const show = acts.filter(a => !q || norm(a.label + ' ' + this.of(a).join(' ')).includes(q)); if (!show.length) continue;
+        list.append(el('h4', { text: g }), ...show.map(a => el('div', { class: 'ky-row' }, el('span', { class: 'ky-l', text: a.label }),
+          el('span', { class: 'ky-k' }, ...this.of(a).map(c => el('span', { class: 'ky-c' }, el('kbd', { text: this.show(c) }),
+            el('button', { title: 'Tirar este atalho', 'aria-label': `Tirar ${this.show(c)} de ${a.label}`, text: '✕', onclick: () => { stop(); this.set(a.id, this.of(a).filter(x => x !== c)); paint(); } }))),
+            el('button', { class: 'btn sm', 'data-rec': a.id, text: '＋ Atalho', onclick: e => record(a, e.currentTarget) })))));
+      }
+      if (!list.children.length) list.append(el('p', { class: 'muted', text: 'Nenhuma ação com esse nome.' }));
+    };
+    find.oninput = () => { stop(); paint(); }; paint();
+    UI.modal({
+      title: '⌨ Atalhos do teclado', onClose: stop,
+      body: el('div', {}, el('p', { class: 'muted small', text: 'Toque em ＋ Atalho e aperte as teclas. Esc cancela. Seus atalhos valem em todos os seus aparelhos.' }), find, list),
+      actions: [{ label: 'Restaurar padrão', onClick: async () => { stop(); if (await UI.confirm('Restaurar atalhos', 'Voltar todos os atalhos para o padrão do SmartSower?', 'Restaurar')) { App.meta.keys = { t: Date.now(), map: {} }; App.saveMeta(); this.titles(); } paint(); return false; } }, { label: 'Pronto', primary: true }],
+    });
+  },
+  init() { this.ready = true; this.titles(); },
+};
+window.addEventListener('keydown', e => Keys.onKey(e), true);
 
 /* ===== Inicialização ===== */
 window.addEventListener('DOMContentLoaded', () => {
