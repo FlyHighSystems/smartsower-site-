@@ -1283,33 +1283,52 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 .ky-row .btn.on{border-color:var(--accent);color:var(--accent)}
 
 /* ===== 🏠 Painel ===== */
-body.dash-on .ribbon-body,body.dash-on .rtabs,body.dash-on #btn-preach,body.dash-on #btn-export,body.dash-on .ed-view,body.dash-on .add-float,body.dash-on #split-pane,body.dash-on .split-grip{display:none!important}
-body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1180px;padding-bottom:40px}
+body.dash-on .ribbon-body,body.dash-on .rtabs,body.dash-on #btn-preach,body.dash-on #btn-export,body.dash-on .ed-view,body.dash-on .add-float,body.dash-on #split-pane,body.dash-on .split-grip,body.dash-on .nav-edge{display:none!important}
+body.dash-on:not(.dash-nav) #nb-col:not(.fly),body.dash-on:not(.dash-nav) #nb-pane,body.dash-on:not(.dash-nav) #pages-pane{display:none!important}
+@media(max-width:980px){body.dash-on #nb-pane,body.dash-on #pages-pane,body.dash-on #bible-pane{top:0}}
+body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1480px;padding:24px 32px 40px}
 #btn-dash{display:inline-grid;place-items:center;margin-left:-6px}body.dash-on .topbar{padding-top:0}body.dash-on #btn-dash{background:rgba(255,255,255,.22)}
-.dash{container-type:inline-size}.dash h2,.dash h3{margin:0}.dash h2{font-size:24px}.dash h3{font-size:16px}
-.dash-top,.dash-h,.dash-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dash-top{gap:10px;margin-bottom:18px}.dash-sp{flex:1}
-.dash-hero{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px}.dash-hero>:only-child{grid-column:1/-1}
-.dash-card,.dash-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.dash-next{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.dash-k{font-size:13px;color:var(--muted);margin-bottom:4px}.dash-next .dash-k{color:var(--c-point);font-weight:600}
-.dash .dash-card h3{font-size:19px;line-height:1.3;margin-bottom:4px;overflow-wrap:anywhere}.dash-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.dash-cols{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
-.dash-h{margin-bottom:8px}.dash-h select.inp{width:auto;padding:6px 8px;font-size:14px}.dash-h .seg-toggle button{padding:6px 12px;font-size:14px}.dash-h .seg-toggle,.dash-foot .seg-toggle{margin:0}
-.dash-box>.dash-h>.seg-toggle{margin-left:auto}
-.dash-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--row-line);border-radius:6px}.dash-row:hover{background:var(--hover)}
-.dash-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:8px 4px;min-height:52px}
-.dash-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--pk) 14%,transparent)}
-.dash-tx{min-width:0;display:flex;flex-direction:column}.dash-tx b{font-weight:600}.dash-tx b,.dash-tx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dash-when{flex:none;white-space:nowrap}.dash-deck{flex:none;font-size:14px}
-.dash-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:10px;text-align:center}.dash-wd{font-size:12px;color:var(--muted);padding:4px 0}
-.dash-d{border:1px solid transparent;background:none;border-radius:8px;height:42px;padding:3px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px}
-.dash-d:hover{background:var(--hover)}.dash-d.on{border-color:var(--accent);background:var(--accent-l)}
-.dash-d span{line-height:22px;min-width:22px;border-radius:11px}.dash-d.today span{background:var(--accent);color:#fff;font-weight:700}
-.dash-d i{display:flex;gap:3px;height:6px}.dash-d u{width:6px;height:6px;border-radius:50%;background:var(--pk)}.dash-d u.past{opacity:.45}.dash-d u.guess{background:none;border:1px solid var(--pk);opacity:.6}
-.dash-mlist .btn{margin-top:10px}.dash-foot{margin-top:18px}
+.dash{container-type:inline-size}.dash h1,.dash h2,.dash h3{margin:0;font-weight:650}.dash h1{font-size:24px}.dash h2{font-size:17px}.dash h3{font-size:16px}
+.dash-top,.dash-h,.dash-foot,.dash-find,.dash-start{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dash-sp{flex:1}
+.dash-top{gap:4px 12px;margin-bottom:14px}.dash-start select{width:auto;padding:6px 8px;font-size:14px;color:var(--text)}
+.dash-find{gap:12px;flex-wrap:nowrap;margin-bottom:22px}.dash-find .btn{min-height:50px;border-radius:10px;padding:0 20px}
+.dash-find label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid color-mix(in srgb,var(--muted) 70%,transparent);border-radius:10px;padding:0 14px;height:50px;color:var(--muted)}.dash-find label span{display:flex}
+.dash-find label:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.dash-q{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font-size:17px;height:100%}
+.dash-body{display:flex;flex-direction:column;gap:20px}.dash-sec,.dash-side{min-width:0}.dash-sec>.dash-h{margin-bottom:10px}.dash-card>.dash-h{margin-bottom:8px}.dash-sec>.dash-h h2{font-size:20px}
+.dash .seg-toggle{margin:0;background:var(--panel)}
+.dash-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.dash-wday{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:112px;display:flex;flex-direction:column;gap:4px}.dash-wday.today{border-color:var(--accent);background:var(--accent-l)}
+.dash-wh{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);min-height:28px}.dash-wh b{font-weight:500}.dash-wh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.today>.dash-wh{color:var(--c-point);font-weight:650}.today>.dash-wh b{font-weight:650}
+.dash-plan{border:0;background:none;color:var(--muted);border-radius:6px;width:28px;height:28px;padding:0;opacity:0}.dash-wday:hover .dash-plan,.dash-day:hover .dash-plan,.dash-plan:focus-visible{opacity:1}.dash-plan:hover{background:var(--hover);color:var(--accent)}@media(hover:none){.dash-plan{opacity:.75}}
+.dash-ev{display:flex;align-items:flex-start;border-radius:6px;background:color-mix(in srgb,var(--pk) 15%,var(--panel))}.dash-ev.past{background:color-mix(in srgb,var(--pk) 7%,var(--panel))}.dash-ev.guess{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.dash-evt{flex:1;min-width:0;border:0;background:none;text-align:left;padding:5px 0 0 8px;margin-bottom:5px;font-size:14px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.dash-ev.past .dash-evt,.dash-ev.guess .dash-evt{font-weight:400}
+.dash-ev .dash-more{flex:none;width:28px;height:28px;min-width:0;min-height:0}
+.dash-month .dash-evt{hyphens:auto}@container (max-width:1240px){.dash-month .dash-evt{font-size:13px;padding-left:6px}.dash-month .dash-more{width:20px;padding:0}}
+.dash-pair,.dash-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}.dash-pair>:only-child{grid-column:1/-1}.dash-two{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.dash-side{display:flex;flex-direction:column;gap:16px;padding-top:46px}
+.dash-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 24px;min-width:0}
+.dash-k{color:var(--c-point);font-weight:600}.dash-next{display:flex;flex-direction:column;gap:4px;padding-top:22px;padding-bottom:22px}.dash .dash-next h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}.dash-side .dash-next h2{font-size:22px}
+.dash-steps{display:flex;flex-wrap:wrap;gap:6px 24px;margin:12px 0 14px;color:var(--muted)}.dash-steps span{display:flex;align-items:center;gap:8px}.dash-steps span.ok{color:var(--text)}
+.dash-steps i{width:20px;height:20px;border-radius:50%;border:1.6px solid var(--muted);display:grid;place-items:center;font:700 12px/1 system-ui;box-sizing:border-box}.dash-steps .ok i{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.dash-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto}.dash-acts .btn{min-height:42px}
+.dash-go{display:block;width:100%;border:0;border-top:1px solid var(--row-line);background:none;text-align:left;padding:10px 0;min-height:44px}.dash-go b{display:block;font-weight:600}.dash-go span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dash-go:hover b{color:var(--c-point)}
+.dash-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dash-wd{font-size:14px;color:var(--muted);padding:8px 10px}.dash-day{min-height:104px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}.dash-day:nth-child(7n+1){border-left:0}
+.dash-day.out{background:var(--panel2)}.dash-day.out>.dash-ev{opacity:.6}.dash-day.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.dash-dh{display:flex;justify-content:space-between}.dash-dn{border:0;background:none;border-radius:14px;min-width:28px;height:28px;padding:0 6px;font-size:14px}.dash-dn:hover{background:var(--hover)}.out .dash-dn{color:var(--muted)}.today .dash-dn{background:var(--accent);color:#fff;font-weight:700}
+.dash-pts{display:none}.dash-sel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.dash-lib .dash-h select{width:auto;max-width:220px;padding:6px 8px;font-size:14px}.dash-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.dash-row{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1.5fr) 96px minmax(0,1.7fr) 92px 104px 40px;gap:0 14px;align-items:center;border-top:1px solid var(--row-line);min-height:50px;font-size:14px;color:var(--muted)}.dash-row:not(.dash-th):hover{background:var(--hover)}
+.dash-th{border-top:0;min-height:36px}.dash-c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dash-tx{min-width:0;padding:4px 0}.dash-tx .sr-snip{padding-left:22px;white-space:normal}
+.dash-open{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;color:var(--text);font-size:15px;padding:8px 0;min-width:0}.dash-open b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dash-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pk)}
+.dash-sub{display:none}.dash-lk{border:0;background:none;color:var(--c-point);padding:8px 0;font-weight:600}.dash-lk:hover{text-decoration:underline}.dash-foot{border-top:1px solid var(--row-line);padding-top:8px}
 .dash-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
-@container (max-width:760px){.dash-hero,.dash-cols{grid-template-columns:minmax(0,1fr)}}
-@container (max-width:460px){.dash-box>.dash-h>.seg-toggle{margin-left:0}.dash-box .dash-when{font-size:12px}.dash-card,.dash-box{padding:12px}}
+@container (max-width:1000px){.dash-two{grid-template-columns:minmax(0,1fr)}.dash-side{padding-top:0}.dash-row{grid-template-columns:minmax(0,3fr) minmax(0,1.5fr) 92px 104px 40px}.dash-row>:nth-child(4),.dash-row>:nth-child(5){display:none}}
+@container (max-width:460px){.dash-find .btn span{display:none}.dash-sec>.dash-h h2{flex:1 0 100%}}
+@container (max-width:680px){.dash-pair{grid-template-columns:minmax(0,1fr)}.dash-week{grid-template-columns:minmax(0,1fr);gap:6px}.dash-wday{min-height:0}.dash-wday.empty:not(.today){display:none}.dash-plan{opacity:.75}
+ .dash-day{min-height:52px;align-items:center}.dash-day>.dash-ev,.dash-day>.btn,.dash-day .dash-plan{display:none}.dash-pts{display:flex;gap:3px}.dash-pts u{width:6px;height:6px;border-radius:50%;background:var(--pk)}.dash-pts u.guess{opacity:.4}.dash-wd{padding:6px 0;text-align:center}
+ .dash-row{grid-template-columns:minmax(0,1fr) 40px}.dash-row>.dash-c,.dash-th{display:none}.dash-sub{display:block;padding-left:22px;margin-top:-4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .dash-card{padding:16px}.dash .dash-next h2{font-size:22px}.dash-find .btn{padding:0 14px}.dash-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.dash-chips .chip{flex:none}}
+@media(max-width:600px){body.dash-on #editor-inner{padding:16px 14px 32px}}
 .cal-t{flex:1;min-width:0}.cal-more{flex:none;border:0;background:none;color:inherit;padding:0 3px;border-radius:4px;line-height:1.2;font-weight:700}.cal-more:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
 @media(max-width:700px){.cal-more{display:none}}
 
@@ -1548,7 +1567,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.112", "code": "8da839", "at": "29/12 11:40", "notes": [{"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}]};
+<script>window.SS_BUILD = {"version": "3.12.113", "code": "4fc9a6", "at": "29/12 11:48", "notes": [{"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2648,7 +2667,7 @@ const App = {
     $('#page-import').onclick = () => Porter.importDialog();
     Search.init();
     $('#page-select').onclick = () => { this.selMode = !this.selMode; this.sel = new Set(); this.renderPages(); };
-    $('#toggle-nav').onclick = () => document.body.classList.toggle('nav-collapsed');
+    $('#toggle-nav').onclick = () => Dash.active ? Dash.nav() : document.body.classList.toggle('nav-collapsed');
     for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['Reminders', () => Reminders.init()], ['Dictate', () => Dictate.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
     this.safe('Updater', () => { Updater.checkSeen(); Updater.initPoll(); }); this.safe('versão', () => { const v = $('#app-ver'); if (v) { v.textContent = 'SmartSower ' + Updater.ver(); v.onclick = () => Updater.notes(); } const g = $('#app-guide'); if (g) g.onclick = () => Tour.start(); const dl = $('#app-dl'); if (dl) dl.onclick = () => { const base = 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest/download/'; UI.modal({ title: 'Baixar SmartSower (Windows e Android)', body: el('div', { class: 'bm' }, el('p', { class: 'muted', text: 'Baixe o instalador para o seu dispositivo (sempre na versão mais recente publicada):' }), ...[['Windows (PC / Surface Intel·AMD)', 'SmartSower-Setup-x64.exe', 'Baixar .exe (x64)'], ['Windows ARM (Surface Snapdragon)', 'SmartSower-Setup-arm64.exe', 'Baixar .exe (ARM64)'], ['Android (celular / tablet)', 'SmartSower-Android.apk', 'Baixar .apk']].map(([t, f, b]) => el('div', { class: 'bm-row' }, el('div', {}, el('b', { text: t }), el('div', { class: 'muted small', text: f })), el('a', { class: 'btn primary sm', href: base + f, target: '_blank', rel: 'noopener', text: b }))), el('p', { class: 'small', style: { marginTop: '10px' } }, el('a', { href: 'https://github.com/FlyHighSystems/smartsower-site-/releases/latest', target: '_blank', rel: 'noopener', text: 'Ver página de downloads no GitHub →' }))) }); }; Tour.maybeStart(); });
     $('#editor').addEventListener('pointerdown', () => { if (window.innerWidth < 980) document.body.classList.add('nav-collapsed'); });
@@ -3793,7 +3812,7 @@ const Search = {
       if (e.key === 'Enter') { const first = $('#page-list .page.sr'); first && first.click(); }
     };
     document.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && (e.key === 'F' || e.key === 'f')) { e.preventDefault(); document.body.classList.remove('nav-collapsed'); inp.focus(); inp.select(); }
+      if (e.ctrlKey && e.shiftKey && (e.key === 'F' || e.key === 'f')) { e.preventDefault(); if (Dash.active) return Dash.focus(); document.body.classList.remove('nav-collapsed'); inp.focus(); inp.select(); }
     });
   }
 };
@@ -9105,7 +9124,7 @@ const ViewTab = {
       g('Letra', rb('A−', 'Diminuir (Ctrl+Alt+−)', () => EditorView.zoom(-0.1)), this.zv, rb('A+', 'Aumentar (Ctrl+Alt+=)', () => EditorView.zoom(0.1))),
       g('Mostrar', ck('nav', 'Cadernos e páginas', 'Painéis da esquerda (☰)'), ck('meta', 'Dados da página', 'Linha com tipo, data, passagem, situação e botões da página'), ck('tags', 'Nomes dos blocos', 'Rótulos como TEXTO, VERSÍCULO, ILUSTRAÇÃO acima de cada bloco')),
       g('Data', ...[['us', 'MM/DD/AAAA', 'Padrão americano: 11/24/2026'], ['br', 'DD/MM/AAAA', 'Padrão brasileiro: 24/11/2026']].map(([id, l, t]) => rb(l, t + ' — vale para a tela, WhatsApp, Word, PDF e link', () => { App.meta.dateFmt = id; App.saveMeta(); App.renderPages(); App.renderEditor(); }, 'd:' + id))),
-      g('Ao abrir', rb('🏠 Painel', 'O app abre no Painel', () => Dash.setStart('dash'), 'o:dash'), rb('📄 Última página', 'O app abre na última página em que você estava', () => Dash.setStart('last'), 'o:last')),
+      g('Ao abrir', rb('🏠 Painel', 'O app abre no Painel', () => Dash.setStart('dash'), 'o:dash'), rb('📄 Última ministração', 'O app abre na última página em que você estava', () => Dash.setStart('last'), 'o:last')),
       g('Teclado', rb('⌨ Atalhos', 'Ver e trocar os atalhos do teclado', () => Keys.open())),
       g('Tema', ...[['auto', '◐ Automático'], ['light', '☀ Claro'], ['dark', '☾ Escuro']].map(([id, l]) => rb(l, 'Tema do app', () => { App.meta.theme = id; App.saveMeta(); Theme.apply(); }, 't:' + id))));
     document.addEventListener('fullscreenchange', () => this.sync());
@@ -13755,22 +13774,22 @@ Responda SOMENTE com JSON válido:
   },
 };
 
-/* ===== 🏠 Painel: o que vem a seguir, páginas recentes e o mês =====
-   Ocupa a área do editor. Enquanto está aberto não há página aberta (App.cur = null), para nenhum atalho ou
+/* ===== 🏠 Painel: a semana (ou o mês), a próxima ministração, o que ficou para terminar e a biblioteca com busca =====
+   Ocupa a tela toda: os painéis de cadernos e páginas só aparecem pelo ☰. Enquanto está aberto não há página aberta (App.cur = null), para nenhum atalho ou
    botão mexer numa página que não está à vista; ao sair, volta para a página em que você estava. ===== */
 const Dash = {
-  active: false, back: null, day: null, more: false,
+  active: false, back: null, day: null, at: null, max: 10, q: '',
   /* ---------- preferências ---------- */
   onStart() { return App.meta?.startPage === 'dash'; },
-  setStart(v) { App.meta.startPage = v; App.saveMeta(); if (this.active) this.render(); ViewTab.sync(); UI.toast(v === 'dash' ? '🏠 O app vai abrir no Painel.' : '📄 O app vai abrir na última página.'); },
+  setStart(v) { App.meta.startPage = v; App.saveMeta(); if (this.active) this.render(); ViewTab.sync(); UI.toast(v === 'dash' ? '🏠 O app vai abrir no Painel, em todos os seus aparelhos.' : '📄 O app vai abrir na última página, em todos os seus aparelhos.'); },
   pref(k, d) { try { return localStorage.getItem('ss-dash-' + k) || d; } catch (e) { return d; } },
-  setPref(k, v) { try { localStorage.setItem('ss-dash-' + k, v); } catch (e) { } this.more = false; this.render(); },
+  setPref(k, v) { try { localStorage.setItem('ss-dash-' + k, v); } catch (e) { } this.max = 10; this.render(); },
   /* ---------- abrir e sair ---------- */
   show(backId) {
     if (!this.active) {
       App.flush(); if (App.cur) Undo.now();
-      this.back = backId || App.cur?.id || App.meta.currentSermon; this.day = null; this.more = false;
-      const n = new Date(); this.y = n.getFullYear(); this.m = n.getMonth();
+      this.back = backId || App.cur?.id || App.meta.currentSermon; this.day = null; this.max = 10; this.at = Cal.today();
+      if (!this.keepQ) this.q = ''; this.keepQ = false;   // voltou de um resultado: a busca continua lá
     }
     if (FindView.active) { FindView.active = false; FindView.ran = false; CSS.highlights?.delete('ss-find'); $$('.rtab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'home')); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== 'home'); }
     if (Focus.on) Focus.toggle(false);
@@ -13782,32 +13801,69 @@ const Dash = {
   /* só desliga o painel e devolve a página de antes; quem chama desenha a tela */
   leave() {
     if (!this.active) return false;
-    this.active = false; document.body.classList.remove('dash-on'); $('.mk-menu')?.remove();
+    this.active = false; { const B = document.body.classList; if (B.contains('dash-nav') && this._nc && innerWidth >= 980) B.add('nav-collapsed'); B.remove('dash-on', 'dash-nav'); } $('.mk-menu')?.remove();
     App.cur = App.sermons.get(this.back) || null; setTimeout(() => typeof TopFit !== 'undefined' && TopFit.fit?.(), 0);
     return true;
   },
   hide() { if (!this.leave()) return; const s = App.cur; s ? App.open(s.id, true, true) : App.renderEditor(); },
   toggle() { this.active ? this.hide() : this.show(); },
+  /* ☰ dentro do painel: mostra ou esconde cadernos e páginas, sem mudar a sua escolha no editor */
+  nav() {
+    const B = document.body.classList, on = !(B.contains('dash-nav') && !B.contains('nav-collapsed'));
+    if (on) { if (!B.contains('dash-nav')) this._nc = B.contains('nav-collapsed'); B.remove('nav-collapsed'); B.add('dash-nav'); }
+    else { B.remove('dash-nav'); if (this._nc || innerWidth < 980) B.add('nav-collapsed'); }
+  },
+  focus() { this.qEl?.focus(); this.qEl?.select(); },
   refresh: debounce(() => { if (Dash.active) Dash.render(); }, 200),
   /* ---------- dados ---------- */
   isMin(s) { return !Book.is(s) && !Notes.simple(s) && !Series.is(s) && !s.welcome; },
   alive() { const ok = new Set(App.meta.sections.map(x => x.id)); return [...App.sermons.values()].filter(s => ok.has(s.sec) && !s.deleted); },
-  recents() {
-    const all = this.pref('what', 'min') === 'all', sort = this.pref('sort', 'edit'), L = this.alive().filter(s => all || this.isMin(s));
-    if (sort === 'open') { const ids = new Set(L.map(s => s.id)); return Recent.list().filter(x => ids.has(x.id)).map(x => ({ s: App.sermons.get(x.id), when: Recent.ago(x.t) })); }
-    if (sort === 'date') return L.filter(s => s.date).sort((a, b) => b.date.localeCompare(a.date) || App.editedAt(b) - App.editedAt(a)).map(s => ({ s, when: this.fd(s.date) }));
-    return L.sort((a, b) => App.editedAt(b) - App.editedAt(a) || (b.date || '').localeCompare(a.date || '')).map(s => ({ s, when: Recent.ago(App.editedAt(s)) }));
-  },
+  done(s) { return (s.preached || []).length > 0 || (!!s.date && s.date < Cal.today() && !DateFind.isDefault(s)); },
   /* próxima ministração: a data mais perto, de hoje em diante, que ainda não foi pregada nesse dia */
   next() {
     const t = Cal.today(), L = this.alive().filter(s => this.isMin(s) && /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') && s.date >= t && !(s.preached || []).some(p => p.date === s.date))
       .sort((a, b) => a.date.localeCompare(b.date) || App.editedAt(b) - App.editedAt(a));
     return L.find(s => !DateFind.isDefault(s)) || L.find(s => ['sermao', 'ministracao'].includes(s.kind)) || null;
   },
+  /* referências da página (texto-base, versículos e citações no texto), guardadas até a página mudar */
+  refs(s) {
+    const c = (this._refs ||= new Map()).get(s.id); if (c?.u === s.updated) return c.r;
+    const out = [], add = x => { const r = parseRef(x); if (r) out.push(r); };
+    (s.passage || '').split(';').forEach(x => add(x.trim()));
+    for (const b of s.blocks || []) { if (b.ref) add(b.ref); (htmlToText(b.html || '').match(REF_IN_TEXT) || []).forEach(add); }
+    this._refs.set(s.id, { u: s.updated, r: out }); return out;
+  },
+  /* busca: todas as palavras (ou "frase exata") no título, texto-base, data, caderno ou texto; ou uma referência bíblica */
+  search(L, q) {
+    const ts = Search.terms(q), ref = parseRef(q), out = [];
+    const hit = r => r.book === ref.book && r.ch === ref.ch && (!ref.ranges.length || !r.ranges.length || r.ranges.some(([a, z]) => ref.ranges.some(([x, y]) => a <= y && x <= z)));
+    for (const s of L) {
+      const d = Search.doc(s), top = d.nt + ' ' + (s.date || '') + ' ' + Search.norm(Split.where(s)); let score = 0, ok = ts.length > 0;
+      for (const t of ts) { const a = Search.count(top, t), b = Search.count(d.nr, t); if (!a && !b) { ok = false; break; } score += a * 10 + b; }
+      const rf = ref && this.refs(s).some(hit); if (ok || rf) out.push({ s, d, ts, score: score + (rf ? 50 : 0) });
+    }
+    return out;
+  },
+  library() {
+    const f = this.pref('f', 'min'), nb = this.pref('nb', ''), q = this.q.trim(), sort = q ? this.pref('qsort', 'rel') : this.pref('sort', 'edit');
+    const secs = nb && new Set(App.meta.sections.filter(x => x.nb === nb).map(x => x.id));
+    const L = this.alive().filter(s => (!secs || secs.has(s.sec)) && (f === 'all' || (this.isMin(s) && (f === 'min' || (f === 'done' ? this.done(s) : PageKinds.of(s) === f)))));
+    let R = q ? this.search(L, q) : L.map(s => ({ s }));
+    const ed = (a, b) => App.editedAt(b.s) - App.editedAt(a.s) || (b.s.date || '').localeCompare(a.s.date || '');
+    if (sort === 'open') { const at = new Map(Recent.list().map(x => [x.id, x.t])); return R.filter(x => at.has(x.s.id)).sort((a, b) => at.get(b.s.id) - at.get(a.s.id)); }
+    return R.sort(sort === 'date' ? (a, b) => (b.s.date || '').localeCompare(a.s.date || '') || ed(a, b) : sort === 'rel' ? (a, b) => b.score - a.score || ed(a, b) : ed);
+  },
   fd(d) { return new Date(d + 'T12:00').toLocaleDateString(DL()); },
   inDays(d) {
     const n = Math.round((new Date(d + 'T12:00') - new Date(Cal.today() + 'T12:00')) / 864e5), w = new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long' });
-    return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n < 7 ? w.replace(/^./, c => c.toUpperCase()) + ` · em ${n} dias` : `Em ${n} dias`;
+    return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n < 7 ? w.replace(/^./, c => c.toUpperCase()) + `, em ${n} dias` : `Em ${n} dias`;
+  },
+  color(s) { return PageKinds.get(PageKinds.of(s))?.[3] || 'var(--accent)'; },
+  shift(d, n) { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return Cal.ymd(x); },
+  /* ministrações por dia, de um dia a outro (pode atravessar o mês) */
+  days(from, to) {
+    const out = new Map(); for (let d = new Date(from.slice(0, 7) + '-01T12:00'); Cal.ymd(d) <= to; d.setMonth(d.getMonth() + 1)) for (const [k, L] of Cal.month(d.getFullYear(), d.getMonth(), s => this.isMin(s))) if (k >= from && k <= to) out.set(k, L.sort((a, b) => a[3] - b[3] || b[2] - a[2]));
+    return out;
   },
   /* ---------- menu ⋯ (serve para a lista, o mês e o calendário grande) ---------- */
   menu(s, anchor, { before } = {}) {
@@ -13840,72 +13896,103 @@ const Dash = {
     App.renderNav();
   },
   /* ---------- tela ---------- */
-  row(s, when, sub) {
-    const k = PageKinds.get(PageKinds.of(s)), title = s.title || 'Sem título';
-    const more = el('button', { class: 'icon-btn sm', title: 'Mais opções', 'aria-label': `Mais opções de ${title}`, text: '⋯', onclick: e => { e.stopPropagation(); this.menu(s, more); } });
-    const r = el('div', { class: 'dash-row', 'data-id': s.id },
-      el('button', { class: 'dash-open', onclick: () => App.open(s.id) },
-        el('span', { class: 'dash-ic', style: { '--pk': k?.[3] || 'var(--muted)' }, title: k?.[1] || (Book.is(s) ? 'Livro' : 'Sem tipo'), text: k?.[2] || (Book.is(s) ? '📖' : '▫') }),
-        el('span', { class: 'dash-tx' }, el('b', { text: title }), el('span', { class: 'muted small', text: sub ?? [s.passage, Split.where(s)].filter(Boolean).join(' · ') }))),
-      s.deck ? el('span', { class: 'dash-deck', title: 'Tem apresentação para o telão', text: '🎞' }) : null,
-      when ? el('span', { class: 'dash-when muted small', text: when }) : null, more);
-    bindContextMenu(r, () => this.menu(s, more)); return r;
+  dots(s, cls = '') { const b = el('button', { class: 'icon-btn sm dash-more ' + cls, title: 'Mais opções', 'aria-label': `Mais opções de ${s.title || 'Sem título'}`, text: '⋯', onclick: e => { e.stopPropagation(); this.menu(s, b); } }); return b; },
+  /* tema dentro de um dia (semana, mês) */
+  event([s, d, pr, guess]) {
+    const more = this.dots(s), past = d < Cal.today(), e = el('div', { class: 'dash-ev' + (past ? ' past' : '') + (guess ? ' guess' : ''), 'data-id': s.id, style: { '--pk': this.color(s) } },
+      el('button', { class: 'dash-evt', text: s.title || 'Sem título', title: [s.title || 'Sem título', s.passage, pr ? 'Pregação registrada' : guess ? 'Data de criação da página' : past ? 'Pregada' : 'Planejada'].filter(Boolean).join('\n'), onclick: () => App.open(s.id) }), more);
+    bindContextMenu(e, () => this.menu(s, more)); return e;
+  },
+  plan(d) { return el('button', { class: 'dash-plan', title: 'Planejar para este dia', 'aria-label': 'Planejar para ' + new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), text: '＋', onclick: e => { e.stopPropagation(); Cal.addAt(d, e.currentTarget); } }); },
+  bar(title, step) {
+    const v = this.pref('view', 'week'), go = n => { this.at = n ? step(n) : Cal.today(); this.day = null; this.render(); };
+    return el('div', { class: 'dash-h' }, el('h2', { text: title }), el('button', { class: 'icon-btn', title: 'Anterior', 'aria-label': 'Anterior', text: '‹', onclick: () => go(-1) }), el('button', { class: 'icon-btn', title: 'Próximo', 'aria-label': 'Próximo', text: '›', onclick: () => go(1) }),
+      el('button', { class: 'btn sm', text: 'Hoje', onclick: () => go(0) }), el('span', { class: 'dash-sp' }),
+      el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Visão' }, ...[['week', 'Semana'], ['month', 'Mês']].map(([k, t]) => el('button', { class: v === k ? 'on' : '', 'aria-pressed': String(v === k), text: t, onclick: () => { this.day = null; this.setPref('view', k); } }))));
+  },
+  week() {
+    const a = this.shift(this.at, -new Date(this.at + 'T12:00').getDay()), z = this.shift(a, 6), by = this.days(a, z), today = Cal.today();
+    const D = (d, o) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', o), same = a.slice(0, 7) === z.slice(0, 7);
+    return el('section', { class: 'dash-sec' }, this.bar(`${D(a, same ? { day: 'numeric' } : { day: 'numeric', month: 'long' })} a ${D(z, { day: 'numeric', month: 'long' })}`, n => this.shift(this.at, 7 * n)),
+      el('div', { class: 'dash-week' }, ...[...Array(7)].map((_, i) => { const d = this.shift(a, i), L = by.get(d) || [];
+        return el('div', { class: 'dash-wday' + (d === today ? ' today' : '') + (L.length ? '' : ' empty') }, el('div', { class: 'dash-wh' }, el('span', { text: D(d, { weekday: 'long' }).replace('-feira', '').replace(/^./, c => c.toUpperCase()) + (d === today ? ', hoje' : '') }), this.plan(d), el('b', { text: +d.slice(8) })), ...L.map(x => this.event(x))); })));
+  },
+  month() {
+    const y = +this.at.slice(0, 4), m = +this.at.slice(5, 7) - 1, first = Cal.ymd(new Date(y, m, 1)), last = Cal.ymd(new Date(y, m + 1, 0)), a = this.shift(first, -new Date(y, m, 1).getDay()), z = this.shift(last, 6 - new Date(y, m + 1, 0).getDay());
+    const by = this.days(a, z), today = Cal.today(), grid = el('div', { class: 'dash-month' }, ...['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(w => el('div', { class: 'dash-wd', text: w })));
+    for (let d = a; d <= z; d = this.shift(d, 1)) {
+      const L = by.get(d) || [], pick = () => { this.day = this.day === d ? null : d; this.render(); };
+      grid.append(el('div', { class: 'dash-day' + (d < first || d > last ? ' out' : '') + (d === today ? ' today' : '') + (this.day === d ? ' on' : ''), 'data-d': d },
+        el('div', { class: 'dash-dh' }, el('button', { class: 'dash-dn', 'aria-pressed': String(this.day === d), 'aria-label': `${+d.slice(8)}: ${L.length} ministração(ões)`, text: +d.slice(8), onclick: pick }), this.plan(d)),
+        ...L.slice(0, 3).map(x => this.event(x)), L.length > 3 ? el('button', { class: 'btn link sm', text: `mais ${L.length - 3}`, onclick: pick }) : null,
+        L.length ? el('i', { class: 'dash-pts' }, ...L.slice(0, 3).map(x => el('u', { class: x[3] ? 'guess' : '', style: { '--pk': this.color(x[0]) } }))) : null));
+    }
+    const sel = this.day && el('div', { class: 'dash-sel' }, el('div', { class: 'dash-h' }, el('h3', { text: new Date(this.day + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase()) }), el('span', { class: 'dash-sp' }), el('button', { class: 'btn sm', text: '＋ Planejar', onclick: e => Cal.addAt(this.day, e.currentTarget) })),
+      ...((by.get(this.day) || []).map(x => this.event(x))), by.get(this.day) ? null : el('p', { class: 'muted small', text: 'Nada neste dia.' }));
+    return el('section', { class: 'dash-sec' }, this.bar(new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase()), n => Cal.ymd(new Date(y, m + n, 1))), grid, sel);
   },
   hero() {
-    const box = el('div', { class: 'dash-hero' }), n = this.next(), b = App.sermons.get(this.back);
-    const B = (t, fn, cls = '') => el('button', { class: 'btn sm ' + cls, text: t, onclick: fn });
-    if (n) {
-      const empty = Series.words(n) < 25, can = Shared.canEdit(n);
-      box.append(el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração · ' + this.inDays(n.date) }), el('h3', { text: n.title || 'Sem título' }),
-        el('div', { class: 'muted small', text: [this.fd(n.date), n.passage, empty ? 'ainda sem conteúdo' : '≈ ' + Estimate.fmt(Estimate.sermon(n).minutes), n.deck ? '🎞 apresentação pronta' : ''].filter(Boolean).join(' · ') }),
-        el('div', { class: 'dash-acts' }, B(empty ? '✎ Preparar' : 'Abrir', () => App.open(n.id), 'primary'),
-          empty ? null : B('▶ Pregar', () => { App.open(n.id); Reader.open(App.cur); }),
-          n.deck ? B('📺 Apresentar', () => Present.start({ s: n, deck: true })) : !empty && can ? B('✦ Criar apresentação', () => Deck.create(n.id)) : null)));
-    } else box.append(el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração' }), el('h3', { text: 'Nada marcado' }),
-      el('div', { class: 'muted small', text: 'Coloque a data numa página, ou toque num dia do calendário para planejar.' }), el('div', { class: 'dash-acts' }, B('✦ Começar com IA', () => AIStart.open(), 'primary'))));
-    if (b && b.id !== n?.id) box.append(el('section', { class: 'dash-card' }, el('div', { class: 'dash-k', text: 'Continuar de onde parei' }), el('h3', { text: b.title || 'Sem título' }),
-      el('div', { class: 'muted small', text: [Split.where(b), 'editada ' + Recent.ago(App.editedAt(b))].join(' · ') }), el('div', { class: 'dash-acts' }, B('Continuar', () => App.open(b.id)))));
-    return box;
+    const n = this.next(), B = (t, fn, cls = '') => el('button', { class: 'btn ' + cls, text: t, onclick: fn });
+    if (!n) return el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração' }), el('h2', { text: 'Nada marcado' }),
+      el('div', { class: 'muted', text: 'Coloque a data numa página, ou toque no ＋ de um dia para planejar.' }), el('div', { class: 'dash-acts' }, B('Começar com IA', () => AIStart.open(), 'primary')));
+    const empty = Series.words(n) < 25, can = Shared.canEdit(n), st = (ok, a, b) => el('span', { class: ok ? 'ok' : '' }, el('i', { 'aria-hidden': 'true', text: ok ? '✓' : '' }), ok ? a : b);
+    const deck = n.deck ? B('Apresentar no telão', () => Present.start({ s: n, deck: true }), 'primary') : can ? B('Criar apresentação com IA', () => Deck.create(n.id), 'primary') : null;
+    return el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração · ' + this.inDays(n.date) }), el('h2', { text: n.title || 'Sem título' }),
+      el('div', { class: 'muted', text: [this.fd(n.date), n.passage, empty ? '' : Estimate.fmt(Estimate.sermon(n).minutes), Split.where(n)].filter(Boolean).join(' · ') }),
+      el('div', { class: 'dash-steps' }, st(!empty, 'Mensagem escrita', 'Falta escrever'), st(!!n.reviews?.length, 'Revisada', 'Falta revisar'), st(!!n.deck, 'Apresentação pronta', 'Falta a apresentação')),
+      el('div', { class: 'dash-acts' }, empty ? B('Preparar', () => App.open(n.id), 'primary') : deck, empty ? null : B('Abrir', () => App.open(n.id)), empty ? null : B('Pregar', () => { App.open(n.id); Reader.open(App.cur); }), this.dots(n)));
   },
-  recentBox() {
-    const what = this.pref('what', 'min'), sort = this.pref('sort', 'edit'), L = this.recents(), show = this.more ? 60 : 10;
-    const seg = el('div', { class: 'seg-toggle' }, ...[['min', 'Ministrações'], ['all', 'Todas']].map(([v, t]) => el('button', { class: what === v ? 'on' : '', 'aria-pressed': String(what === v), text: t, onclick: () => this.setPref('what', v) })));
-    const sel = el('select', { class: 'inp sm', title: 'Ordem da lista', 'aria-label': 'Ordem da lista', onchange: e => this.setPref('sort', e.target.value) }, ...[['edit', 'Última edição'], ['open', 'Abertas aqui'], ['date', 'Data da ministração']].map(([v, t]) => el('option', { value: v, text: t, selected: sort === v })));
-    return el('section', { class: 'dash-box' }, el('div', { class: 'dash-h' }, el('h3', { text: 'Recentes' }), seg, sel),
-      ...(L.length ? L.slice(0, show).map(x => this.row(x.s, x.when)) : [el('p', { class: 'muted small', text: 'Nenhuma página aqui ainda.' })]),
-      L.length > show && !this.more ? el('button', { class: 'btn link', text: 'Mostrar mais', onclick: () => { this.more = true; this.render(); } }) : null);
+  goOn() {
+    let b = App.sermons.get(this.back); if (b === this.next()) b = null;
+    const marked = this.alive().filter(s => s !== b && Bookmark.has(s)).sort((x, y) => App.editedAt(y) - App.editedAt(x)), row = (s, t) => el('button', { class: 'dash-go', onclick: () => { App.open(s.id); if (Bookmark.has(s)) setTimeout(() => Bookmark.goTo($('#blocks .ss-bm')), 120); } }, el('b', { text: s.title || 'Sem título' }), el('span', { class: 'muted small', text: t }));
+    if (!b && !marked.length) return null;
+    return el('section', { class: 'dash-card' }, el('div', { class: 'dash-h' }, el('h2', { text: 'Continuar' }), el('span', { class: 'dash-sp' }),
+      marked.length > 3 ? el('button', { class: 'btn link sm', text: `Ver os ${marked.length} marcados`, onclick: () => { FindView.load(); Object.assign(FindView.st, { q: '', where: 'all', kind: '', mark: '', period: '', bm: true }); FindView.save(); FindView.show(); } }) : null),
+      b ? row(b, 'Última página aberta · editada ' + Recent.ago(App.editedAt(b))) : null,
+      ...marked.slice(0, 3).map(s => { const i = Bookmark.info(s)[0]; return row(s, i?.note || (i?.before ? '…' + i.before.slice(-60) : 'Marcada para continuar')); }));
   },
-  monthBox() {
-    const by = Cal.month(this.y, this.m, s => this.isMin(s)), today = Cal.today(), pref = `${this.y}-${String(this.m + 1).padStart(2, '0')}-`;
-    const go = d => { const x = new Date(this.y, this.m + d, 1); this.y = x.getFullYear(); this.m = x.getMonth(); this.day = null; this.render(); };
-    const first = new Date(this.y, this.m, 1), n = new Date(this.y, this.m + 1, 0).getDate(), grid = el('div', { class: 'dash-cal' });
-    ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach(w => grid.append(el('span', { class: 'dash-wd', text: w })));
-    for (let i = 0; i < first.getDay(); i++) grid.append(el('span'));
-    for (let d = 1; d <= n; d++) {
-      const date = pref + String(d).padStart(2, '0'), L = by.get(date) || [];
-      grid.append(el('button', { class: 'dash-d' + (date === today ? ' today' : '') + (this.day === date ? ' on' : ''), 'aria-pressed': String(this.day === date), 'aria-label': `${d}: ${L.length} ministração(ões)`, title: L.map(x => x[0].title || 'Sem título').join('\n') || null, onclick: () => { this.day = this.day === date ? null : date; this.render(); } },
-        el('span', { text: d }), el('i', {}, ...L.slice(0, 3).map(([s, , pr, guess]) => el('u', { class: guess ? 'guess' : pr || date < today ? 'past' : '', style: { '--pk': PageKinds.get(PageKinds.of(s))?.[3] || 'var(--accent)' } })))));
-    }
-    const list = [...by.entries()].filter(([d]) => !this.day || d === this.day).sort((a, b) => a[0].localeCompare(b[0])).flatMap(([d, L]) => L.map(x => [d, ...x.slice(0, 1), x[2], x[3]]));
-    const dl = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric' }).replace('.', '');
-    const nm = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
-    const plan = this.day ? el('button', { class: 'btn sm', text: '＋ Planejar para este dia', onclick: e => Cal.addAt(this.day, e.currentTarget) }) : null;
-    return el('section', { class: 'dash-box' }, el('div', { class: 'dash-h' }, el('h3', { text: nm }), el('span', { class: 'dash-sp' }),
-      el('button', { class: 'icon-btn sm', title: 'Mês anterior', text: '‹', onclick: () => go(-1) }), el('button', { class: 'icon-btn sm', title: 'Próximo mês', text: '›', onclick: () => go(1) }),
-      el('button', { class: 'btn sm', text: '⤢', 'aria-label': 'Ampliar o calendário', title: 'Abrir o calendário grande, com filtros', onclick: () => Cal.open({ y: this.y, m: this.m }) })), grid,
-      el('div', { class: 'dash-mlist' }, ...(list.length ? list.map(([d, s, pr, guess]) => this.row(s, '', [dl(d) + (guess ? ' (data de criação)' : pr ? ' · 🎤 pregada' : d < today ? ' · ✓' : ''), s.passage].filter(Boolean).join(' · '))) : [el('p', { class: 'muted small', text: this.day ? 'Nada neste dia.' : 'Nada neste mês.' })]), plan));
+  row(x) {
+    const s = x.s, k = PageKinds.get(PageKinds.of(s)), more = this.dots(s), open = () => { this.keepQ = !!this.q.trim(); App.open(s.id); if (x.ts?.length) setTimeout(() => Search.highlight(x.ts), 60); };
+    const pres = this.isMin(s) && !Song.isPage(s) ? s.deck ? el('button', { class: 'dash-lk', text: Deck.count(s), title: 'Ver a apresentação', onclick: () => Deck.edit(s.id) }) : Shared.canEdit(s) && Series.words(s) >= 25 ? el('button', { class: 'dash-lk', text: 'Criar', title: 'Criar apresentação com IA', onclick: () => Deck.create(s.id) }) : null : null;
+    const r = el('div', { class: 'dash-row', role: 'row', 'data-id': s.id },
+      el('div', { class: 'dash-tx', role: 'cell' }, el('button', { class: 'dash-open', onclick: open }, el('span', { class: 'dash-dot', style: { '--pk': k?.[3] || 'var(--line)' }, title: k?.[1] || (Book.is(s) ? 'Livro' : 'Sem tipo') }), el('b', { text: s.title || 'Sem título' })),
+        x.d && x.ts.length ? Search.snippet(x.d, x.ts) : null, el('div', { class: 'dash-sub muted small', text: [s.passage, s.date ? this.fd(s.date) : '', Split.where(s)].filter(Boolean).join(' · ') })),
+      el('div', { class: 'dash-c', role: 'cell', text: s.passage || '' }), el('div', { class: 'dash-c', role: 'cell', text: s.date ? this.fd(s.date) : 'Sem data' }), el('div', { class: 'dash-c', role: 'cell', title: Split.where(s), text: Split.where(s) }), el('div', { class: 'dash-c', role: 'cell', text: Recent.ago(App.editedAt(s)) }), el('div', { class: 'dash-c', role: 'cell' }, pres), el('div', { role: 'cell' }, more));
+    bindContextMenu(r, () => this.menu(s, more)); return r;
+  },
+  libBox() {
+    const q = this.q.trim(), f = this.pref('f', 'min'), nb = this.pref('nb', ''), R = this.library(), has = new Set(this.alive().filter(s => this.isMin(s)).map(s => PageKinds.of(s)));
+    const chips = [['min', 'Todas'], ...['sermao', 'ministracao', 'devocional', 'estudo', 'celula', 'insight'].filter(k => has.has(k) || f === k).map(k => [k, { sermao: 'Sermões', ministracao: 'Ministrações', devocional: 'Devocionais', estudo: 'Estudos', celula: 'Células', insight: 'Insights' }[k]]), ['done', 'Já pregadas'], ['all', 'Com livros e anotações']];
+    const sk = q ? 'qsort' : 'sort', so = this.pref(sk, q ? 'rel' : 'edit'), sel = (label, val, L, fn) => el('select', { class: 'inp', 'aria-label': label, title: label, onchange: e => fn(e.target.value) }, ...L.map(([v, t]) => el('option', { value: v, text: t, selected: v === val })));
+    return el('section', { class: 'dash-card dash-lib' }, el('div', { class: 'dash-h' }, el('h2', { text: q ? `${R.length} resultado${R.length === 1 ? '' : 's'}` : 'Recentes' }), el('span', { class: 'dash-sp' }),
+      sel('Caderno', nb, [['', 'Todos os cadernos'], ...App.meta.notebooks.map(n => [n.id, n.name])], v => this.setPref('nb', v)),
+      sel('Ordem', so, [...(q ? [['rel', 'Mais relevantes']] : []), ['edit', 'Última edição'], ['date', 'Data da ministração'], ['open', 'Abertas neste aparelho']], v => this.setPref(sk, v))),
+      el('div', { class: 'dash-chips' }, ...chips.map(([v, t]) => el('button', { class: 'chip' + (f === v ? ' on' : ''), 'aria-pressed': String(f === v), text: t, onclick: () => this.setPref('f', v) }))),
+      R.length ? el('div', { class: 'dash-tbl', role: 'table', 'aria-label': 'Ministrações' }, el('div', { class: 'dash-row dash-th', role: 'row' }, ...['Tema', 'Texto-base', 'Data', 'Caderno', 'Editada', 'Apresentação', ''].map(t => el('div', { role: 'columnheader', text: t }))), ...R.slice(0, this.max).map(x => this.row(x)))
+        : el('p', { class: 'muted', text: q ? 'Nada encontrado. Tente menos palavras, ou “Com livros e anotações” e “Todos os cadernos”.' : 'Nenhuma página aqui ainda.' }),
+      R.length > this.max ? el('div', { class: 'dash-foot small muted' }, `Mostrando ${this.max} de ${R.length} `, el('button', { class: 'btn link sm', text: 'Mostrar mais', onclick: () => { this.max += 30; this.render(); } })) : null);
+  },
+  /* o campo de busca fica fora do que é redesenhado, para não perder o cursor enquanto você digita */
+  shell() {
+    const q = this.qEl = el('input', { type: 'search', class: 'dash-q', value: this.q, placeholder: 'Tema, versículo, frase ou ano. Ex.: perdão 2024', 'aria-label': 'Pesquisar em todas as páginas', enterkeyhint: 'search' });
+    const run = debounce(() => { if (!this.active || this.q === q.value) return; this.q = q.value; this.max = 10; this.render(); }, 180);
+    q.oninput = run; q.onkeydown = e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; run(); } };
+    const start = el('select', { class: 'inp', 'aria-label': 'Ao abrir o app, ir para', onchange: e => this.setStart(e.target.value) }, el('option', { value: 'dash', text: 'Painel' }), el('option', { value: 'last', text: 'Última ministração' }));
+    this.startEl = start; this.body = el('div', { class: 'dash-body' });
+    $('#editor-inner').replaceChildren(el('div', { class: 'dash' },
+      el('div', { class: 'dash-top' }, el('h1', { text: 'Painel' }), el('span', { class: 'muted', text: new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }), el('span', { class: 'dash-sp' }),
+        el('label', { class: 'dash-start small muted' }, 'Ao abrir o app, ir para ', start)),
+      el('div', { class: 'dash-find' }, el('label', {}, el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>' }), q),
+        el('button', { class: 'btn primary', title: `Entra na seção aberta: ${App.meta.sections.find(x => x.id === App.meta.currentSec)?.name || ''}`, onclick: e => PageKinds.addMenu(e.currentTarget) }, '＋', el('span', { text: ' Página' }))), this.body));
   },
   render() {
-    const ed = $('#editor-inner'), top = $('#editor').scrollTop;
+    const top = $('#editor').scrollTop;
     App.inkSurfaces.forEach(i => i.destroy()); App.inkSurfaces = []; document.body.classList.remove('page-ro');
-    const nBm = this.alive().filter(s => Bookmark.has(s)).length;
-    const start = this.onStart() ? 'dash' : 'last';
-    ed.replaceChildren(el('div', { class: 'dash' },
-      el('div', { class: 'dash-top' }, el('h2', { text: 'Painel' }), el('span', { class: 'muted small', text: new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }), el('span', { class: 'dash-sp' }),
-        nBm ? el('button', { class: 'btn sm', text: `🔖 ${nBm} para terminar`, title: 'Páginas com o marcador “Continuar daqui”', onclick: () => { FindView.load(); Object.assign(FindView.st, { q: '', where: 'all', kind: '', mark: '', period: '', bm: true }); FindView.save(); FindView.show(); } }) : null,
-        el('button', { class: 'btn sm primary', text: '＋ Página', title: `Entra na seção aberta: ${App.meta.sections.find(x => x.id === App.meta.currentSec)?.name || ''}`, onclick: e => PageKinds.addMenu(e.currentTarget) })),
-      this.hero(), el('div', { class: 'dash-cols' }, this.recentBox(), this.monthBox()),
-      el('div', { class: 'dash-foot small muted' }, el('span', { text: 'Ao abrir o app, ir para:' }), el('div', { class: 'seg-toggle' }, ...[['dash', 'Painel'], ['last', 'Última página']].map(([v, t]) => el('button', { class: start === v ? 'on' : '', 'aria-pressed': String(start === v), text: t, onclick: () => this.setStart(v) }))))));
+    if (!this.body?.isConnected) this.shell();
+    this.startEl.value = this.onStart() ? 'dash' : 'last';
+    if (this.q.trim()) this.body.replaceChildren(this.libBox());
+    else if (this.pref('view', 'week') === 'month') this.body.replaceChildren(el('div', { class: 'dash-two' }, this.month(), el('div', { class: 'dash-side' }, this.hero(), this.goOn() || '')), this.libBox());
+    else this.body.replaceChildren(this.week(), el('div', { class: 'dash-pair' }, this.hero(), this.goOn() || ''), this.libBox());
     $('#editor').scrollTop = top;
   },
 };
@@ -14243,7 +14330,7 @@ Answer ONLY with JSON: {"items":[{"k":"<same key>","t":"<translation>"}]}`;
 const Tour = {
   STEPS: [
     { t: '👋 Bem-vindo ao SmartSower', d: 'Aqui você prepara sermões, devocionais e estudos, e escreve seus livros — tudo organizado, sincronizado entre seus aparelhos e pronto para ministrar. Em 1 minuto eu te mostro o principal.' },
-    { sel: '#btn-dash', t: '🏠 Painel', d: 'A próxima ministração, as páginas recentes e o calendário do mês numa tela só. Dá para escolher que o app já abra aqui.' },
+    { sel: '#btn-dash', t: '🏠 Painel', d: 'A sua semana (ou o mês), o que falta na próxima ministração e uma busca em tudo o que você já escreveu. No alto você escolhe se o app abre aqui ou na última ministração.' },
     { sel: '#nb-col:not(.fly), #nb-btn, #nb-select', nav: true, t: '📚 Cadernos', d: 'Cada caderno é uma área: "Ministrações", "Livro: …", "Estudos da célula". Toque aqui para trocar ou criar cadernos — um caderno pode virar livro, com capítulos e roteiro. Dá para deixar a lista de cadernos fixa como uma coluna.' },
     { sel: '#sec-list', nav: true, t: '🗂 Seções', d: 'Dentro do caderno, separe por seções: Sermões, Devocionais, Insights… Toque e segure (ou clique com o direito) para renomear, mover ou mudar a cor.' },
     { sel: '#page-add', nav: true, t: '＋ Nova página', d: 'Crie a página já dizendo o que ela é: 🎤 Sermão, 🔥 Ministração, 🌅 Devocional, 📖 Estudo, 👥 Célula ou 💡 Insight. O tipo ajusta o tempo e a revisão, e depois você filtra tudo que é do mesmo tipo.' },
@@ -14783,7 +14870,7 @@ const Keys = {
       ['Aplicativo', [
         { id: 'dash', label: 'Abrir ou fechar o Painel', d: [], b: '#btn-dash', f: 1, view: 1, run: () => Dash.toggle() },
         { id: 'bible', label: 'Abrir ou fechar a Bíblia', d: [], f: 1, view: 1, run: () => BiblePane.toggle() },
-        { id: 'find', label: 'Pesquisar em tudo', d: ['Ctrl+Shift+F'], f: 1, view: 1, run: () => { document.body.classList.remove('nav-collapsed'); const i = $('#page-search'); i.focus(); i.select(); } },
+        { id: 'find', label: 'Pesquisar em tudo', d: ['Ctrl+Shift+F'], f: 1, view: 1, run: () => { if (Dash.active) return Dash.focus(); document.body.classList.remove('nav-collapsed'); const i = $('#page-search'); i.focus(); i.select(); } },
         { id: 'split', label: 'Tela dividida', d: [], f: 1, view: 1, run: () => Split.toggle() },
         { id: 'focus', label: 'Modo foco', d: ['Ctrl+Alt+F'], f: 1, view: 1, run: () => Focus.toggle() },
         { id: 'marks', label: 'Resumo das marcações', d: ['Ctrl+Shift+M'], b: '#page-marks', f: 1, view: 1, run: () => MarkSummary.open() },
