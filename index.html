@@ -1281,12 +1281,50 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 .ky-c{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding-left:8px}.ky-c kbd{font:inherit;font-size:13px;white-space:nowrap}
 .ky-c button{border:0;background:none;color:var(--muted);cursor:pointer;padding:5px 8px;font-size:11px}.ky-c button:hover{color:var(--text)}
 .ky-row .btn.on{border-color:var(--accent);color:var(--accent)}
+
+/* ===== 🏠 Painel ===== */
+body.dash-on .ribbon-body,body.dash-on .rtabs,body.dash-on #btn-preach,body.dash-on #btn-export,body.dash-on .ed-view,body.dash-on .add-float,body.dash-on #split-pane,body.dash-on .split-grip{display:none!important}
+body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1180px;padding-bottom:40px}
+#btn-dash{display:inline-grid;place-items:center}body.dash-on #btn-dash{background:rgba(255,255,255,.22)}
+.dash{container-type:inline-size}.dash h2,.dash h3{margin:0}.dash h2{font-size:24px}.dash h3{font-size:16px}
+.dash-top,.dash-h,.dash-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dash-top{gap:10px;margin-bottom:18px}.dash-sp{flex:1}
+.dash-hero{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px}.dash-hero>:only-child{grid-column:1/-1}
+.dash-card,.dash-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.dash-next{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.dash-k{font-size:13px;color:var(--muted);margin-bottom:4px}.dash-next .dash-k{color:var(--c-point);font-weight:600}
+.dash .dash-card h3{font-size:19px;line-height:1.3;margin-bottom:4px;overflow-wrap:anywhere}.dash-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dash-cols{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
+.dash-h{margin-bottom:8px}.dash-h select.inp{width:auto;padding:6px 8px;font-size:14px}.dash-h .seg-toggle button{padding:6px 12px;font-size:14px}.dash-h .seg-toggle,.dash-foot .seg-toggle{margin:0}
+.dash-box>.dash-h>.seg-toggle{margin-left:auto}
+.dash-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--row-line);border-radius:6px}.dash-row:hover{background:var(--hover)}
+.dash-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:8px 4px;min-height:52px}
+.dash-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--pk) 14%,transparent)}
+.dash-tx{min-width:0;display:flex;flex-direction:column}.dash-tx b{font-weight:600}.dash-tx b,.dash-tx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-when{flex:none;white-space:nowrap}.dash-deck{flex:none;font-size:14px}
+.dash-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:10px;text-align:center}.dash-wd{font-size:12px;color:var(--muted);padding:4px 0}
+.dash-d{border:1px solid transparent;background:none;border-radius:8px;height:42px;padding:3px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px}
+.dash-d:hover{background:var(--hover)}.dash-d.on{border-color:var(--accent);background:var(--accent-l)}
+.dash-d span{line-height:22px;min-width:22px;border-radius:11px}.dash-d.today span{background:var(--accent);color:#fff;font-weight:700}
+.dash-d i{display:flex;gap:3px;height:6px}.dash-d u{width:6px;height:6px;border-radius:50%;background:var(--pk)}.dash-d u.past{opacity:.45}.dash-d u.guess{background:none;border:1px solid var(--pk);opacity:.6}
+.dash-mlist .btn{margin-top:10px}.dash-foot{margin-top:18px}
+.dash-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+@container (max-width:760px){.dash-hero,.dash-cols{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:460px){.dash-box>.dash-h>.seg-toggle{margin-left:0}.dash-box .dash-when{font-size:12px}.dash-card,.dash-box{padding:12px}}
+.cal-t{flex:1;min-width:0}.cal-more{flex:none;border:0;background:none;color:inherit;padding:0 3px;border-radius:4px;line-height:1.2;font-weight:700}.cal-more:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
+@media(max-width:700px){.cal-more{display:none}}
+
+/* ===== 🎞 Apresentação da ministração ===== */
+.dk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.dk-new .lbl{margin-top:12px}.dk-new .row-btns{margin-top:14px}
+.dk-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.dk-f{display:flex;flex-direction:column;gap:6px;min-width:0}.dk-f textarea,.dk-new textarea{resize:vertical;font:inherit}.dk-h{display:flex;align-items:center;gap:4px}
+@media(max-width:640px){.dk-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div id="splash" role="status" aria-live="polite"><div class="sp-card"><img src="icon-192.png" alt=""><div class="sp-name">SmartSower</div><div class="sp-step" id="sp-step">Abrindo…</div><div class="sp-bar"><i id="sp-fill"></i></div><div class="sp-sub" id="sp-sub"></div><button class="sp-skip" id="sp-skip" hidden>Usar enquanto carrega</button></div></div>
 <header class="topbar">
   <button class="icon-btn" id="toggle-nav" title="Mostrar/ocultar cadernos" aria-label="Menu">☰</button>
+  <button class="icon-btn" id="btn-dash" title="Painel: próximas, recentes e calendário" aria-label="Painel" onclick="Dash.toggle()"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 7.3 8 2.2l6 5.1M3.6 6.6v7h3.2V9.8h2.4v3.8h3.2v-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="brand"><span class="logo">S</span> SmartSower</div>
   <nav class="rtabs">
     <button class="rtab on" data-tab="home">Formatação</button>
@@ -1510,7 +1548,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.110", "code": "b110c8", "at": "29/12 10:38", "notes": [{"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}, {"v": "3.12.99", "d": "23/12/2026", "items": ["🖼 Alinhar imagem. O bloco de imagem ganhou três botões ao lado do nome “Imagem”: esquerda, centro e direita. A legenda acompanha.", "O alinhamento vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}]};
+<script>window.SS_BUILD = {"version": "3.12.111", "code": "de2bf7", "at": "29/12 11:18", "notes": [{"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2477,7 +2515,7 @@ const App = {
     this.step = 'nuvem'; Splash.set('Conectando à nuvem…', 74); await Cloud.init();
     if (Gate.need()) await Gate.wait();
     const first = this.sermons.get(this.meta.currentSermon) || this.sectionSermons(this.meta.currentSec)[0] || [...this.sermons.values()][0];
-    this.step = 'abrindo a página'; Splash.set('Abrindo sua última página…', 88); try { first ? this.open(first.id, true) : this.renderEditor(); } catch (e) { this.bootErrors.push('abrir página: ' + e.message); try { this.renderEditor(); } catch (e2) { } }
+    this.step = 'abrindo a página'; Splash.set(Dash.onStart() ? 'Abrindo o Painel…' : 'Abrindo sua última página…', 88); try { Dash.onStart() ? Dash.show(first?.id) : first ? this.open(first.id, true) : this.renderEditor(); } catch (e) { this.bootErrors.push('abrir página: ' + e.message); try { this.renderEditor(); } catch (e2) { } }
     this.safe('Split', () => Split.restore());
     this.safe('Undo', () => Undo.init());
     this.safe('Faixa', () => Rib.init());
@@ -2488,7 +2526,7 @@ const App = {
     if (DB.volatile) UI.toast('Atenção: armazenamento local indisponível aqui. Faça backup (Exportar › Backup).');
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); this.flush(); UI.toast('Salvo'); }
-      if (e.key === 'F5' && !Reader.active) { e.preventDefault(); Reader.open(this.cur); }
+      if (e.key === 'F5' && !Reader.active) { e.preventDefault(); if (this.cur) Reader.open(this.cur); }
       const inText = e.target.closest && e.target.closest('[contenteditable], input, textarea, select');
       const inSel = inText && e.target.matches?.('#page-list input[type=checkbox]');
       if ((!inText || inSel) && this.selMode && this.sel?.size && (e.key === 'Delete' || e.key === 'Backspace') && !$('.modal')) { e.preventDefault(); this._bulkDel?.click(); }
@@ -2522,7 +2560,7 @@ const App = {
   pageList(secId) { const l = this.sectionSermons(secId); this.normalizeLevels(l); return l; },
   normalizeLevels(l) { l.forEach((s, i) => { const max = i === 0 ? 0 : Math.min(2, (l[i - 1].level || 0) + 1); if ((s.level || 0) > max) s.level = max; }); },
   blockEnd(l, i) { let j = i; const lv = l[i].level || 0; while (j + 1 < l.length && (l[j + 1].level || 0) > lv) j++; return j; },
-  saveOrder(l) { l.forEach((s, i) => { if (s.order !== i) { s.order = i; this.touch(s); } }); this.normalizeLevels(l); this.flush(); this.renderPages(); },
+  saveOrder(l) { l.forEach((s, i) => { if (s.order !== i) { s.order = i; this.touch(s, true); } }); this.normalizeLevels(l); this.flush(); this.renderPages(); },
   movePage(id, dir) {
     const l = this.pageList(this.meta.currentSec); const i = l.findIndex(s => s.id === id); if (i < 0) return;
     const j = this.blockEnd(l, i), blk = l.slice(i, j + 1), lv = l[i].level || 0;
@@ -2543,10 +2581,10 @@ const App = {
     const j = this.blockEnd(l, i); const cur = l[i].level || 0;
     const nl = d > 0 ? Math.min(2, cur + 1, (l[i - 1].level || 0) + 1) : Math.max(0, cur - 1);
     if (nl === cur) { if (d > 0) UI.toast('Máximo de 2 níveis de subpágina'); return; }
-    for (let k = i; k <= j; k++) { const v = Math.max(0, Math.min(2, (l[k].level || 0) + (nl - cur))); if ((l[k].level || 0) !== v) { l[k].level = v; this.touch(l[k]); } }
+    for (let k = i; k <= j; k++) { const v = Math.max(0, Math.min(2, (l[k].level || 0) + (nl - cur))); if ((l[k].level || 0) !== v) { l[k].level = v; this.touch(l[k], true); } }
     this.saveOrder(l);
   },
-  toggleCollapse(id) { const s = this.sermons.get(id); s.collapsed = !s.collapsed; this.touch(s); this.renderPages(); },
+  toggleCollapse(id) { const s = this.sermons.get(id); s.collapsed = !s.collapsed; this.touch(s, true); this.renderPages(); },
   dropPage(dragId, targetId, after) {
     const drag = this.sermons.get(dragId), target = this.sermons.get(targetId); if (!drag || !target || dragId === targetId) return;
     if (drag.sec !== target.sec) { drag.sec = target.sec; drag.level = 0; }
@@ -2555,7 +2593,7 @@ const App = {
     if (blk.some(b => b.id === targetId)) { l.splice(i, 0, ...blk); return; }
     let t = l.findIndex(s => s.id === targetId); if (after) t = this.blockEnd(l, t) + 1;
     const shift = (target.level || 0) - (blk[0].level || 0);
-    blk.forEach(b => { b.level = Math.max(0, Math.min(2, (b.level || 0) + shift)); this.touch(b); });
+    blk.forEach(b => { b.level = Math.max(0, Math.min(2, (b.level || 0) + shift)); this.touch(b, true); });
     l.splice(t, 0, ...blk); this.saveOrder(l); this.renderNav();
   },
   startSelect(ids) { this.selMode = true; this.sel = new Set(ids.filter(id => id && this.sermons.has(id))); this.renderPages(); UI.toast('Seleção: marque as páginas e use Mover, Copiar, Tipo ou Excluir (tecla Delete).'); },
@@ -2568,13 +2606,16 @@ const App = {
       el('button', { class: 'on-item', onclick: async () => { m.close(); const r = await SectionPicker.pick(`“${s.title}”`, true); if (r) this.moveSermons([s.id], r.sec, r.copy); } }, el('b', { text: '⇢ Mover / Copiar para outra seção' })),
       s.id !== this.cur?.id ? el('button', { class: 'on-item', onclick: () => { m.close(); Split.open(s.id); } }, el('b', { text: '◫ Abrir ao lado' }), el('span', { class: 'muted small', text: 'Consulta esta página enquanto escreve na atual' })) : null,
       Series.is(s) ? el('button', { class: 'on-item', onclick: () => { m.close(); Series.addMessage(s); } }, el('b', { text: '＋ Mensagem nesta série' })) : Series.nbOk(s.sec) && !Book.is(s) ? el('button', { class: 'on-item', onclick: () => { m.close(); Series.convert(s); } }, el('b', { text: '📚 Transformar em série' }), el('span', { class: 'muted small', text: 'As subpáginas viram as mensagens numeradas' })) : null,
+      !Book.is(s) && !Notes.simple(s) && !Series.is(s) && (s.deck || Shared.canEdit(s)) ? el('button', { class: 'on-item', onclick: () => { m.close(); s.deck ? Deck.edit(s.id) : Deck.create(s.id); } }, el('b', { text: s.deck ? '🎞 Ver a apresentação' : '🎞 Criar apresentação com IA' }), el('span', { class: 'muted small', text: s.deck ? Deck.count(s) + ' guardados nesta página' : 'Slides para o telão, guardados nesta página' })) : null,
       el('button', { class: 'on-item', onclick: () => { m.close(); this.startSelect([s.id]); } }, el('b', { text: '☑ Selecionar várias' }), el('span', { class: 'muted small', text: 'Para mover, copiar ou excluir várias de uma vez' })),
       el('button', { class: 'on-item', onclick: () => { m.close(); this.open(s.id); this.deleteSermon(); } }, el('b', { class: 'danger-text', text: 'Excluir' }))) });
   },
 
   /* ---- persistência ---- */
   pending: new Set(),
-  touch(s = this.cur) { if (!s) return; if (typeof Shared !== 'undefined' && !Shared.canEdit(s)) return; if (Date.now() - (this.bootT || 0) > 2000) this._typed = true; s.updated = Date.now(); this.pending.add(s.id); this._save(); if (s === this.cur) { this._est(); if (Book.is(s)) Book.updateCount(); } History.tick(s); typeof Undo !== 'undefined' && Undo.touched(s); Cloud.schedule(); typeof Share !== 'undefined' && Share.changed(s); },
+  /* keep = mudou só a ordem/lugar (ou a apresentação), não o texto: não conta como edição recente */
+  editedAt(s) { return s.edited || s.updated || 0; },
+  touch(s = this.cur, keep) { if (!s) return; if (typeof Shared !== 'undefined' && !Shared.canEdit(s)) return; if (keep === true) s.edited ||= s.updated; else delete s.edited; if (Date.now() - (this.bootT || 0) > 2000) this._typed = true; s.updated = Date.now(); this.pending.add(s.id); this._save(); if (s === this.cur) { this._est(); if (Book.is(s)) Book.updateCount(); } History.tick(s); typeof Undo !== 'undefined' && Undo.touched(s); Cloud.schedule(); typeof Share !== 'undefined' && Share.changed(s); },
   _est: debounce(() => App.updateEstimate(), 400),
   updateEstimate() {
     const E = $('#s-est'); if (!E || !this.cur) return; const e = Estimate.sermon(this.cur);
@@ -2720,6 +2761,7 @@ const App = {
       } }] });
   },
   renderPages() {
+    Dash.refresh();
     const q = ($('#page-search').value || '').trim();
     Search.renderScope(q);
     if (q && !this.selMode) return Search.renderResults(q);
@@ -2795,11 +2837,11 @@ const App = {
       const s = this.sermons.get(id); if (!s) continue;
       if (!copy && !Shared.isAuthor(s) && !Shared.isNbOwner(s)) { UI.toast(`“${s.title}” é de outra pessoa — use Copiar.`); continue; }
       if (copy) {
-        const c = structuredClone(s); c.id = uid(); c.sec = secId; c.created = Date.now(); c.blocks.forEach(b => b.id = uid()); c.level = 0; delete c.collapsed; if (c.order != null) c.order = s.order + 0.5;
+        const c = structuredClone(s); c.id = uid(); c.sec = secId; c.created = Date.now(); Deck.reId(c); c.level = 0; delete c.collapsed; if (c.order != null) c.order = s.order + 0.5;
         delete c.preached; delete c.reviews; delete c.source; delete c.welcome;
         if (secId === s.sec) c.title += ' (cópia)';
         this.sermons.set(c.id, c); this.touch(c); last = c;
-      } else if (s.sec !== secId) { s.sec = secId; s.level = 0; const l = this.sectionSermons(secId); if (l.some(x => x.order != null && x !== s)) s.order = 1e6 + Date.now() % 1e6; this.touch(s); last = s; }
+      } else if (s.sec !== secId) { s.sec = secId; s.level = 0; const l = this.sectionSermons(secId); if (l.some(x => x.order != null && x !== s)) s.order = 1e6 + Date.now() % 1e6; this.touch(s, true); last = s; }
     }
     this.flush(); this.sel = new Set();
     UI.toast(`${ids.length} página(s) ${copy ? 'copiada(s)' : 'movida(s)'} para “${sec.name}”`, { label: 'Abrir seção', fn: () => { this.meta.currentNb = sec.nb; this.meta.currentSec = sec.id; this.saveMeta(); this.renderNav(); const f = this.sectionSermons(sec.id)[0]; if (f) this.open(f.id, false, true); } });
@@ -2817,7 +2859,7 @@ const App = {
     if (l.some(x => x.order != null)) { // ordem manual: entra logo abaixo da página aberta (e das subpáginas dela)
       const rest = l.filter(x => x !== s); let at = rest.length;
       const ci = this.cur ? rest.findIndex(x => x.id === this.cur.id) : -1; if (ci >= 0) { at = this.blockEnd(rest, ci) + 1; s.level = this.cur.level || 0; }
-      rest.splice(at, 0, s); rest.forEach((x, i) => { if (x.order !== i) { x.order = i; if (x !== s) this.touch(x); } });
+      rest.splice(at, 0, s); rest.forEach((x, i) => { if (x.order !== i) { x.order = i; if (x !== s) this.touch(x, true); } });
     }
     this.touch(s); this.flush();
     this.renderNav(); this.open(s.id);
@@ -2831,6 +2873,7 @@ const App = {
     return null;
   },
   goNotebook(id) {
+    Dash.leave();
     const m = this.meta; m.currentNb = id;
     const last = this.lastIn(id, true), sec = last ? m.sections.find(x => x.id === last.sec) : m.sections.find(x => x.nb === id);
     m.currentSec = sec?.id || null; this.saveMeta(); this.renderNav();
@@ -2838,14 +2881,14 @@ const App = {
   },
   goSection(id) {
     this.meta.currentSec = id; this.saveMeta(); this.renderNav();
-    const pg = this.lastIn(id, false) || this.sectionSermons(id)[0]; if (pg) this.open(pg.id, false, true);
+    const pg = this.lastIn(id, false) || this.sectionSermons(id)[0]; if (pg) this.open(pg.id, false, true); else if (Dash.leave()) this.renderEditor();
   },
   // keepNav: abriu por troca de caderno/seção — o menu continua aberto até você escolher a página
   open(id, boot, keepNav) {
     if (typeof FindView !== 'undefined') { if (FindView.active) { FindView.active = false; $$('.rtab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'home')); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== 'home'); } if (!FindView._opening) FindView.ran = false; }
     this.flush();
     const s = this.sermons.get(id); if (!s) return;
-    this.cur = s; this.meta.currentSermon = id; Recent.add(id);
+    Dash.leave(); this.cur = s; this.meta.currentSermon = id; Recent.add(id);
     const sec = this.meta.sections.find(x => x.id === s.sec);
     if (sec && !boot) { const L = this.meta.lastOpen ||= {}, e = { id, t: Date.now() }; L[sec.id] = e; L[sec.nb] = e; L.__cur = e; if (this.meta.follow && typeof Cloud !== 'undefined') { Cloud.followDirty = true; Cloud.schedule(4000); } }
     if (sec && sec.id !== this.meta.currentSec) { this.meta.currentSec = sec.id; this.meta.currentNb = sec.nb; this.renderNav(); }
@@ -2862,13 +2905,14 @@ const App = {
     this.renderNav(); const n = this.sectionSermons(this.meta.currentSec)[0]; n ? this.open(n.id, false, true) : this.renderEditor();
   },
   duplicateSermon() {
-    const s = structuredClone(this.cur); s.id = uid(); s.title += ' (cópia)'; s.created = Date.now(); s.blocks.forEach(b => b.id = uid());
+    const s = structuredClone(this.cur); s.id = uid(); s.title += ' (cópia)'; s.created = Date.now(); Deck.reId(s);
     this.sermons.set(s.id, s); this.touch(s); this.flush(); this.renderNav(); this.open(s.id);
   },
 
   /* ---- editor ---- */
   renderEditor() {
     if (typeof FindView !== 'undefined' && FindView.active) return FindView.render();
+    if (Dash.active) return Dash.render();
     this.inkSurfaces.forEach(i => i.destroy()); this.inkSurfaces = [];
     const ed = $('#editor-inner'); ed.innerHTML = '';
     const s = this.cur;
@@ -3457,7 +3501,7 @@ const TypeManager = {
 
 const Ribbon = {
   bind() {
-    $$('.rtab').forEach(t => t.onclick = () => { if (t.dataset.tab === 'find') return FindView.show(); $$('.rtab').forEach(x => x.classList.toggle('on', x === t)); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab); FindView.hide(); });
+    $$('.rtab').forEach(t => t.onclick = () => { if (t.dataset.tab === 'find') return FindView.show(); Dash.hide(); $$('.rtab').forEach(x => x.classList.toggle('on', x === t)); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab); FindView.hide(); });
     // Não roubar o foco do texto ao tocar nos botões de formatação
     $$('.ribbon-body button, .ribbon-body .no-focus').forEach(b => { b.addEventListener('pointerdown', e => { if (!b.matches('select,input')) e.preventDefault(); }); b.addEventListener('mousedown', e => { if (!b.matches('select,input')) e.preventDefault(); }); });
     $$('[data-cmd]').forEach(b => b.onclick = () => {
@@ -5875,7 +5919,7 @@ const Cloud = {
     const id = this.pendingJump; this.pendingJump = null; if (!id || !App.meta.follow) return;
     const s = App.sermons.get(id); if (!s || App.cur?.id === id || Reader.active) return;
     const fresh = !App._typed && Date.now() - (App.bootT || 0) < 45000;
-    if (fresh) { App.open(id); UI.toast(`Continuando de onde você parou: “${s.title || 'sem título'}”`); }
+    if (fresh && !Dash.active) { App.open(id); UI.toast(`Continuando de onde você parou: “${s.title || 'sem título'}”`); }
     else UI.toast(`No outro aparelho você estava em “${s.title || 'sem título'}”`, { label: 'Ir para lá', fn: () => App.open(id) });
   },
   uid() { return this.session.user?.id || this.userFromToken(this.session.access_token)?.id; },
@@ -5883,7 +5927,7 @@ const Cloud = {
   /* Cadernos/seções/tipos: une por id; o mais recente vence nos itens em comum; exclusões viajam como lista */
   metaPayload() {
     const m = App.meta;
-    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
+    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, startPage: m.startPage, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
   },
   async syncMeta() {
     const r = await this.rest('/rest/v1/user_meta?select=data,updated_at,server_updated');
@@ -5912,7 +5956,7 @@ const Cloud = {
       m.notebooks = merge(m.notebooks, rd.notebooks, 'notebooks');
       m.sections = merge(m.sections.map(s => ({ ...s, nb: this.remapNb[s.nb] || s.nb })), rd.sections, 'sections');
       m.customTypes = merge(m.customTypes || [], rd.customTypes, 'customTypes');
-      if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
+      if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.startPage) m.startPage = rd.startPage; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
       try { AI.fromCloud(rd.ai); } catch (e) { }
       Keys.fromCloud(rd.keys);
       if (rd.groupNames && remote.updated_at > m.metaUpdated) m.groupNames = rd.groupNames;
@@ -9060,6 +9104,7 @@ const ViewTab = {
       g('Letra', rb('A−', 'Diminuir (Ctrl+Alt+−)', () => EditorView.zoom(-0.1)), this.zv, rb('A+', 'Aumentar (Ctrl+Alt+=)', () => EditorView.zoom(0.1))),
       g('Mostrar', ck('nav', 'Cadernos e páginas', 'Painéis da esquerda (☰)'), ck('meta', 'Dados da página', 'Linha com tipo, data, passagem, situação e botões da página'), ck('tags', 'Nomes dos blocos', 'Rótulos como TEXTO, VERSÍCULO, ILUSTRAÇÃO acima de cada bloco')),
       g('Data', ...[['us', 'MM/DD/AAAA', 'Padrão americano: 11/24/2026'], ['br', 'DD/MM/AAAA', 'Padrão brasileiro: 24/11/2026']].map(([id, l, t]) => rb(l, t + ' — vale para a tela, WhatsApp, Word, PDF e link', () => { App.meta.dateFmt = id; App.saveMeta(); App.renderPages(); App.renderEditor(); }, 'd:' + id))),
+      g('Ao abrir', rb('🏠 Painel', 'O app abre no Painel', () => Dash.setStart('dash'), 'o:dash'), rb('📄 Última página', 'O app abre na última página em que você estava', () => Dash.setStart('last'), 'o:last')),
       g('Teclado', rb('⌨ Atalhos', 'Ver e trocar os atalhos do teclado', () => Keys.open())),
       g('Tema', ...[['auto', '◐ Automático'], ['light', '☀ Claro'], ['dark', '☾ Escuro']].map(([id, l]) => rb(l, 'Tema do app', () => { App.meta.theme = id; App.saveMeta(); Theme.apply(); }, 't:' + id))));
     document.addEventListener('fullscreenchange', () => this.sync());
@@ -9069,7 +9114,7 @@ const ViewTab = {
   sync() {
     const P = $('.rpanel[data-panel="view"]'); if (!P || !P.childElementCount) return;
     const v = EditorView.get(), B = document.body.classList;
-    const on = k => k === 'split' ? Split.on : k === 'focus' ? Focus.on : k === 'fs' ? !!document.fullscreenElement : k.startsWith('w:') ? v.w === k.slice(2) : k.startsWith('t:') ? Theme.mode() === k.slice(2) : k.startsWith('d:') ? (App.meta.dateFmt === 'br' ? 'br' : 'us') === k.slice(2) : false;
+    const on = k => k === 'split' ? Split.on : k === 'focus' ? Focus.on : k === 'fs' ? !!document.fullscreenElement : k.startsWith('w:') ? v.w === k.slice(2) : k.startsWith('o:') ? Dash.onStart() === (k === 'o:dash') : k.startsWith('t:') ? Theme.mode() === k.slice(2) : k.startsWith('d:') ? (App.meta.dateFmt === 'br' ? 'br' : 'us') === k.slice(2) : false;
     P.querySelectorAll('button[data-v]').forEach(b => b.classList.toggle('on', on(b.dataset.v)));
     const ch = { nav: !B.contains('nav-collapsed'), meta: v.meta !== false, tags: v.tags !== false };
     P.querySelectorAll('input[data-v]').forEach(i => { i.checked = ch[i.dataset.v]; });
@@ -10571,7 +10616,7 @@ const Series = {
       else { const ci = App.cur ? l.findIndex(x => x.id === App.cur.id) : -1; at = ci >= 0 ? App.blockEnd(l, ci) + 1 : l.length; }
     }
     l.splice(at, 0, ...pages); App.normalizeLevels(l);
-    l.forEach((x, i) => { if (x.order !== i) { x.order = i; if (!pages.includes(x)) App.touch(x); } });
+    l.forEach((x, i) => { if (x.order !== i) { x.order = i; if (!pages.includes(x)) App.touch(x, true); } });
   },
 
   /* ---- Nova série ---- */
@@ -10627,7 +10672,7 @@ const Series = {
     const moved = [];
     for (const blk of blocks) { const shift = baseLv + 1 - (blk[0].level || 0); blk.forEach(x => { x.level = Math.max(0, Math.min(2, (x.level || 0) + shift)); moved.push(x); }); }
     rest.splice(at, 0, head, ...moved); App.normalizeLevels(rest);
-    rest.forEach((x, i) => { x.order = i; App.touch(x); });
+    rest.forEach((x, i) => { x.order = i; App.touch(x, true); });
     App.flush(); App.sel = new Set(); App.selMode = false; App.renderNav(); App.open(head.id);
     UI.toast(`📚 ${blocks.length} página(s) agrupada(s) na série “${name}”.`);
   },
@@ -11044,6 +11089,7 @@ const FindView = {
     return out.sort(this.st.sort === 'date' || !ts.length ? byDate : (a, b) => b.score - a.score || byDate(a, b));
   },
   show() {
+    Dash.leave();
     if (!this.active) { this.active = true; this.load(); }
     $$('.rtab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'find')); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== 'find');
     if (window.innerWidth < 980) document.body.classList.add('nav-collapsed');
@@ -12576,10 +12622,16 @@ const Present = {
   .pz .qt{font-size:.95em;font-weight:700;line-height:1.25}.pz .qt:before{content:"“";color:var(--pz-acc)}.pz .qt:after{content:"”";color:var(--pz-acc)}
   .pz .tx{font-size:.6em;line-height:1.45;text-align:left;max-width:30em}.pz .tx p,.pz .tx div{margin:0 0 .5em}
   .pz ul.cl{list-style:none;padding-left:1.6em;margin:.2em 0}.pz ul.cl>li{position:relative;margin:.2em 0}.pz ul.cl>li::before{content:"";position:absolute;left:-1.4em;top:.22em;width:1em;height:1em;border:2px solid var(--pz-mut);border-radius:.25em;background:transparent center/76% no-repeat;box-sizing:border-box}.pz ul.cl>li.done{color:var(--pz-mut);text-decoration:line-through}.pz ul.cl>li.done::before{background-color:var(--pz-acc);border-color:var(--pz-acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3l3.1 3.1 6.5-6.7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .pz .ls{list-style:none;margin:.3em 0 0;padding:0;font-size:.72em;line-height:1.3;text-align:left}.pz .ls li{margin:.45em 0;padding-left:1em;position:relative}.pz .ls li:before{content:"";position:absolute;left:0;top:.45em;width:.4em;height:.4em;border-radius:50%;background:var(--pz-acc)}
   .pz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;min-height:0}
   .pz.k-img{padding:3%}.pz.k-img .pz-in{height:100%}
   .pz.black{background:#000!important}.pz.black>*{visibility:hidden}
   .pz .bar{position:absolute;left:0;bottom:0;height:.6vh;background:var(--pz-acc);transition:width .3s}`,
+  css() { if (!$('#pz-css')) document.head.append(el('style', { id: 'pz-css', text: this.CSS })); },
+  /* bloco de imagem, diagrama ou desenho → endereço da figura */
+  imgOf(b) { return b.type === 'image' ? b.src : b.type === 'mind' ? Mind.png(b.mind, 1800).src : inkToDataURL({ hr: inkContentHR(b.ink), strokes: b.ink.strokes }, 1600, '#ffffff'); },
+  /* slides da apresentação guardada (IA) ou montados na hora a partir dos blocos */
+  make(s) { return this.deck && s.deck ? Deck.slides(s) : this.build(s, this.withText); },
   /* ---------- slides ---------- */
   build(s, withText) {
     const T = h => htmlToText(h || '').trim(), S = [];
@@ -12593,8 +12645,8 @@ const Present = {
       else if (b.type === 'verse' && (t || b.ref)) S.push({ k: 'verse', t, r: b.ref, v: b.version, ref: [b.ref, ver(b)].filter(Boolean).join(' · '), notes: [] });
       else if (b.type === 'quote' && t) S.push({ k: 'quote', t, notes: [] });
       else if (b.type === 'image' && b.src) S.push({ k: 'img', src: b.src, notes: t ? [{ html: sanitizeHTML(b.html) }] : [] });
-      else if (b.type === 'mind' && b.mind) S.push({ k: 'img', src: Mind.png(b.mind, 1800).src, notes: [] });
-      else if (b.type === 'ink' && b.ink?.strokes?.length) S.push({ k: 'img', src: inkToDataURL({ hr: inkContentHR(b.ink), strokes: b.ink.strokes }, 1600, '#ffffff'), notes: [] });
+      else if (b.type === 'mind' && b.mind) S.push({ k: 'img', src: this.imgOf(b), notes: [] });
+      else if (b.type === 'ink' && b.ink?.strokes?.length) S.push({ k: 'img', src: this.imgOf(b), notes: [] });
       else if (t) {
         const lab = BLOCK_TYPES[b.type]?.label || '', pre = b.type === 'text' ? '' : lab.toUpperCase() + ': ';
         // pontos escritos dentro do texto (título ou linha toda em negrito, como vem do OneNote) também viram slide
@@ -12630,8 +12682,10 @@ const Present = {
   slideEl(doc, sl, theme) {
     const E = (tag, cls, txt) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const root = E('div', `pz ${theme} k-${sl.k}`), inn = E('div', 'pz-in'); root.append(inn);
+    if (sl.st) { const c = theme === 'light' ? SLIDE_STYLES.find(x => x.id === 'papel') : sl.st; for (const [k, v] of [['bg', `linear-gradient(25deg,${c.bg[0]},${c.bg[1]} 55%,${c.bg[2]})`], ['fg', c.fg], ['mut', c.sub], ['acc', c.accent]]) root.style.setProperty('--pz-' + k, v); }
     if (sl.k === 'title') { inn.append(E('div', 'h1', sl.t)); if (sl.sub) inn.append(E('div', 'sub', sl.sub)); }
-    else if (sl.k === 'point') { if (sl.lab) inn.append(E('div', 'lab', sl.lab)); inn.append(E('div', 'h1', sl.t)); }
+    else if (sl.k === 'list') { if (sl.t) inn.append(E('div', 'h2', sl.t)); const u = E('ul', 'ls'); (sl.items || []).forEach(i => u.append(E('li', '', i))); inn.append(u); }
+    else if (sl.k === 'point' || sl.k === 'end') { if (sl.lab) inn.append(E('div', 'lab', sl.lab)); inn.append(E('div', 'h1', sl.t)); }
     else if (sl.k === 'verse') { if (sl.t) inn.append(E('div', 'vt', sl.t)); if (sl.ref) inn.append(E('div', 'vr', sl.ref)); }
     else if (sl.k === 'quote') inn.append(E('div', 'qt', sl.t));
     else if (sl.k === 'img') { const i = E('img'); i.src = sl.src; inn.append(i); }
@@ -12639,17 +12693,19 @@ const Present = {
     return root;
   },
   /* encolhe a letra até caber */
-  fit(root, base) {
+  fit(root, base, min = 14) {
     let f = base; root.style.fontSize = f + 'px';
     const inn = root.firstChild; let guard = 40;
-    while (guard-- && (inn.scrollHeight > root.clientHeight * 0.9 || inn.scrollWidth > root.clientWidth * 0.92) && f > 14) { f *= 0.92; root.style.fontSize = f + 'px'; }
+    while (guard-- && (inn.scrollHeight > root.clientHeight * 0.9 || inn.scrollWidth > root.clientWidth * 0.92) && f > min) { f *= 0.92; root.style.fontSize = f + 'px'; }
   },
   /* ---------- abrir ---------- */
   menu(anchor) {
     $('.mk-menu')?.remove();
+    const d = App.cur?.deck, can = App.cur && !Book.is(App.cur) && !Notes.simple(App.cur) && Shared.canEdit(App.cur);
     const box = el('div', { class: 'mk-menu pr-menu' },
       el('button', { class: 'mk-item', onclick: () => { box.remove(); App.cur && Reader.open(App.cur); } }, el('span', { class: 'pk-ic', text: '▶' }), el('span', { class: 'mk-l', text: 'Pregar neste dispositivo' }), el('kbd', { text: 'teleprompter' })),
-      el('button', { class: 'mk-item', onclick: () => { box.remove(); this.start(); } }, el('span', { class: 'pk-ic', text: '📺' }), el('span', { class: 'mk-l', text: 'Apresentar em tela externa' }), el('kbd', { text: 'slides no telão + painel aqui' })),
+      el('button', { class: 'mk-item', onclick: () => { box.remove(); this.start(); } }, el('span', { class: 'pk-ic', text: '📺' }), el('span', { class: 'mk-l', text: 'Apresentar em tela externa' }), el('kbd', { text: d ? 'com a apresentação da IA' : 'slides no telão + painel aqui' })),
+      d || can ? el('button', { class: 'mk-item', onclick: () => { box.remove(); d ? Deck.edit(App.cur.id) : Deck.create(App.cur.id); } }, el('span', { class: 'pk-ic', text: d ? '🎞' : '✦' }), el('span', { class: 'mk-l', text: d ? 'Ver e ajustar a apresentação' : 'Criar apresentação com IA…' }), el('kbd', { text: d ? Deck.count(App.cur) : 'fica guardada nesta página' })) : null,
       el('button', { class: 'mk-item', onclick: () => { box.remove(); Holy.ready() ? this.start({ holy: true }) : Holy.settings(() => this.start({ holy: true })); } }, el('span', { class: 'pk-ic', text: '📡' }), el('span', { class: 'mk-l', text: 'Comandar o Holyrics' }), el('kbd', { text: Holy.ready() ? (Holy.cfg().mode === 'operator' ? 'mandar ao operador' : 'eu comando') : 'configurar' })),
       Holy.ready() ? el('button', { class: 'mk-item', onclick: () => { box.remove(); App.cur && Holy.sendAll(App.cur); } }, el('span', { class: 'pk-ic', text: '📨' }), el('span', { class: 'mk-l', text: 'Mensagem toda na playlist do Holyrics' }), el('kbd', { text: 'preparar o culto' })) : null,
       Holy.ready() ? el('button', { class: 'mk-item', onclick: () => { box.remove(); Holy.settings(); } }, el('span', { class: 'pk-ic', text: '⚙' }), el('span', { class: 'mk-l', text: 'Holyrics: configurações' })) : null);
@@ -12658,9 +12714,9 @@ const Present = {
     setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
   },
   async start(o = {}) {
-    const s = App.cur; if (!s) return; App.flush();
-    this.s = s; this.holy = !!o.holy; this.holyOn = this.holy; this._hsent = 0; this.w = null; this.ext = false; this.withText = localStorage.getItem('ss-pz-text') === '1'; this.theme = localStorage.getItem('ss-pz-theme') || 'dark';
-    this.S = this.build(s, this.withText); this.i = 0; this.black = false; this.t0 = Date.now();
+    const s = o.s || App.cur; if (!s) return; App.flush();
+    this.s = s; this.deck = !!s.deck && o.deck !== false; this.holy = !!o.holy; this.holyOn = this.holy; this._hsent = 0; this.w = null; this.ext = false; this.withText = localStorage.getItem('ss-pz-text') === '1'; this.theme = this.deck ? 'dark' : localStorage.getItem('ss-pz-theme') || 'dark';
+    this.S = this.make(s); this.i = 0; this.black = false; this.t0 = Date.now();
     if (this.holy) { this.panel(); this.show(); UI.toast(Holy.cfg().mode === 'operator' ? '📨 Cada item que você escolher vai para a playlist do operador.' : '📡 Toque num slide ou em Próximo: aparece no telão do Holyrics.'); return; }
     // abre a janela já na outra tela, quando o navegador deixa (Chrome/Edge: “Gerenciamento de janelas”)
     let feat = 'width=1280,height=720';
@@ -12696,20 +12752,22 @@ const Present = {
   /* ---------- painel do pregador (no aparelho) ---------- */
   panel() {
     $('#pz-panel')?.remove(); this.on = true;
-    if (!$('#pz-css')) document.head.append(el('style', { id: 'pz-css', text: this.CSS }));
+    this.css();
     const P = el('div', { id: 'pz-panel' });
     const B = (t, title, fn, cls = '') => el('button', { class: 'btn ' + cls, text: t, title, onclick: fn });
     this.cur = el('div', { class: 'pzp-cur' }); this.next = el('div', { class: 'pzp-next' }); this.notes = el('div', { class: 'pzp-notes' });
     this.clock = el('span', { class: 'pzp-clock' }); this.pos = el('span', { class: 'pzp-pos' }); this.strip = el('div', { class: 'pzp-strip' });
     this.blackB = B('⬛ Tela preta', 'Apaga o telão (B)', () => this.toggleBlack());
-    const textCk = el('label', { class: 'pzp-ck', title: 'Projetar também os textos (introdução, ilustrações etc.), não só pontos e versículos' }, el('input', { type: 'checkbox', checked: this.withText, onchange: e => { this.withText = e.target.checked; localStorage.setItem('ss-pz-text', this.withText ? '1' : '0'); const at = this.S[this.i]; this.S = this.build(this.s, this.withText); this.i = Math.max(0, this.S.findIndex(x => x.t === at.t && x.k === at.k)); this.show(); } }), ' Projetar textos');
+    const textCk = el('label', { class: 'pzp-ck', title: 'Projetar também os textos (introdução, ilustrações etc.), não só pontos e versículos' }, el('input', { type: 'checkbox', checked: this.withText, onchange: e => { this.withText = e.target.checked; localStorage.setItem('ss-pz-text', this.withText ? '1' : '0'); const at = this.S[this.i]; this.S = this.make(this.s); this.i = Math.max(0, this.S.findIndex(x => x.t === at.t && x.k === at.k)); this.show(); } }), ' Projetar textos');
+    textCk.hidden = this.deck;
+    const deckCk = this.s.deck ? el('label', { class: 'pzp-ck', title: 'Desmarcado: slides montados direto dos blocos da página' }, el('input', { type: 'checkbox', checked: this.deck, onchange: e => { this.deck = e.target.checked; textCk.hidden = this.deck; this.S = this.make(this.s); this.i = 0; this.show(); } }), ' 🎞 Apresentação da IA') : null;
     P.append(
       el('div', { class: 'pzp-top' }, el('b', { text: (this.holy ? (Holy.cfg().mode === 'operator' ? '📨 ' : '📡 ') : '📺 ') + (this.s.title || 'Apresentação') }), this.pos, this.clock, (this.hst = Holy.ready() ? el('span', { class: 'pzp-holy', text: this.holyOn ? (Holy.cfg().mode === 'operator' ? '📨 operador' : '📡 Holyrics') : '' }) : null), el('span', { class: 'pzp-sp' }),
         Holy.ready() && !this.holy ? el('label', { class: 'pzp-ck', title: 'Enviar também ao Holyrics cada slide que você passar' }, el('input', { type: 'checkbox', checked: this.holyOn, onchange: e => { this.holyOn = e.target.checked; this.hst.textContent = this.holyOn ? '📡 Holyrics' : ''; if (this.holyOn) { this._hforce = true; this.show(); } } }), ' 📡 Holyrics') : null,
         this.holyOn ? B('📡 Reenviar', 'Mandar de novo o slide atual para o Holyrics', () => { this._hforce = true; this.show(); }) : null,
-        textCk,
-        B(this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro', 'Trocar o fundo dos slides', e => { this.theme = this.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('ss-pz-theme', this.theme); e.target.textContent = this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro'; this.show(); }),
-        this.blackB, B('⟳ Atualizar', 'Recarregar os slides com as últimas alterações da página', () => { const at = this.i; this.S = this.build(App.sermons.get(this.s.id) || this.s, this.withText); this.i = Math.min(at, this.S.length - 1); this.show(); UI.toast('Slides atualizados'); }),
+        deckCk, textCk,
+        B(this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro', 'Trocar o fundo dos slides', e => { this.theme = this.theme === 'dark' ? 'light' : 'dark'; if (!this.deck) localStorage.setItem('ss-pz-theme', this.theme); e.target.textContent = this.theme === 'dark' ? '☀ Fundo claro' : '☾ Fundo escuro'; this.show(); }),
+        this.blackB, B('⟳ Atualizar', 'Recarregar os slides com as últimas alterações da página', () => { const at = this.i; this.s = App.sermons.get(this.s.id) || this.s; this.S = this.make(this.s); this.i = Math.min(at, this.S.length - 1); this.show(); UI.toast('Slides atualizados'); }),
         B('✕ Encerrar', 'Fechar a apresentação (Esc)', () => this.stop(), 'danger')),
       el('div', { class: 'pzp-main' },
         el('div', { class: 'pzp-left' }, el('div', { class: 'pzp-l muted small', text: 'No telão agora' }), this.cur, (this.vers = el('div', { class: 'vp-chips pzp-vers' })),
@@ -12732,7 +12790,7 @@ const Present = {
     for (const n of sl.notes) this.notes.append(typeof n === 'string' ? el('p', { text: n }) : el('div', { class: 'pzp-note' }, n.lab ? el('div', { class: 'pzp-nl', text: n.lab }) : null, el('div', { class: 'pzp-nh', html: n.html })));
     this.pos.textContent = `${this.i + 1} / ${this.S.length}`;
     this.strip.innerHTML = '';
-    this.S.forEach((x, j) => { const t = el('button', { class: 'pzp-th' + (j === this.i ? ' on' : ''), title: x.t || x.ref || x.k, onclick: () => { this.i = j; this._hforce = true; this.show(); } }, el('span', { text: String(j + 1) }), el('span', { class: 'pzp-tt', text: { title: '🏷', point: '●', verse: '📖', quote: '❝', img: '🖼', text: '¶' }[x.k] + ' ' + (x.t || x.ref || '').slice(0, 26) })); this.strip.append(t); if (j === this.i) setTimeout(() => t.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); });
+    this.S.forEach((x, j) => { const t = el('button', { class: 'pzp-th' + (j === this.i ? ' on' : ''), title: x.t || x.ref || x.k, onclick: () => { this.i = j; this._hforce = true; this.show(); } }, el('span', { text: String(j + 1) }), el('span', { class: 'pzp-tt', text: { title: '🏷', point: '●', verse: '📖', quote: '❝', img: '🖼', text: '¶', list: '☰', end: '⚑' }[x.k] + ' ' + (x.t || x.ref || '').slice(0, 26) })); this.strip.append(t); if (j === this.i) setTimeout(() => t.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); });
     this.paintWin();
     if (this.holyOn && (this.i !== this._hsent || this._hforce)) { this._hforce = false; this._hsent = this.i; this.holySend(sl); }
   },
@@ -13143,7 +13201,7 @@ const Holy = {
     if (x.k === 'verse') return x.r || x.ref ? { verse: x.r || String(x.ref).split(' · ')[0] } : null;
     if (x.k === 'img') return null;
     if (x.k === 'title') return { text: [x.t, x.sub].filter(Boolean).join('\n'), name: 'Título: ' + (x.t || '') };
-    const t = x.t || T(x.html); if (!t) return null;
+    const t = [x.t || T(x.html), ...(x.items || []).map(i => '• ' + i)].filter(Boolean).join('\n'); if (!t) return null;
     return { text: t, name: (x.lab ? x.lab + ': ' : '') + t.slice(0, 40) };
   },
   async send(it, { quiet } = {}) {
@@ -13169,7 +13227,7 @@ const Holy = {
   /* a mensagem inteira para a playlist do operador (título + pontos + versículos + frases) */
   async sendAll(s) {
     if (!this.ready()) return this.settings();
-    App.flush(); const c = this.cfg(), S = Present.build(s, false);
+    App.flush(); const c = this.cfg(), S = s.deck ? Deck.slides(s) : Present.build(s, false);
     const items = [{ type: 'title', name: s.title || 'Ministração', background_color: '7719AA' }];
     for (const sl of S) { const it = this.item(sl); if (!it) continue; items.push(it.verse ? { type: 'verse', references: it.verse, ...(c.version ? { version: c.version } : {}) } : { type: 'plain_text', name: it.name, text: it.text }); }
     try { await this.call('AddToPlaylist', { items }); UI.toast(`📡 ${items.length - 1} itens de “${s.title}” na playlist do Holyrics.`); }
@@ -13299,6 +13357,25 @@ const Cal = {
   ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; },
   today() { return this.ymd(new Date()); },
   pages() { return [...App.sermons.values()].filter(s => s.date && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && !Book.is(s)); },
+  /* o mês: Map data → [página, data, pregação registrada?, data só de criação?] */
+  month(y, mo, ok = () => true) {
+    const by = new Map(), pref = `${y}-${String(mo + 1).padStart(2, '0')}-`, put = (d, x) => (by.get(d) || by.set(d, []).get(d)).push(x);
+    for (const s of App.sermons.values()) {
+      if (Book.is(s) || !ok(s)) continue; const days = new Set();
+      for (const p of s.preached || []) { const d = p.date || (p.at && this.ymd(new Date(p.at))); if (d?.startsWith(pref) && !days.has(d)) { days.add(d); put(d, [s, d, true, false]); } }
+      if (s.date?.startsWith(pref) && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && !days.has(s.date)) put(s.date, [s, s.date, false, DateFind.isDefault(s) && !(s.preached || []).length]);
+    }
+    return by;
+  },
+  addAt(date, anchor, before) {
+      $('.mk-menu')?.remove();
+      const box = el('div', { class: 'mk-menu' }, el('div', { class: 'muted small', style: { padding: '4px 10px' }, text: 'Planejar para ' + new Date(date + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }),
+        el('button', { class: 'mk-item', onclick: () => { box.remove(); before?.(); AIStart.open({ date }); } }, el('span', { class: 'pk-ic', text: '✦' }), el('span', { class: 'mk-l', text: 'Começar com IA…' })),
+        ...PageKinds.forNb().slice(0, 5).map(([id, label, ic, color]) => el('button', { class: 'mk-item', onclick: () => { box.remove(); before?.(); App.newSermon({ kind: id, date, duration: KIND_TIME[id]?.[1], durSet: false }); } }, el('span', { class: 'pk-ic', style: { color }, text: ic }), el('span', { class: 'mk-l', text: label + ' em branco' }))));
+      document.body.append(box); const r = anchor.getBoundingClientRect();
+      box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px'; box.style.top = Math.max(8, Math.min(r.bottom + 4, innerHeight - box.offsetHeight - 8)) + 'px';
+      setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  },
   open(month) {
     const now = new Date(); let y = month?.y ?? now.getFullYear(), mo = month?.m ?? now.getMonth();
     let nbF = this._nb || '', kF = this._k || '';
@@ -13310,32 +13387,20 @@ const Cal = {
     const go = d => { mo += d; if (mo < 0) { mo = 11; y--; } if (mo > 11) { mo = 0; y++; } paint(); };
     const chip = (s, d = s.date, pr) => {
       const k = PageKinds.get(PageKinds.of(s)), past = d < this.today(), guess = !pr && DateFind.isDefault(s) && !(s.preached || []).length;
-      return el('button', { class: 'cal-chip' + (past ? ' past' : ' plan') + (guess ? ' guess' : '') + (pr ? ' preached' : '') + (App.cur?.id === s.id ? ' cur' : ''), style: { '--pk': k?.[3] || 'var(--accent)' },
+      const more = el('button', { class: 'cal-more', title: 'Mais opções', 'aria-label': 'Mais opções de ' + (s.title || 'Sem título'), text: '⋯', onclick: e => { e.stopPropagation(); Dash.menu(s, more, { before: () => m.close() }); } });
+      const c = el('div', { role: 'button', tabindex: '0', onkeydown: e => { if (e.key === 'Enter' && e.target === c) c.click(); }, class: 'cal-chip' + (past ? ' past' : ' plan') + (guess ? ' guess' : '') + (pr ? ' preached' : '') + (App.cur?.id === s.id ? ' cur' : ''), style: { '--pk': k?.[3] || 'var(--accent)' },
         title: `${s.title || 'Sem título'}${s.passage ? ' — ' + s.passage : ''}\n${pr ? '🎤 Pregação registrada no modo Pregar' : past ? '✓ Pregada/realizada' : '◷ Planejada'}${guess ? ' · ⚠ data provavelmente é a de criação da página (use 🔎 Encontrar datas)' : ''} · ${App.meta.notebooks.find(n => n.id === Book.nbOf(s.sec)?.id)?.name || ''}`,
-        onclick: () => { m.close(); App.open(s.id); } }, el('span', { class: 'cal-ic', text: k?.[2] || '▫' }), el('span', { class: 'cal-t', text: s.title || 'Sem título' }));
+        onclick: () => { m.close(); App.open(s.id); } }, el('span', { class: 'cal-ic', text: k?.[2] || '▫' }), el('span', { class: 'cal-t', text: s.title || 'Sem título' }), more);
+      bindContextMenu(c, () => Dash.menu(s, more, { before: () => m.close() })); return c;
     };
-    const addAt = (date, anchor) => {
-      $('.mk-menu')?.remove();
-      const box = el('div', { class: 'mk-menu' }, el('div', { class: 'muted small', style: { padding: '4px 10px' }, text: 'Planejar para ' + new Date(date + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }),
-        el('button', { class: 'mk-item', onclick: () => { box.remove(); m.close(); AIStart.open({ date }); } }, el('span', { class: 'pk-ic', text: '✦' }), el('span', { class: 'mk-l', text: 'Começar com IA…' })),
-        ...PageKinds.forNb().slice(0, 5).map(([id, label, ic, color]) => el('button', { class: 'mk-item', onclick: () => { box.remove(); m.close(); App.newSermon({ kind: id, date, duration: KIND_TIME[id]?.[1], durSet: false }); } }, el('span', { class: 'pk-ic', style: { color }, text: ic }), el('span', { class: 'mk-l', text: label + ' em branco' }))));
-      document.body.append(box); const r = anchor.getBoundingClientRect();
-      box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px'; box.style.top = Math.max(8, Math.min(r.bottom + 4, innerHeight - box.offsetHeight - 8)) + 'px';
-      setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
-    };
+    const addAt = (date, anchor) => this.addAt(date, anchor, () => m.close());
     const paint = () => {
       const first = new Date(y, mo, 1), days = new Date(y, mo + 1, 0).getDate(), lead = first.getDay(), today = this.today();
       title.textContent = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
       const by = new Map(), pref = `${y}-${String(mo + 1).padStart(2, '0')}-`;
       let nPast = 0, nPlan = 0;
       let nGuess = 0;
-      for (const s of [...App.sermons.values()].filter(x => !Book.is(x))) {
-        if (nbF && Book.nbOf(s.sec)?.id !== nbF) continue;
-        if (kF && PageKinds.of(s) !== kF) continue;
-        const days = new Set();
-        for (const p of s.preached || []) { const d = p.date || (p.at && this.ymd(new Date(p.at))); if (d?.startsWith(pref) && !days.has(d)) { days.add(d); (by.get(d) || by.set(d, []).get(d)).push([s, d, true]); nPast++; } }
-        if (s.date && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && s.date.startsWith(pref) && !days.has(s.date)) { (by.get(s.date) || by.set(s.date, []).get(s.date)).push([s, s.date, false]); s.date < today ? nPast++ : nPlan++; if (DateFind.isDefault(s) && !(s.preached || []).length) nGuess++; }
-      }
+      for (const [d, L] of this.month(y, mo, s => (!nbF || Book.nbOf(s.sec)?.id === nbF) && (!kF || PageKinds.of(s) === kF))) { by.set(d, L); for (const [, , pr, guess] of L) { pr || d < today ? nPast++ : nPlan++; if (guess) nGuess++; } }
       grid.innerHTML = '';
       const wk = [...Array(7)].map((_, i) => new Date(2026, 1, i + 1).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));   // 01/02/2026 = domingo
       wk.forEach(w => grid.append(el('div', { class: 'cal-wd', text: w })));
@@ -13524,6 +13589,326 @@ const DateFind = {
   },
 };
 
+/* ===== 🎞 Apresentação da ministração feita com IA, guardada na própria página (s.deck) =====
+   s.deck = { at, sig, by, style, slides: [{ id, k, t, sub, items, r, v, ref, b }] }   b = bloco da página de onde o slide saiu
+   A IA só escolhe e resume: o texto do versículo vem da Bíblia baixada (ou da página), e as anotações do pregador
+   são o texto da página como está hoje. Quem mostra no telão é o Present. ===== */
+const Deck = {
+  KINDS: { title: 'Capa', point: 'Ponto', list: 'Tópicos', verse: 'Versículo', quote: 'Frase', img: 'Imagem', end: 'Final' },
+  MAXV: 260,
+  styles() { return SLIDE_STYLES.filter(x => x.id !== 'foto'); },
+  count(s) { const n = s.deck?.slides?.length || 0; return `${n} slide${n === 1 ? '' : 's'}`; },
+  sig(s) { let h = 5381; for (const c of AI.sermonText(s)) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); },
+  stale(s) { return !!s.deck && s.deck.sig !== this.sig(s); },
+  isImg(b) { return b.type === 'image' ? !!b.src : b.type === 'mind' ? !!b.mind : b.type === 'ink' ? !!b.ink?.strokes?.length : false; },
+  /* cópia de página: blocos com ids novos, e a apresentação continua apontando para eles */
+  reId(s) { const M = new Map(); s.blocks.forEach(b => { const o = b.id; b.id = uid(); M.set(o, b.id); }); s.deck?.slides?.forEach(x => { x.b = M.get(x.b) || null; }); },
+
+  /* ---------- pedido à IA ---------- */
+  sys(dense) {
+    return `Você monta a apresentação (slides para o telão da igreja) de uma mensagem já escrita por um pastor. Escreva em português do Brasil (ou no idioma da mensagem).
+O telão apoia quem ouve; não é o texto do pregador. Cada slide se lê em 3 segundos.
+Regras:
+- Use SOMENTE o que está na mensagem. Não invente ideias, histórias, dados, citações nem referências bíblicas.
+- Siga a ordem da mensagem. Mantenha as palavras do pastor nos títulos dos pontos; só encurte se passar de umas 10 palavras.
+- ${dense ? 'Versão completa: todos os pontos, os tópicos de cada ponto, os versículos principais e as frases-chave (uns 14 a 24 slides).' : 'Versão enxuta: capa, cada ponto principal, os versículos centrais e as frases mais fortes (uns 8 a 14 slides).'}
+- Ilustrações e histórias não viram texto no telão.
+- "list": título curto e de 2 a 4 itens de até 7 palavras. "quote": uma frase da própria mensagem, até 20 palavras.
+- "verse": só a referência em "ref" (ex.: "Jo 3:16"), sem o texto; prefira de 1 a 3 versículos. Só referências que aparecem na mensagem.
+- "img": só para blocos marcados como [IMAGEM].
+- Termine com um slide "end": o desafio ou a frase final da mensagem, até 12 palavras.
+- "n" é o número do bloco (#) de onde o slide saiu.
+- "style": o fundo que combina com o tom: noite (roxo, reverente), aurora (quente, esperança), oceano (azul, paz), brasa (fogo, avivamento), pedra (grafite, sóbrio), papel (claro, ensino).
+Responda SOMENTE com JSON válido:
+{"style":"noite","slides":[{"k":"title|point|list|verse|quote|img|end","t":"","sub":"","items":[],"ref":"","n":1}]}`;
+  },
+  text(s) {
+    return [`TÍTULO: ${s.title || ''}`, s.passage ? `TEXTO-BASE: ${s.passage}` : '', ...s.blocks.map((b, i) => {
+      if (this.isImg(b)) return `#${i + 1} [IMAGEM] ${b.alt || htmlToText(b.html || '')}`.slice(0, 300);
+      const t = htmlToText(b.html || '').trim(); if (!t && !b.ref) return '';
+      return `#${i + 1} [${BLOCK_TYPES[b.type]?.label || 'Texto'}${b.ref ? ' ' + b.ref : ''}] ${t}`;
+    })].filter(Boolean).join('\n');
+  },
+  /* capítulos citados na página: um versículo fora deles não entra */
+  cited(s) {
+    const out = new Set(), add = x => { const r = parseRef(x); if (r) out.add(r.book + ':' + r.ch); };
+    (s.passage || '').split(';').forEach(x => add(x.trim()));
+    for (const b of s.blocks) { if (b.ref) add(b.ref); (htmlToText(b.html || '').match(REF_IN_TEXT) || []).forEach(add); }
+    return out;
+  },
+  /* um versículo → um ou mais slides (texto longo é dividido entre versículos) */
+  async verse(s, ref, b) {
+    const r = parseRef(ref); if (!r) return []; const label = refLabel(r), base = { k: 'verse', b };
+    const same = s.blocks.find(x => x.type === 'verse' && x.ref && refLabel(parseRef(x.ref)) === label);
+    const own = same && htmlToText(same.html || '').trim();
+    if (!r.ranges.length) return [{ ...base, r: label, ref: label, t: '' }];
+    const ver = same?.version && Bible.has(same.version) ? same.version : !own ? Bible.current() : null;
+    const res = ver ? await Bible.lookup(r, ver) : null;
+    if (!res || res.error) { const vl = same?.version ? Bible.info(same.version)?.short : same?.verLabel; return [{ ...base, r: label, t: own || '', ...(same?.version ? { v: same.version } : {}), ref: [label, vl].filter(Boolean).join(' · ') }]; }
+    const parts = []; let cur = [], n = 0;
+    for (const v of res.verses) { if (cur.length && n + v[1].length > this.MAXV) { parts.push(cur); cur = []; n = 0; } cur.push(v); n += v[1].length; }
+    parts.push(cur);
+    if (parts.length > 6) return [{ ...base, r: label, ref: label, t: '' }];   // trecho enorme: só a referência, para a igreja abrir a Bíblia
+    return parts.map(p => {
+      const ranges = []; for (const [k] of p) { const l = ranges[ranges.length - 1]; if (l && l[1] === k - 1) l[1] = k; else ranges.push([k, k]); }
+      const lb = refLabel({ ...r, ranges }); return { ...base, r: lb, v: ver, t: Bible.versesText(p), ref: [lb, Bible.info(ver)?.short].filter(Boolean).join(' · ') };
+    });
+  },
+  async clean(s, out) {
+    const T = (x, n) => htmlToText(String(x ?? '')).replace(/\s+/g, ' ').trim().slice(0, n), cited = this.cited(s), S = [];
+    for (const x of Array.isArray(out?.slides) ? out.slides.slice(0, 40) : []) {
+      if (!x || !this.KINDS[x.k] || x.k === 'title') continue;
+      const blk = s.blocks[(+x.n || 0) - 1], b = blk?.id || null, t = T(x.t, 220);
+      if (x.k === 'verse') { const r = parseRef(x.ref || x.t); if (r && cited.has(r.book + ':' + r.ch)) S.push(...await this.verse(s, refLabel(r), b)); }
+      else if (x.k === 'img') { if (blk && this.isImg(blk)) S.push({ k: 'img', b, t }); }
+      else if (x.k === 'list') { const items = (Array.isArray(x.items) ? x.items : []).map(i => T(i, 120)).filter(Boolean).slice(0, 6); if (items.length) S.push({ k: 'list', t, items, b }); else if (t) S.push({ k: 'point', t, b }); }
+      else if (t) S.push({ k: x.k, t, b });
+    }
+    if (!S.length) throw new Error('a IA não devolveu slides aproveitáveis. Tente de novo.');
+    S.unshift({ k: 'title', t: s.title || 'Sem título', sub: s.passage || '', b: null });
+    S.forEach(x => { x.id = uid(); });
+    return { style: this.styles().some(x => x.id === out.style) ? out.style : 'noite', slides: S };
+  },
+  create(id) {
+    const s0 = App.sermons.get(id); if (!s0) return; App.flush();
+    if (!Shared.canEdit(s0)) return UI.toast('Página somente leitura.');
+    if (Series.words(s0) < 25) return UI.toast('Esta página ainda tem pouco conteúdo. Escreva a mensagem primeiro; a apresentação sai dela.');
+    const provs = ['claude', 'gemini'].filter(p => AI.has(p)); let prov = provs[0], dense = false, style = '', open = true;
+    const chips = (list, get, set) => { const box = el('div', { class: 'sl-chips' }); const paint = () => box.replaceChildren(...list.map(([v, l]) => el('button', { class: 'chip' + (get() === v ? ' on' : ''), text: l, onclick: () => { set(v); paint(); } }))); paint(); return box; };
+    const wish = el('textarea', { class: 'inp', rows: 2, placeholder: 'Opcional. Ex.: destaque o terceiro ponto; deixe de fora a parte dos avisos.' });
+    const status = el('div', { class: 'po-status muted small', role: 'status' });
+    const go = el('button', { class: 'btn primary', text: s0.deck ? '✦ Refazer apresentação' : '✦ Criar apresentação', disabled: !provs.length, onclick: async () => {
+      go.disabled = true; status.replaceChildren(el('span', { class: 'spa-spin' }), ` Montando os slides com ${prov === 'claude' ? 'Claude' : 'Gemini'}… Pode fechar esta janela: aviso quando ficar pronta.`);
+      try {
+        const s = App.sermons.get(id), sig = this.sig(s);
+        const snap = structuredClone(s);   // a página pode mudar enquanto a IA pensa: os números de bloco valem para esta cópia
+        const raw = await AI.ask(prov, this.sys(dense), this.text(snap) + (wish.value.trim() ? '\n\n---\nPEDIDO DO PASTOR: ' + wish.value.trim() : '') + '\n\nDevolva o JSON.', { maxTokens: 8000 });
+        const d = await this.clean(snap, AI.parseJSON(raw)); if (style) d.style = style;
+        const now = App.sermons.get(id); if (!now) return UI.toast('A página foi apagada enquanto a apresentação era criada.');
+        const old = now.deck; now.deck = { at: Date.now(), sig, by: prov, ...d }; App.touch(now, true); App.flush(); App.renderPages();
+        const undo = old && { label: 'Voltar à anterior', fn: () => { const x = App.sermons.get(id); if (!x) return; x.deck = old; App.touch(x, true); App.flush(); this.m?.close(); this.edit(id); } };
+        if (open) { m.close(); this.edit(id); UI.toast(`🎞 Apresentação pronta: ${this.count(now)}, guardada nesta ministração.`, undo || undefined); }
+        else UI.toast(`🎞 A apresentação de “${now.title}” ficou pronta.`, { label: 'Ver', fn: () => this.edit(id) });
+      } catch (e) { if (open) { status.textContent = '⚠ ' + e.message; go.disabled = false; } else UI.toast('⚠ Apresentação: ' + e.message); }
+    } });
+    const m = UI.modal({ title: '🎞 Apresentação com IA', onClose: () => { open = false; }, body: el('div', { class: 'dk-new' },
+      el('p', {}, 'A IA lê ', el('b', { text: `“${s0.title || 'Sem título'}”` }), ' e monta os slides. O texto dos versículos vem da sua Bíblia, e o que você escreveu na página fica como anotação só para você.'),
+      provs.length ? null : el('p', { class: 'po-warn' }, 'É preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => { m.close(); AI.settings(() => this.create(id)); } })),
+      el('label', { class: 'lbl', text: 'Tamanho' }), chips([[false, 'Enxuta (só o principal)'], [true, 'Completa (com tópicos)']], () => dense, v => { dense = v; }),
+      el('label', { class: 'lbl', text: 'Fundo' }), chips([['', 'A IA escolhe'], ...this.styles().map(x => [x.id, x.name])], () => style, v => { style = v; }),
+      provs.length > 1 ? el('label', { class: 'lbl', text: 'Gerar com' }) : null, provs.length > 1 ? chips([['claude', 'Claude'], ['gemini', 'Gemini']], () => prov, v => { prov = v; }) : null,
+      el('label', { class: 'lbl', text: 'Algum pedido?' }), wish,
+      s0.deck ? el('p', { class: 'muted small', text: 'A apresentação atual é substituída, com opção de voltar atrás.' }) : null,
+      el('div', { class: 'row-btns' }, go), status) });
+  },
+
+  /* ---------- slides para o Present, com as anotações tiradas da página ---------- */
+  slides(s) {
+    const B = s.blocks || [], at = new Map(B.map((b, i) => [b.id, i])), D = s.deck.slides.filter(x => x.k !== 'img' || (at.has(x.b) && this.isImg(B[at.get(x.b)])));
+    let last = 0; const pos = D.map(x => (last = Math.max(last, at.has(x.b) ? at.get(x.b) : last)));
+    const st = this.styles().find(x => x.id === s.deck.style) || this.styles()[0]; let pn = 0;
+    return D.map((x, i) => {
+      const end = pos.find((p, j) => j > i && p > pos[i]) ?? B.length, notes = [];
+      if (x.k !== 'title' || pos.slice(1).every(p => p > 0)) for (const b of B.slice(pos[i], x.k === 'title' ? pos.slice(1).find(p => p > 0) ?? 0 : end)) {
+        const tx = htmlToText(b.html || '').trim(); if (!tx || tx === x.t || this.isImg(b)) continue;
+        const lab = b.type === 'text' ? '' : b.type === 'verse' ? b.ref || 'Versículo' : BLOCK_TYPES[b.type]?.label || ''; notes.push({ lab, html: sanitizeHTML(b.html) });
+      }
+      return { ...x, lab: x.k === 'point' ? `Ponto ${++pn}` : '', st, ...(x.k === 'img' ? { src: Present.imgOf(B[at.get(x.b)]) } : {}), notes };
+    });
+  },
+
+  /* ---------- ver e ajustar ---------- */
+  thumb(sl) { Present.css(); const box = el('div', { class: 'pzp-mini' }), r = Present.slideEl(document, sl, 'dark'); box.append(r); requestAnimationFrame(() => Present.fit(r, Math.max(8, box.clientWidth / 15), 5)); return box; },
+  edit(id) {
+    const S = () => App.sermons.get(id); if (!S()?.deck) return; this.m?.close(); const can = Shared.canEdit(S());
+    const list = el('div', { class: 'dk-list' }), styles = el('div', { class: 'sl-chips' }), warn = el('div');
+    const save = () => { const s = S(); if (s) { App.touch(s, true); } };
+    const field = (x, k, ph, rows) => { const i = rows ? el('textarea', { class: 'inp', rows, placeholder: ph, disabled: !can }) : el('input', { class: 'inp', placeholder: ph, disabled: !can }); i.setAttribute('aria-label', ph); i.value = k === 'items' ? (x.items || []).join('\n') : x[k] || ''; return i; };
+    const paint = () => {
+      const s = S(); if (!s?.deck) return m.close(); const D = s.deck.slides, top = m.body.scrollTop;
+      warn.replaceChildren(...(this.stale(s) ? [el('p', { class: 'po-warn' }, 'A página mudou depois que esta apresentação foi feita. Confira os slides ou refaça com IA.')] : []));
+      styles.replaceChildren(...this.styles().map(x => el('button', { class: 'chip' + (s.deck.style === x.id ? ' on' : ''), text: x.name, disabled: !can, onclick: () => { S().deck.style = x.id; save(); paint(); } })));
+      const st = this.styles().find(x => x.id === s.deck.style) || this.styles()[0], B = new Map(s.blocks.map(b => [b.id, b]));
+      list.replaceChildren(...D.map((x, i) => {
+        const mk = () => this.thumb({ ...x, st, ...(x.k === 'img' ? { src: B.get(x.b) && this.isImg(B.get(x.b)) ? Present.imgOf(B.get(x.b)) : '' } : {}) });
+        let th = mk(); const redo = () => { const n = mk(); th.replaceWith(n); th = n; };
+        /* o objeto da página pode ter sido trocado pela sincronização: grava sempre no slide atual, pelo id */
+        const put = p => { const y = S()?.deck?.slides.find(z => z.id === x.id); if (!y) return; Object.assign(y, p); Object.assign(x, p); save(); redo(); };
+        const F = [];
+        if (x.k === 'verse') { const f = field(x, 'r', 'Referência — ex.: Jo 3:16'); f.onchange = async () => { const r = parseRef(f.value); if (!r) return UI.toast('Referência não reconhecida.'); const L = await this.verse(S(), refLabel(r), x.b); const A = S()?.deck?.slides, k = A?.findIndex(z => z.id === x.id); if (!L.length || !(k >= 0)) return; A.splice(k, 1, ...L.map(z => ({ ...z, id: uid() }))); save(); paint(); }; F.push(f); }
+        else if (x.k !== 'img') { const f = field(x, 't', this.KINDS[x.k], x.k === 'list' ? 1 : 2); f.oninput = () => put({ t: f.value }); F.push(f); }
+        else F.push(el('span', { class: 'muted small', text: 'Imagem da página' }));
+        if (x.k === 'title') { const f = field(x, 'sub', 'Linha de baixo'); f.oninput = () => put({ sub: f.value }); F.push(f); }
+        if (x.k === 'list') { const f = field(x, 'items', 'Um tópico por linha', 4); f.oninput = () => put({ items: f.value.split('\n').map(z => z.trim()).filter(Boolean) }); F.push(f); }
+        const B2 = (t, title, fn, off) => el('button', { class: 'icon-btn sm', title, 'aria-label': title, text: t, disabled: off, onclick: () => { const A = S()?.deck?.slides, k = A?.findIndex(z => z.id === x.id); if (!(k >= 0)) return; fn(A, k); save(); paint(); } });
+        return el('div', { class: 'dk-row' }, th, el('div', { class: 'dk-f' }, el('div', { class: 'dk-h' }, el('b', { class: 'small', text: `${i + 1} · ${this.KINDS[x.k]}` }), el('span', { class: 'dash-sp' }),
+          can ? [B2('↑', 'Subir', (A, k) => A.splice(k - 1, 0, ...A.splice(k, 1)), !i), B2('↓', 'Descer', (A, k) => A.splice(k + 1, 0, ...A.splice(k, 1)), i === D.length - 1), B2('＋', 'Novo slide depois deste', (A, k) => A.splice(k + 1, 0, { id: uid(), k: 'point', t: '', b: A[k].b })), B2('✕', 'Tirar este slide', (A, k) => A.splice(k, 1), D.length < 2)] : null), ...F));
+      }));
+      m.body.scrollTop = top;
+    };
+    const m = this.m = UI.modal({ title: `🎞 ${S().title || 'Apresentação'}`, wide: true, body: el('div', { class: 'dk' }, warn, el('div', { class: 'dk-bar' }, el('span', { class: 'muted small', text: 'Fundo' }), styles), list),
+      onClose: () => { App.flush(); App.renderPages(); this.m = null; }, actions: [
+        ...(can ? [{ label: '✦ Refazer com IA', onClick: () => { setTimeout(() => this.create(id), 0); } }, { label: 'Excluir apresentação', onClick: async () => { if (!await UI.confirm('Excluir apresentação', 'Excluir os slides desta ministração? A página não muda.')) return false; const s = S(); if (s) { delete s.deck; App.touch(s, true); } } }] : []),
+        { label: '📺 Apresentar', primary: true, onClick: () => { App.flush(); Present.start({ s: S(), deck: true }); } }] });
+    paint();
+  },
+};
+
+/* ===== 🏠 Painel: o que vem a seguir, páginas recentes e o mês =====
+   Ocupa a área do editor. Enquanto está aberto não há página aberta (App.cur = null), para nenhum atalho ou
+   botão mexer numa página que não está à vista; ao sair, volta para a página em que você estava. ===== */
+const Dash = {
+  active: false, back: null, day: null, more: false,
+  /* ---------- preferências ---------- */
+  onStart() { return App.meta?.startPage === 'dash'; },
+  setStart(v) { App.meta.startPage = v; App.saveMeta(); if (this.active) this.render(); ViewTab.sync(); UI.toast(v === 'dash' ? '🏠 O app vai abrir no Painel.' : '📄 O app vai abrir na última página.'); },
+  pref(k, d) { try { return localStorage.getItem('ss-dash-' + k) || d; } catch (e) { return d; } },
+  setPref(k, v) { try { localStorage.setItem('ss-dash-' + k, v); } catch (e) { } this.more = false; this.render(); },
+  /* ---------- abrir e sair ---------- */
+  show(backId) {
+    if (!this.active) {
+      App.flush(); if (App.cur) Undo.now();
+      this.back = backId || App.cur?.id || App.meta.currentSermon; this.day = null; this.more = false;
+      const n = new Date(); this.y = n.getFullYear(); this.m = n.getMonth();
+    }
+    if (FindView.active) { FindView.active = false; FindView.ran = false; CSS.highlights?.delete('ss-find'); $$('.rtab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'home')); $$('.rpanel').forEach(p => p.hidden = p.dataset.panel !== 'home'); }
+    if (Focus.on) Focus.toggle(false);
+    this.active = true; App.cur = null; document.body.classList.add('dash-on');
+    if (innerWidth < 980) document.body.classList.add('nav-collapsed');
+    $$('#page-list .page').forEach(p => p.classList.remove('active'));
+    App.renderEditor(); $('#editor').scrollTop = 0; typeof TopFit !== 'undefined' && TopFit.fit?.();
+  },
+  /* só desliga o painel e devolve a página de antes; quem chama desenha a tela */
+  leave() {
+    if (!this.active) return false;
+    this.active = false; document.body.classList.remove('dash-on'); $('.mk-menu')?.remove();
+    App.cur = App.sermons.get(this.back) || null; setTimeout(() => typeof TopFit !== 'undefined' && TopFit.fit?.(), 0);
+    return true;
+  },
+  hide() { if (!this.leave()) return; const s = App.cur; s ? App.open(s.id, true, true) : App.renderEditor(); },
+  toggle() { this.active ? this.hide() : this.show(); },
+  refresh: debounce(() => { if (Dash.active) Dash.render(); }, 200),
+  /* ---------- dados ---------- */
+  isMin(s) { return !Book.is(s) && !Notes.simple(s) && !Series.is(s) && !s.welcome; },
+  alive() { const ok = new Set(App.meta.sections.map(x => x.id)); return [...App.sermons.values()].filter(s => ok.has(s.sec) && !s.deleted); },
+  recents() {
+    const all = this.pref('what', 'min') === 'all', sort = this.pref('sort', 'edit'), L = this.alive().filter(s => all || this.isMin(s));
+    if (sort === 'open') { const ids = new Set(L.map(s => s.id)); return Recent.list().filter(x => ids.has(x.id)).map(x => ({ s: App.sermons.get(x.id), when: Recent.ago(x.t) })); }
+    if (sort === 'date') return L.filter(s => s.date).sort((a, b) => b.date.localeCompare(a.date) || App.editedAt(b) - App.editedAt(a)).map(s => ({ s, when: this.fd(s.date) }));
+    return L.sort((a, b) => App.editedAt(b) - App.editedAt(a) || (b.date || '').localeCompare(a.date || '')).map(s => ({ s, when: Recent.ago(App.editedAt(s)) }));
+  },
+  /* próxima ministração: a data mais perto, de hoje em diante, que ainda não foi pregada nesse dia */
+  next() {
+    const t = Cal.today(), L = this.alive().filter(s => this.isMin(s) && /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') && s.date >= t && !(s.preached || []).some(p => p.date === s.date))
+      .sort((a, b) => a.date.localeCompare(b.date) || App.editedAt(b) - App.editedAt(a));
+    return L.find(s => !DateFind.isDefault(s)) || L.find(s => ['sermao', 'ministracao'].includes(s.kind)) || null;
+  },
+  fd(d) { return new Date(d + 'T12:00').toLocaleDateString(DL()); },
+  inDays(d) {
+    const n = Math.round((new Date(d + 'T12:00') - new Date(Cal.today() + 'T12:00')) / 864e5), w = new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long' });
+    return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n < 7 ? w.replace(/^./, c => c.toUpperCase()) + ` · em ${n} dias` : `Em ${n} dias`;
+  },
+  /* ---------- menu ⋯ (serve para a lista, o mês e o calendário grande) ---------- */
+  menu(s, anchor, { before } = {}) {
+    $('.mk-menu')?.remove(); const can = Shared.canEdit(s), song = Song.isPage(s), pres = !song && !Book.is(s);
+    const it = (ic, t, fn, hint, cls = '') => el('button', { class: 'mk-item ' + cls, onclick: () => { box.remove(); before?.(); fn(); } }, el('span', { class: 'pk-ic', text: ic }), el('span', { class: 'mk-l', text: t }), hint ? el('kbd', { text: hint }) : null);
+    const box = el('div', { class: 'mk-menu dash-menu' },
+      it('📄', 'Abrir', () => App.open(s.id)),
+      Book.is(s) ? null : it('▶', song ? 'Cantar' : 'Pregar neste dispositivo', () => { App.open(s.id); Reader.open(App.cur); }),
+      pres ? el('hr') : null,
+      pres && s.deck ? it('📺', 'Apresentar no telão', () => Present.start({ s, deck: true }), Deck.count(s)) : null,
+      pres && s.deck ? it('🎞', can ? 'Ver e ajustar a apresentação' : 'Ver a apresentação', () => Deck.edit(s.id)) : null,
+      pres && can ? it('✦', s.deck ? 'Refazer a apresentação com IA…' : 'Criar apresentação com IA…', () => Deck.create(s.id)) : null,
+      el('hr'),
+      it('⇢', 'Mover ou copiar para outro caderno…', async () => { const r = await SectionPicker.pick(`“${s.title || 'Sem título'}”`, true); if (r) { App.moveSermons([s.id], r.sec, r.copy); this.refresh(); } }),
+      can && !Book.is(s) ? it('📅', 'Mudar a data…', () => this.askDate(s)) : null,
+      Shared.canDelete(s) ? it('🗑', 'Excluir…', () => this.remove(s), '', 'danger-text') : null);
+    document.body.append(box); const r = anchor.getBoundingClientRect();
+    box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.right - box.offsetWidth)) + 'px';
+    box.style.top = Math.max(8, r.bottom + 4 + box.offsetHeight > innerHeight - 8 ? r.top - box.offsetHeight - 4 : r.bottom + 4) + 'px';
+    setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  },
+  askDate(s) {
+    const i = el('input', { class: 'inp', type: 'date', value: s.date || '' });
+    UI.modal({ title: `Data de “${s.title || 'Sem título'}”`, body: i, actions: [{ label: 'Cancelar' }, { label: 'Salvar', primary: true, onClick: () => { const x = App.sermons.get(s.id); if (!x) return; x.date = i.value; x.dateFrom = 'manual'; App.touch(x); App.flush(); App.renderPages(); if (App.cur?.id === x.id) App.renderEditor(); } }] });
+  },
+  async remove(s) {
+    if (!await UI.confirm('Excluir ministração', `Excluir “${s.title || 'Sem título'}”?`)) return;
+    App.sermons.delete(s.id); App.pending.delete(s.id); await DB.del('sermons', s.id); Cloud.tomb(s.id);
+    if (App.cur?.id === s.id) { App.cur = null; App.renderEditor(); }
+    App.renderNav();
+  },
+  /* ---------- tela ---------- */
+  row(s, when, sub) {
+    const k = PageKinds.get(PageKinds.of(s)), title = s.title || 'Sem título';
+    const more = el('button', { class: 'icon-btn sm', title: 'Mais opções', 'aria-label': `Mais opções de ${title}`, text: '⋯', onclick: e => { e.stopPropagation(); this.menu(s, more); } });
+    const r = el('div', { class: 'dash-row', 'data-id': s.id },
+      el('button', { class: 'dash-open', onclick: () => App.open(s.id) },
+        el('span', { class: 'dash-ic', style: { '--pk': k?.[3] || 'var(--muted)' }, title: k?.[1] || (Book.is(s) ? 'Livro' : 'Sem tipo'), text: k?.[2] || (Book.is(s) ? '📖' : '▫') }),
+        el('span', { class: 'dash-tx' }, el('b', { text: title }), el('span', { class: 'muted small', text: sub ?? [s.passage, Split.where(s)].filter(Boolean).join(' · ') }))),
+      s.deck ? el('span', { class: 'dash-deck', title: 'Tem apresentação para o telão', text: '🎞' }) : null,
+      when ? el('span', { class: 'dash-when muted small', text: when }) : null, more);
+    bindContextMenu(r, () => this.menu(s, more)); return r;
+  },
+  hero() {
+    const box = el('div', { class: 'dash-hero' }), n = this.next(), b = App.sermons.get(this.back);
+    const B = (t, fn, cls = '') => el('button', { class: 'btn sm ' + cls, text: t, onclick: fn });
+    if (n) {
+      const empty = Series.words(n) < 25, can = Shared.canEdit(n);
+      box.append(el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração · ' + this.inDays(n.date) }), el('h3', { text: n.title || 'Sem título' }),
+        el('div', { class: 'muted small', text: [this.fd(n.date), n.passage, empty ? 'ainda sem conteúdo' : '≈ ' + Estimate.fmt(Estimate.sermon(n).minutes), n.deck ? '🎞 apresentação pronta' : ''].filter(Boolean).join(' · ') }),
+        el('div', { class: 'dash-acts' }, B(empty ? '✎ Preparar' : 'Abrir', () => App.open(n.id), 'primary'),
+          empty ? null : B('▶ Pregar', () => { App.open(n.id); Reader.open(App.cur); }),
+          n.deck ? B('📺 Apresentar', () => Present.start({ s: n, deck: true })) : !empty && can ? B('✦ Criar apresentação', () => Deck.create(n.id)) : null)));
+    } else box.append(el('section', { class: 'dash-card dash-next' }, el('div', { class: 'dash-k', text: 'Próxima ministração' }), el('h3', { text: 'Nada marcado' }),
+      el('div', { class: 'muted small', text: 'Coloque a data numa página, ou toque num dia do calendário para planejar.' }), el('div', { class: 'dash-acts' }, B('✦ Começar com IA', () => AIStart.open(), 'primary'))));
+    if (b && b.id !== n?.id) box.append(el('section', { class: 'dash-card' }, el('div', { class: 'dash-k', text: 'Continuar de onde parei' }), el('h3', { text: b.title || 'Sem título' }),
+      el('div', { class: 'muted small', text: [Split.where(b), 'editada ' + Recent.ago(App.editedAt(b))].join(' · ') }), el('div', { class: 'dash-acts' }, B('Continuar', () => App.open(b.id)))));
+    return box;
+  },
+  recentBox() {
+    const what = this.pref('what', 'min'), sort = this.pref('sort', 'edit'), L = this.recents(), show = this.more ? 60 : 10;
+    const seg = el('div', { class: 'seg-toggle' }, ...[['min', 'Ministrações'], ['all', 'Todas']].map(([v, t]) => el('button', { class: what === v ? 'on' : '', 'aria-pressed': String(what === v), text: t, onclick: () => this.setPref('what', v) })));
+    const sel = el('select', { class: 'inp sm', title: 'Ordem da lista', 'aria-label': 'Ordem da lista', onchange: e => this.setPref('sort', e.target.value) }, ...[['edit', 'Última edição'], ['open', 'Abertas aqui'], ['date', 'Data da ministração']].map(([v, t]) => el('option', { value: v, text: t, selected: sort === v })));
+    return el('section', { class: 'dash-box' }, el('div', { class: 'dash-h' }, el('h3', { text: 'Recentes' }), seg, sel),
+      ...(L.length ? L.slice(0, show).map(x => this.row(x.s, x.when)) : [el('p', { class: 'muted small', text: 'Nenhuma página aqui ainda.' })]),
+      L.length > show && !this.more ? el('button', { class: 'btn link', text: 'Mostrar mais', onclick: () => { this.more = true; this.render(); } }) : null);
+  },
+  monthBox() {
+    const by = Cal.month(this.y, this.m, s => this.isMin(s)), today = Cal.today(), pref = `${this.y}-${String(this.m + 1).padStart(2, '0')}-`;
+    const go = d => { const x = new Date(this.y, this.m + d, 1); this.y = x.getFullYear(); this.m = x.getMonth(); this.day = null; this.render(); };
+    const first = new Date(this.y, this.m, 1), n = new Date(this.y, this.m + 1, 0).getDate(), grid = el('div', { class: 'dash-cal' });
+    ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach(w => grid.append(el('span', { class: 'dash-wd', text: w })));
+    for (let i = 0; i < first.getDay(); i++) grid.append(el('span'));
+    for (let d = 1; d <= n; d++) {
+      const date = pref + String(d).padStart(2, '0'), L = by.get(date) || [];
+      grid.append(el('button', { class: 'dash-d' + (date === today ? ' today' : '') + (this.day === date ? ' on' : ''), 'aria-pressed': String(this.day === date), 'aria-label': `${d}: ${L.length} ministração(ões)`, title: L.map(x => x[0].title || 'Sem título').join('\n') || null, onclick: () => { this.day = this.day === date ? null : date; this.render(); } },
+        el('span', { text: d }), el('i', {}, ...L.slice(0, 3).map(([s, , pr, guess]) => el('u', { class: guess ? 'guess' : pr || date < today ? 'past' : '', style: { '--pk': PageKinds.get(PageKinds.of(s))?.[3] || 'var(--accent)' } })))));
+    }
+    const list = [...by.entries()].filter(([d]) => !this.day || d === this.day).sort((a, b) => a[0].localeCompare(b[0])).flatMap(([d, L]) => L.map(x => [d, ...x.slice(0, 1), x[2], x[3]]));
+    const dl = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric' }).replace('.', '');
+    const nm = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+    const plan = this.day ? el('button', { class: 'btn sm', text: '＋ Planejar para este dia', onclick: e => Cal.addAt(this.day, e.currentTarget) }) : null;
+    return el('section', { class: 'dash-box' }, el('div', { class: 'dash-h' }, el('h3', { text: nm }), el('span', { class: 'dash-sp' }),
+      el('button', { class: 'icon-btn sm', title: 'Mês anterior', text: '‹', onclick: () => go(-1) }), el('button', { class: 'icon-btn sm', title: 'Próximo mês', text: '›', onclick: () => go(1) }),
+      el('button', { class: 'btn sm', text: '⤢', 'aria-label': 'Ampliar o calendário', title: 'Abrir o calendário grande, com filtros', onclick: () => Cal.open({ y: this.y, m: this.m }) })), grid,
+      el('div', { class: 'dash-mlist' }, ...(list.length ? list.map(([d, s, pr, guess]) => this.row(s, '', [dl(d) + (guess ? ' (data de criação)' : pr ? ' · 🎤 pregada' : d < today ? ' · ✓' : ''), s.passage].filter(Boolean).join(' · '))) : [el('p', { class: 'muted small', text: this.day ? 'Nada neste dia.' : 'Nada neste mês.' })]), plan));
+  },
+  render() {
+    const ed = $('#editor-inner'), top = $('#editor').scrollTop;
+    App.inkSurfaces.forEach(i => i.destroy()); App.inkSurfaces = []; document.body.classList.remove('page-ro');
+    const nBm = this.alive().filter(s => Bookmark.has(s)).length;
+    const start = this.onStart() ? 'dash' : 'last';
+    ed.replaceChildren(el('div', { class: 'dash' },
+      el('div', { class: 'dash-top' }, el('h2', { text: 'Painel' }), el('span', { class: 'muted small', text: new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }), el('span', { class: 'dash-sp' }),
+        nBm ? el('button', { class: 'btn sm', text: `🔖 ${nBm} para terminar`, title: 'Páginas com o marcador “Continuar daqui”', onclick: () => { FindView.load(); Object.assign(FindView.st, { q: '', where: 'all', kind: '', mark: '', period: '', bm: true }); FindView.save(); FindView.show(); } }) : null,
+        el('button', { class: 'btn sm primary', text: '＋ Página', title: `Entra na seção aberta: ${App.meta.sections.find(x => x.id === App.meta.currentSec)?.name || ''}`, onclick: e => PageKinds.addMenu(e.currentTarget) })),
+      this.hero(), el('div', { class: 'dash-cols' }, this.recentBox(), this.monthBox()),
+      el('div', { class: 'dash-foot small muted' }, el('span', { text: 'Ao abrir o app, ir para:' }), el('div', { class: 'seg-toggle' }, ...[['dash', 'Painel'], ['last', 'Última página']].map(([v, t]) => el('button', { class: start === v ? 'on' : '', 'aria-pressed': String(start === v), text: t, onclick: () => this.setStart(v) }))))));
+    $('#editor').scrollTop = top;
+  },
+};
+
 /* ===== Faixa enxuta: "Simplificada" (o essencial à vista, o resto em menus ▾), "Completa" (tudo, como antes)
    e "Esconder faixa" (só os nomes das abas; a faixa abre por cima ao tocar numa aba e fecha depois de usar).
    Os botões não são recriados: só mudam de lugar (para dentro dos menus ▾ e de volta), mantendo as ações. ===== */
@@ -13552,7 +13937,7 @@ const Rib = {
       ],
       view: [
         { label: 'Aparência', title: 'Largura da página, tamanho da letra e tema claro/escuro', els: () => [...grp('view', 'Largura'), ...grp('view', 'Letra'), ...grp('view', 'Tema')] },
-        { label: 'Preferências', title: 'O que mostrar na tela, formato da data e atalhos do teclado', els: () => [...grp('view', 'Teclado'), ...grp('view', 'Mostrar'), ...grp('view', 'Data')] },
+        { label: 'Preferências', title: 'Onde o app abre, o que mostrar na tela, formato da data e atalhos do teclado', els: () => [...grp('view', 'Ao abrir'), ...grp('view', 'Teclado'), ...grp('view', 'Mostrar'), ...grp('view', 'Data')] },
       ],
     };
   },
@@ -13804,7 +14189,7 @@ const Translate = {
     const L = LANGS[lang], prov = this.provider();
     const log = el('p', { class: 'muted', text: 'Preparando…' }); body.innerHTML = ''; body.append(el('div', { class: 'spinner' }), log);
     const s = structuredClone(src); s.id = uid(); s.created = s.updated = Date.now(); s.blocks.forEach(b => b.id = uid());
-    s.lang = lang; s.translatedFrom = src.id; delete s.reviews; delete s.preached;
+    s.lang = lang; s.translatedFrom = src.id; delete s.reviews; delete s.preached; delete s.deck;
     // o que mandar para a IA
     const items = [], put = (k, t) => { if (t && String(t).replace(/<[^>]+>/g, '').trim()) items.push({ k, t: String(t) }); };
     put('title', s.title);
@@ -13857,6 +14242,7 @@ Answer ONLY with JSON: {"items":[{"k":"<same key>","t":"<translation>"}]}`;
 const Tour = {
   STEPS: [
     { t: '👋 Bem-vindo ao SmartSower', d: 'Aqui você prepara sermões, devocionais e estudos, e escreve seus livros — tudo organizado, sincronizado entre seus aparelhos e pronto para ministrar. Em 1 minuto eu te mostro o principal.' },
+    { sel: '#btn-dash', t: '🏠 Painel', d: 'A próxima ministração, as páginas recentes e o calendário do mês numa tela só. Dá para escolher que o app já abra aqui.' },
     { sel: '#nb-col:not(.fly), #nb-btn, #nb-select', nav: true, t: '📚 Cadernos', d: 'Cada caderno é uma área: "Ministrações", "Livro: …", "Estudos da célula". Toque aqui para trocar ou criar cadernos — um caderno pode virar livro, com capítulos e roteiro. Dá para deixar a lista de cadernos fixa como uma coluna.' },
     { sel: '#sec-list', nav: true, t: '🗂 Seções', d: 'Dentro do caderno, separe por seções: Sermões, Devocionais, Insights… Toque e segure (ou clique com o direito) para renomear, mover ou mudar a cor.' },
     { sel: '#page-add', nav: true, t: '＋ Nova página', d: 'Crie a página já dizendo o que ela é: 🎤 Sermão, 🔥 Ministração, 🌅 Devocional, 📖 Estudo, 👥 Célula ou 💡 Insight. O tipo ajusta o tempo e a revisão, e depois você filtra tudo que é do mesmo tipo.' },
@@ -14394,6 +14780,7 @@ const Keys = {
         { id: 'rem', label: 'Lembrete', d: ['Ctrl+Alt+L'], b: '#rb-rem', run: btn('#rb-rem') },
       ]],
       ['Aplicativo', [
+        { id: 'dash', label: 'Abrir ou fechar o Painel', d: [], b: '#btn-dash', f: 1, view: 1, run: () => Dash.toggle() },
         { id: 'bible', label: 'Abrir ou fechar a Bíblia', d: [], f: 1, view: 1, run: () => BiblePane.toggle() },
         { id: 'find', label: 'Pesquisar em tudo', d: ['Ctrl+Shift+F'], f: 1, view: 1, run: () => { document.body.classList.remove('nav-collapsed'); const i = $('#page-search'); i.focus(); i.select(); } },
         { id: 'split', label: 'Tela dividida', d: [], f: 1, view: 1, run: () => Split.toggle() },
@@ -14436,6 +14823,7 @@ const Keys = {
     const c = this.combo(e); if (!c || !/^(Ctrl|Alt|(Shift\+)?F\d)/.test(c)) return;
     const a = this.all().find(x => this.of(x).includes(c));
     const hold = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (Dash.active && !a?.view) return;
     if (!a) { if (this.all().some(x => x.d.includes(c))) hold(); return; }   // padrão que a pessoa tirou
     const t = e.target, field = t?.matches?.('input, textarea, select');
     if (field && !a.f) return;
