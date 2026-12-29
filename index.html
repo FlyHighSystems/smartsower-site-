@@ -1332,6 +1332,14 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 .cal-t{flex:1;min-width:0}.cal-more{flex:none;border:0;background:none;color:inherit;padding:0 3px;border-radius:4px;line-height:1.2;font-weight:700}.cal-more:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
 @media(max-width:700px){.cal-more{display:none}}
 
+.dash-pair.rev{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.dash-pair.rev>:only-child{grid-column:1/-1}
+@container (max-width:680px){.dash-pair.rev{grid-template-columns:minmax(0,1fr)}}
+.dash-arr{display:flex;flex-direction:column;gap:12px;max-width:820px;width:100%;margin:0 auto}
+.dash-it{height:136px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.dash-arr.live .dash-it:not(.drag){transition:transform .16s ease}.dash-it.drag{z-index:5;border-color:var(--accent);box-shadow:0 14px 36px rgba(0,0,0,.24)}@media(prefers-reduced-motion:reduce){.dash-arr.live .dash-it{transition:none!important}}
+.dash-grip{flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 14px;background:var(--panel2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.dash-it.drag .dash-grip{cursor:grabbing;background:var(--accent-l)}.dash-g{font-size:18px;color:var(--muted)}.dash-grip .icon-btn:disabled{opacity:.3}
+.dash-pv{flex:1;min-height:0;overflow:hidden;padding:10px 14px;opacity:.6;pointer-events:none;zoom:.6}.dash-pv .dash-card{border:0;padding:0;background:none}
+
 /* ===== 🎞 Apresentação da ministração ===== */
 .dk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.dk-new .lbl{margin-top:12px}.dk-new .row-btns{margin-top:14px}
 .dk-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -1567,7 +1575,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.115", "code": "bbf3b2", "at": "29/12 12:05", "notes": [{"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}]};
+<script>window.SS_BUILD = {"version": "3.12.116", "code": "8f7e45", "at": "29/12 12:13", "notes": [{"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -5947,7 +5955,7 @@ const Cloud = {
   /* Cadernos/seções/tipos: une por id; o mais recente vence nos itens em comum; exclusões viajam como lista */
   metaPayload() {
     const m = App.meta;
-    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, startPage: m.startPage, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
+    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, startPage: m.startPage, dashOrder: m.dashOrder, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
   },
   async syncMeta() {
     const r = await this.rest('/rest/v1/user_meta?select=data,updated_at,server_updated');
@@ -5977,7 +5985,7 @@ const Cloud = {
       m.notebooks = merge(m.notebooks, rd.notebooks, 'notebooks');
       m.sections = merge(m.sections.map(s => ({ ...s, nb: this.remapNb[s.nb] || s.nb })), rd.sections, 'sections');
       m.customTypes = merge(m.customTypes || [], rd.customTypes, 'customTypes');
-      if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.startPage) m.startPage = rd.startPage; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
+      if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.startPage) m.startPage = rd.startPage; if (rd.dashOrder) m.dashOrder = rd.dashOrder; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
       try { AI.fromCloud(rd.ai); } catch (e) { }
       Keys.fromCloud(rd.keys);
       if (rd.groupNames && remote.updated_at > m.metaUpdated) m.groupNames = rd.groupNames;
@@ -13788,6 +13796,11 @@ const Dash = {
   setStart(v) { App.meta.startPage = v; delete App.meta.startAuto; App.saveMeta(); if (this.active) this.render(); ViewTab.sync(); UI.toast(v === 'dash' ? '🏠 O app vai abrir no Painel, em todos os seus aparelhos.' : '📄 O app vai abrir na última página, em todos os seus aparelhos.'); },
   pref(k, d) { try { return localStorage.getItem('ss-dash-' + k) || d; } catch (e) { return d; } },
   setPref(k, v) { try { localStorage.setItem('ss-dash-' + k, v); } catch (e) { } this.max = 10; this.render(); },
+  /* ordem dos painéis, igual em todos os aparelhos (App.meta.dashOrder) */
+  PANELS: { agenda: 'Semana ou mês', next: 'Próxima ministração', go: 'Continuar', lib: 'Recentes' },
+  order() { const K = Object.keys(this.PANELS), L = (Array.isArray(App.meta.dashOrder) ? App.meta.dashOrder : []).filter((k, i, a) => K.includes(k) && a.indexOf(k) === i); return [...L, ...K.filter(k => !L.includes(k))]; },
+  setOrder(L) { App.meta.dashOrder = L; App.saveMeta(); this.render(); },
+  move(k, to) { const L = this.order().filter(x => x !== k); L.splice(clamp(to, 0, L.length), 0, k); this.setOrder(L); },
   /* ---------- abrir e sair ---------- */
   show(backId) {
     if (!this.active) {
@@ -13805,7 +13818,7 @@ const Dash = {
   /* só desliga o painel e devolve a página de antes; quem chama desenha a tela */
   leave() {
     if (!this.active) return false;
-    this.active = false; { const B = document.body.classList; if (B.contains('dash-nav') && this._nc && innerWidth >= 980) B.add('nav-collapsed'); B.remove('dash-on', 'dash-nav'); } $('.mk-menu')?.remove();
+    this.active = false; this.arr = false; { const B = document.body.classList; if (B.contains('dash-nav') && this._nc && innerWidth >= 980) B.add('nav-collapsed'); B.remove('dash-on', 'dash-nav'); } $('.mk-menu')?.remove();
     App.cur = App.sermons.get(this.back) || null; setTimeout(() => typeof TopFit !== 'undefined' && TopFit.fit?.(), 0);
     return true;
   },
@@ -13818,7 +13831,7 @@ const Dash = {
     else { B.remove('dash-nav'); if (this._nc || innerWidth < 980) B.add('nav-collapsed'); }
   },
   focus() { this.qEl?.focus(); this.qEl?.select(); },
-  refresh: debounce(() => { if (Dash.active) Dash.render(); }, 200),
+  refresh: debounce(() => { if (Dash.active && !Dash._drag) Dash.render(); }, 200),
   /* ---------- dados ---------- */
   isMin(s) { return !Book.is(s) && !Notes.simple(s) && !Series.is(s) && !s.welcome; },
   alive() { const ok = new Set(App.meta.sections.map(x => x.id)); return [...App.sermons.values()].filter(s => ok.has(s.sec) && !s.deleted); },
@@ -13985,18 +13998,54 @@ const Dash = {
     this.startEl = start; this.body = el('div', { class: 'dash-body' });
     $('#editor-inner').replaceChildren(el('div', { class: 'dash' },
       el('div', { class: 'dash-top' }, el('h1', { text: 'Painel' }), el('span', { class: 'muted', text: new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) }), el('span', { class: 'dash-sp' }),
+        this.arrBtn = el('button', { class: 'btn sm', onclick: () => { this.arr = !this.arr; if (this.arr) { this.qEl.value = this.q = ''; } this.render(); } }),
         el('label', { class: 'dash-start small muted' }, 'Ao abrir o app, ir para ', start)),
       el('div', { class: 'dash-find' }, el('label', {}, el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>' }), q),
         el('button', { class: 'btn primary', title: `Entra na seção aberta: ${App.meta.sections.find(x => x.id === App.meta.currentSec)?.name || ''}`, onclick: e => PageKinds.addMenu(e.currentTarget) }, '＋', el('span', { text: ' Página' }))), this.body));
+  },
+  /* organizar: painéis encolhidos, todos da mesma altura; arrasta pela faixa ou usa ↑ ↓ */
+  arrange(parts) {
+    const L = this.order(), box = el('div', { class: 'dash-arr' });
+    L.forEach((k, i) => {
+      const b = (t, title, to, off) => el('button', { class: 'icon-btn', text: t, title, 'aria-label': `${title}: ${this.PANELS[k]}`, disabled: off, 'data-mv': k + t, onclick: () => { this.move(k, to); const f = this.body.querySelector(`[data-mv="${k + t}"]`); (f?.disabled ? this.body.querySelector(`[data-mv^="${k}"]:not(:disabled)`) : f)?.focus(); } });
+      const bar = el('div', { class: 'dash-grip' }, el('span', { class: 'dash-g', 'aria-hidden': 'true', text: '⠿' }), el('b', { text: this.PANELS[k] }), el('span', { class: 'dash-sp' }), b('↑', 'Subir', i - 1, !i), b('↓', 'Descer', i + 1, i === L.length - 1));
+      const it = el('div', { class: 'dash-it', 'data-k': k }, bar, el('div', { class: 'dash-pv', inert: true, 'aria-hidden': 'true' }, parts[k]() || el('p', { class: 'muted', text: 'Nada para continuar agora.' })));
+      bar.addEventListener('pointerdown', e => {
+        if (e.button || e.target.closest('button') || this._drag) return; e.preventDefault(); bar.setPointerCapture(e.pointerId);
+        const I = [...box.children], pitch = I[1].offsetTop - I[0].offsetTop, y0 = e.clientY, s0 = $('#editor').scrollTop; let to = i; this._drag = true; it.classList.add('drag'); box.classList.add('live');
+        const mv = ev => {
+          const v = $('#editor').getBoundingClientRect(); if (ev.clientY > v.bottom - 40) $('#editor').scrollTop += 12; else if (ev.clientY < v.top + 40) $('#editor').scrollTop -= 12;
+          const dy = clamp(ev.clientY - y0 + $('#editor').scrollTop - s0, -i * pitch, (I.length - 1 - i) * pitch); it.style.transform = `translateY(${dy}px)`; to = i + Math.round(dy / pitch);
+          I.forEach((x, j) => { if (x !== it) x.style.transform = j > i && j <= to ? `translateY(${-pitch}px)` : j < i && j >= to ? `translateY(${pitch}px)` : ''; });
+        };
+        const end = ev => { for (const [n, f] of [['pointermove', mv], ['pointerup', end], ['pointercancel', end]]) bar.removeEventListener(n, f); this._drag = false; if (!this.active) return; ev.type === 'pointerup' && to !== i ? this.move(k, to) : this.render(); };
+        bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+      });
+      box.append(it);
+    });
+    return [el('div', { class: 'dash-h' }, el('span', { class: 'muted', text: 'Arraste os painéis para a ordem que quiser. “Próxima ministração” e “Continuar”, um depois do outro, ficam lado a lado.' }), el('span', { class: 'dash-sp' }),
+      el('button', { class: 'btn link sm', text: 'Voltar à ordem original', onclick: () => this.setOrder(Object.keys(this.PANELS)) })), box];
+  },
+  layout(parts) {
+    const L = this.order(), out = [], i = L.indexOf('agenda');
+    for (let j = 0; j < L.length; j++) {
+      const k = L[j], pair = [k, L[j + 1]].sort().join() === 'go,next';
+      // no mês, o que vem logo depois do calendário fica na coluna ao lado dele
+      if (j === i && this.pref('view', 'week') === 'month' && [L[j + 1], L[j + 2]].sort().join() === 'go,next') { out.push(el('div', { class: 'dash-two' }, parts.agenda(), el('div', { class: 'dash-side' }, parts[L[j + 1]]() || '', parts[L[j + 2]]() || ''))); j += 2; }
+      else if (pair) { out.push(el('div', { class: 'dash-pair' + (k === 'go' ? ' rev' : '') }, parts[k]() || '', parts[L[j + 1]]() || '')); j++; }
+      else out.push(parts[k]() || '');
+    }
+    return out;
   },
   render() {
     const top = $('#editor').scrollTop;
     App.inkSurfaces.forEach(i => i.destroy()); App.inkSurfaces = []; document.body.classList.remove('page-ro');
     if (!this.body?.isConnected) this.shell();
     this.startEl.value = this.onStart() ? 'dash' : 'last';
-    if (this.q.trim()) this.body.replaceChildren(this.libBox());
-    else if (this.pref('view', 'week') === 'month') this.body.replaceChildren(el('div', { class: 'dash-two' }, this.month(), el('div', { class: 'dash-side' }, this.hero(), this.goOn() || '')), this.libBox());
-    else this.body.replaceChildren(this.week(), el('div', { class: 'dash-pair' }, this.hero(), this.goOn() || ''), this.libBox());
+    if (this.q.trim()) this.arr = false;
+    this.arrBtn.textContent = this.arr ? '✓ Concluir' : '⇅ Organizar'; this.arrBtn.title = this.arr ? 'Guardar esta ordem' : 'Mudar a ordem dos painéis'; this.arrBtn.classList.toggle('primary', !!this.arr);
+    const parts = { agenda: () => this.pref('view', 'week') === 'month' ? this.month() : this.week(), next: () => this.hero(), go: () => this.goOn(), lib: () => this.libBox() };
+    this.body.replaceChildren(...(this.q.trim() ? [this.libBox()] : this.arr ? this.arrange(parts) : this.layout(parts)).filter(Boolean));
     $('#editor').scrollTop = top;
   },
 };
@@ -14338,7 +14387,7 @@ const Tour = {
     { sel: '.dash-sec', dash: true, t: '📅 Sua semana ou o mês', d: 'As ministrações aparecem no dia marcado em cada página. Toque no ＋ de um dia para planejar, e no ⋯ ao lado do tema para pregar, mover ou criar a apresentação.' },
     { sel: '.dash-next', dash: true, t: '🔥 A próxima ministração', d: 'Mostra o que já está pronto (mensagem, revisão e apresentação) e deixa o próximo passo num botão. A IA monta os slides a partir do que você escreveu.' },
     { sel: '.dash-find', dash: true, t: '🔎 Ache qualquer mensagem', d: 'Procure por tema, frase, ano ou versículo. Ex.: “perdão 2024” ou “Rm 8:28”. Embaixo ficam as páginas recentes, com filtros por tipo e caderno.' },
-    { sel: '.dash-start', dash: true, t: '🚪 Onde o app abre', d: 'Escolha se o SmartSower abre no Painel ou na sua última ministração. Dá para mudar quando quiser.' },
+    { sel: '.dash-start', dash: true, t: '🚪 Onde o app abre', d: 'Escolha se o SmartSower abre no Painel ou na sua última ministração. Dá para mudar quando quiser. Ao lado, em ⇅ Organizar, você arrasta os painéis para a ordem que preferir.' },
     { sel: '#nb-col:not(.fly), #nb-btn, #nb-select', nav: true, t: '📚 Cadernos', d: 'Cada caderno é uma área: "Ministrações", "Livro: …", "Estudos da célula". Toque aqui para trocar ou criar cadernos — um caderno pode virar livro, com capítulos e roteiro. Dá para deixar a lista de cadernos fixa como uma coluna.' },
     { sel: '#sec-list', nav: true, t: '🗂 Seções', d: 'Dentro do caderno, separe por seções: Sermões, Devocionais, Insights… Toque e segure (ou clique com o direito) para renomear, mover ou mudar a cor.' },
     { sel: '#page-add', nav: true, t: '＋ Nova página', d: 'Crie a página já dizendo o que ela é: 🎤 Sermão, 🔥 Ministração, 🌅 Devocional, 📖 Estudo, 👥 Célula ou 💡 Insight. O tipo ajusta o tempo e a revisão, e depois você filtra tudo que é do mesmo tipo.' },
