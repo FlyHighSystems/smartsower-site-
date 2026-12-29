@@ -280,6 +280,19 @@ a.ref{color:var(--rverse);text-decoration:underline dotted;text-underline-offset
 @keyframes inPrev{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .r-pop{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(680px,92vw);max-height:50vh;overflow:auto;background:var(--rbg);color:var(--rfg);border:1px solid var(--rline);border-radius:14px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-size:22px;line-height:1.5;font-family:Georgia,serif}
 .r-pop .btn{margin-top:10px;font-size:14px}
+.r-pop{width:min(900px,94vw);max-height:62vh;padding-top:0}
+.r-ver{margin-left:.7em;font:600 .8em "Segoe UI",sans-serif;color:var(--rverse);background:transparent;border:1px solid var(--rline);border-radius:999px;padding:.3em .8em;min-height:36px;cursor:pointer;vertical-align:middle}
+.vp-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--rbg);padding:10px 0 6px}
+.vp-top .r-ref{margin:0}
+.vp-x{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid var(--rline);background:transparent;color:var(--rfg);font-size:18px;cursor:pointer}
+.vp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.vp-chip{font:600 15px "Segoe UI",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--rline,var(--line));background:transparent;color:inherit;cursor:pointer}
+.vp-chip.on{background:var(--rverse,var(--accent));border-color:transparent;color:var(--rbg,#fff)}
+.vp-v{padding-right:36px}.vp-v+.vp-v{margin-top:.6em;padding-top:.6em;border-top:1px solid var(--rline)}
+.vp-v sup{font-size:.55em;color:var(--rverse);margin-right:.15em}
+.vp-sh{font:700 14px "Segoe UI",sans-serif;color:var(--rverse)}
+.r-pop .holy-send{right:0;top:0;color:var(--rfg);background:var(--rbg)}
+.pzp-vers{margin:0}
 
 /* Impressão / PDF */
 #print-area{display:none}
@@ -1497,7 +1510,7 @@ body.reading .add-float,body.reading .add-float-menu,body.reading .ed-view,body.
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.109", "code": "d791bf", "at": "24/12 22:10", "notes": [{"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}, {"v": "3.12.99", "d": "23/12/2026", "items": ["🖼 Alinhar imagem. O bloco de imagem ganhou três botões ao lado do nome “Imagem”: esquerda, centro e direita. A legenda acompanha.", "O alinhamento vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}, {"v": "3.12.98", "d": "23/12/2026", "items": ["🖼 Redimensionar imagem. Passe o mouse ou toque na imagem e arraste os quadradinhos das bordas: ela diminui ou aumenta sem deformar, e a porcentagem aparece enquanto você arrasta. Duplo clique num quadradinho volta ao tamanho original, e ↶ Desfazer também funciona.", "Imagem dentro de tabela (ou no meio do texto) também ganha os quadradinhos. Ela agora aparece no link de leitura e nos livros em PDF/EPUB; antes sumia. O link de leitura passou a mostrar as tabelas.", "O tamanho escolhido vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}]};
+<script>window.SS_BUILD = {"version": "3.12.110", "code": "b110c8", "at": "29/12 10:38", "notes": [{"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}, {"v": "3.12.105", "d": "24/12/2026", "items": ["Título maior na tela de pregar. Ele estava menor que o título dos pontos; agora se destaca no alto da mensagem."]}, {"v": "3.12.104", "d": "24/12/2026", "items": ["Introdução e Conclusão identificadas na hora de pregar. Elas apareciam como texto solto; agora têm nome e cor, como Ilustração, Aplicação e Frase-chave.", "Os nomes dos blocos ficaram maiores e mais nítidos no modo de pregar."]}, {"v": "3.12.103", "d": "24/12/2026", "items": ["⌨ Atalhos do seu jeito. Em ⌨ Atalhos, no rodapé da lista de cadernos (ou em Exibir › Preferências), você vê todos os atalhos e troca os que quiser: toque em ＋ Atalho e aperte as teclas. Eles valem em todos os seus aparelhos.", "Listas como no OneNote: Ctrl+. começa a lista com marcadores; Ctrl+; (ou Ctrl+/) começa a numerada. Apertar de novo tira a lista.", "Ctrl+Alt+H passa o marca-texto. Ponto, Versículo, Ilustração, Bíblia e outros também podem ganhar atalho.", "Tirar um item da lista não deixa mais um fundo claro grudado no texto.", "Se o atalho já era de outra ação, ele muda de lugar e o app avisa."]}, {"v": "3.12.102", "d": "24/12/2026", "items": ["Listas com quantos níveis você quiser. Em texto colado (Gemini, Word…), o Tab só empurrava o texto e o item não mudava de nível. Agora ele vira subitem de verdade, no 3º, 4º, 5º nível…", "Tab e Shift+Tab levam os subitens junto e funcionam com vários itens selecionados (antes eles se juntavam num só).", "Item que ficou com o recuo torto: ponha o cursor nele e aperte Tab para virar subitem, ou Shift+Tab para tirar o recuo."]}, {"v": "3.12.101", "d": "23/12/2026", "items": ["Tabelas no Word do livro. Antes viravam texto corrido; agora saem como tabela, com ou sem bordas, e com as imagens dentro.", "No Word, a coluna que só tem imagem fica da largura da imagem, e o texto ao lado ganha o resto do espaço. Uma linha da tabela não se parte entre duas páginas.", "E-book (EPUB): as tabelas saem com bordas (ou sem, se você as escondeu)."]}, {"v": "3.12.100", "d": "23/12/2026", "items": ["PDF igual à tela. O texto ao lado de uma imagem sai no alto, e não mais no pé. Texto que saía cinza (cor clara herdada do tema escuro) sai preto.", "Word com todas as imagens. Imagens no meio do texto ou dentro de tabelas agora entram no Word, nas páginas e nos livros.", "▢ Bordas na barrinha da tabela: esconde as bordas quando a tabela serve só para posicionar. No editor fica um tracejado leve; na leitura, no PDF e no link não aparece nada."]}, {"v": "3.12.99", "d": "23/12/2026", "items": ["🖼 Alinhar imagem. O bloco de imagem ganhou três botões ao lado do nome “Imagem”: esquerda, centro e direita. A legenda acompanha.", "O alinhamento vale também no modo de leitura, na impressão/PDF, no link de leitura, no Word e nos livros."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1883,6 +1896,7 @@ const Bible = {
     return { label: refLabel(r, typeof App !== 'undefined' ? App.cur?.lang : null), verses, r, version };
   },
   versesHTML(verses) { return verses.length === 1 ? esc(verses[0][1]) : verses.map(([n, t]) => `<sup>${n}</sup>${esc(t)}`).join(' '); },
+  versesText(verses) { return verses.map(([n, t]) => (verses.length > 1 ? n + ' ' : '') + t).join(' '); },
   async search(q, version, limit = 300) {
     const books = await this.load(version || this.current()); if (!books) return [];
     const nq = stripAccents(q.toLowerCase()); const out = [];
@@ -4170,6 +4184,43 @@ const Checklist = {
   }
 };
 
+/* ===== Outras versões do versículo durante a pregação =====
+   ⇄ na referência (ou toque numa referência do texto) abre o painel; um toque na sigla troca a versão.
+   Não altera a página. A última versão escolhida fica lembrada para o próximo versículo. ===== */
+const VersePop = {
+  ref: null, cur: null, was: false,
+  isOpen() { return !$('#r-pop').hidden; },
+  /* own: versão que já está na página (abre direto em outra) */
+  open(ref, own) {
+    if (!this.isOpen()) this.was = Reader.playing;
+    Reader.pause(); this.ref = ref;
+    const ids = Bible.installed.map(b => b.id), alt = App.meta.readerAltVer;
+    this.cur = own === undefined ? Bible.current() : ids.includes(alt) && alt !== own ? alt : alt === 'all' && ids.length > 1 ? 'all' : ids.find(i => i !== own) || ids[0] || null;
+    $('#r-pop').hidden = false; this.draw();
+  },
+  hide() { $('#r-pop').hidden = true; this.was = false; },
+  close() { const back = this.was; this.hide(); if (back) Reader.play(); },
+  pick(id) { this.cur = id; App.meta.readerAltVer = id; App.saveMeta(); this.draw(); },
+  async draw() {
+    const pop = $('#r-pop'), ref = this.ref, cur = this.cur, vs = Bible.installed;
+    const list = await Promise.all((cur === 'all' ? vs.map(v => v.id) : [cur]).map(async id => ({ id, r: await Bible.lookup(ref, id) })));
+    if (ref !== this.ref || cur !== this.cur) return;   // trocou enquanto carregava
+    const chip = (id, t, title) => el('button', { class: 'vp-chip' + (id === cur ? ' on' : ''), text: t, title, onclick: () => this.pick(id) });
+    pop.innerHTML = ''; pop.scrollTop = 0;
+    pop.style.fontSize = clamp(Reader.s.settings.fontSize * 0.85, 18, 60) + 'px';
+    pop.append(el('div', { class: 'vp-top' },
+      el('div', { class: 'r-ref', text: list.find(x => !x.r.error)?.r.label || ref }),
+      el('button', { class: 'vp-x', text: '✕', title: 'Fechar', onclick: () => this.close() })));
+    if (vs.length) pop.append(el('div', { class: 'vp-chips' }, vs.map(v => chip(v.id, v.short, v.name)), vs.length > 1 ? chip('all', 'Todas', 'Todas as versões, uma embaixo da outra') : null));
+    for (const { id, r } of list) {
+      const sh = Bible.info(id)?.short || '';
+      pop.append(el('div', { class: 'vp-v' }, cur === 'all' ? el('div', { class: 'vp-sh', text: sh }) : null, el('div', { html: r.error ? esc(r.error) : Bible.versesHTML(r.verses) })));
+      if (!r.error) Holy.decorate(pop.lastChild, { type: 'verse', ref: r.label, alt: { short: sh, text: Bible.versesText(r.verses) } });
+    }
+    if (vs.length < 2) pop.append(el('button', { class: 'btn', text: '⬇ Baixar outras versões…', onclick: () => { this.hide(); BibleManager.open(); } }));
+  },
+};
+
 /* ===== Modo leitura / pregação ===== */
 const Reader = {
   active: false, s: null, playing: false, seg: 0, segments: [], pos: 0, lt: 0, t0: 0, inks: [], wake: null,
@@ -4179,7 +4230,7 @@ const Reader = {
     st.fontSize ||= 34; st.mode ||= 'scroll'; st.speed ||= 3;
     this.song = Song.isPage(s); if (this.song) Song.migrate(s); if (st.mode === 'fit' && !this.song) st.mode = 'scroll';
     this.active = true; this.playing = false; this.seg = 0; this.t0 = Date.now();
-    const R = $('#reader'); R.hidden = false; R.classList.toggle('song', this.song); document.body.classList.add('reading');
+    VersePop.hide(); const R = $('#reader'); R.hidden = false; R.classList.toggle('song', this.song); document.body.classList.add('reading');
     $('#r-title').textContent = s.title;
     try { document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { }
     this.keepAwake();
@@ -4255,6 +4306,7 @@ const Reader = {
       case 'verse': {
         const ver = b.version ? (Bible.info(b.version)?.short || '') : (b.verLabel || '');
         const q = el('blockquote', { class: 'r-verse' }, el('div', { class: 'r-ref', text: [b.ref, ver].filter(Boolean).join(' · ') }), el('div', { html: b.html || '' }));
+        if (parseRef(b.ref)) q.firstChild.append(el('button', { class: 'r-ver', text: '⇄ Versões', title: 'Ver este versículo em outras versões', onclick: () => VersePop.open(b.ref, b.version || null) }));
         if (!b.html && b.ref) Bible.lookup(b.ref, b.version).then(r => { if (!r.error) q.lastChild.innerHTML = Bible.versesHTML(r.verses); });
         return q;
       }
@@ -4315,7 +4367,7 @@ const Reader = {
   /* ---- rolagem automática ---- */
   pxps() { if (this.song) { const v = Song.pxps(this); if (v) return v; } return this.s.settings.speed * this.s.settings.fontSize * 0.22; },
   play() {
-    if (this.s.settings.mode !== 'scroll') return;
+    if (this.s.settings.mode !== 'scroll') return; VersePop.hide();
     const sc = $('#r-scroll'); if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) sc.scrollTop = 0;
     this.playing = true; this.pos = sc.scrollTop; this.lt = 0; this.flash('▶'); this.status();
     $('#reader').classList.add('playing');
@@ -4337,16 +4389,16 @@ const Reader = {
     if (this.s.settings.mode === 'fit') return;
     const sc = $('#r-scroll');
     if (sc.scrollTop + sc.clientHeight < sc.scrollHeight - 8) { sc.scrollBy({ top: sc.clientHeight * 0.8, behavior: 'smooth' }); return; }
-    if (this.seg < this.segments.length - 1) { this.seg++; this.render(); this.anim('next'); } else this.flash('■');
+    if (this.seg < this.segments.length - 1) { VersePop.hide(); this.seg++; this.render(); this.anim('next'); } else this.flash('■');
   },
   prev() {
     if (this.s.settings.mode === 'fit') return;
     const sc = $('#r-scroll');
     if (sc.scrollTop > 8) { sc.scrollBy({ top: -sc.clientHeight * 0.8, behavior: 'smooth' }); return; }
-    if (this.seg > 0) { this.seg--; this.render(); this.anim('prev'); }
+    if (this.seg > 0) { VersePop.hide(); this.seg--; this.render(); this.anim('prev'); }
   },
   anim(dir) { const c = $('#r-content'); c.classList.remove('in-next', 'in-prev'); void c.offsetWidth; c.classList.add('in-' + dir); },
-  setMode(m) { this.pause(); this.s.settings.mode = m; this.seg = 0; this.applyLook(); this.render(); App.touch(this.s); },
+  setMode(m) { VersePop.hide(); this.pause(); this.s.settings.mode = m; this.seg = 0; this.applyLook(); this.render(); App.touch(this.s); },
   setFont(px, keepAnchor = true) {
     const st = this.s.settings, sc = $('#r-scroll'); if (st.mode === 'fit') return;
     const ratio = sc.scrollHeight > sc.clientHeight ? sc.scrollTop / (sc.scrollHeight - sc.clientHeight) : 0;
@@ -4387,6 +4439,7 @@ const Reader = {
       if (e.target.closest('a.ref, button, .r-pop')) return;
       if (this.s.settings.mode === 'points' && moved > 60 && Math.abs(e.clientX - d.x) > Math.abs(e.clientY - d.y) * 1.5 && dt < 600) { (e.clientX < d.x) ? this.next() : this.prev(); return; }
       if (moved > 12 || dt > 450) return;
+      if (VersePop.isOpen()) { VersePop.close(); return; }   // tocar fora fecha o painel, sem avançar
       if (this.s.settings.mode === 'scroll') this.toggle();
       else (e.clientX - sc.getBoundingClientRect().left < sc.clientWidth * 0.3) ? this.prev() : this.next();
     });
@@ -4413,7 +4466,7 @@ const Reader = {
     document.addEventListener('keydown', e => {
       if (!this.active) return;
       const m = this.s.settings.mode;
-      if (e.key === 'Escape') { if (!document.fullscreenElement) this.close(); return; }
+      if (e.key === 'Escape') { if ($('.modal-back')) return; if (VersePop.isOpen()) VersePop.close(); else if (!document.fullscreenElement) this.close(); return; }
       if (this.song && m !== 'points' && ['ArrowRight', 'PageDown', 'ArrowDown', 'ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'scroll') Song.jump(this, ['ArrowRight', 'PageDown', 'ArrowDown'].includes(e.key) ? 1 : -1); return; }
       if (['ArrowRight', 'PageDown', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (m === 'scroll' && (e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown')) this.toggle(); else if (m === 'points') this.next(); else sc.scrollBy({ top: 80 }); }
       if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'points') this.prev(); else sc.scrollBy({ top: -80 }); }
@@ -4422,14 +4475,7 @@ const Reader = {
     });
     document.addEventListener('visibilitychange', () => { if (this.active && !document.hidden) this.keepAwake(); });
     // Referências tocáveis
-    $('#r-content').addEventListener('click', async e => {
-      const a = e.target.closest('a.ref'); if (!a) return; e.preventDefault();
-      const r = await Bible.lookup(a.dataset.ref);
-      const pop = $('#r-pop'); pop.innerHTML = '';
-      pop.append(el('div', { class: 'r-ref', text: r.error ? a.dataset.ref : `${r.label} · ${Bible.info(r.version)?.short || ''}` }),
-        el('div', { html: r.error ? esc(r.error) : Bible.versesHTML(r.verses) }), el('button', { class: 'btn', text: 'Fechar', onclick: () => pop.hidden = true }));
-      pop.hidden = false;
-    });
+    $('#r-content').addEventListener('click', e => { const a = e.target.closest('a.ref'); if (a) { e.preventDefault(); VersePop.open(a.dataset.ref); } });
   }
 };
 
@@ -12544,7 +12590,7 @@ const Present = {
       const t = T(b.html), last = S[S.length - 1];
       if (b.type === 'point' && t) S.push({ k: 'point', lab: `Ponto ${++pn}`, t, notes: [] });
       else if (b.type === 'subhead' && t) S.push({ k: 'point', t, notes: [] });
-      else if (b.type === 'verse' && (t || b.ref)) S.push({ k: 'verse', t, r: b.ref, ref: [b.ref, ver(b)].filter(Boolean).join(' · '), notes: [] });
+      else if (b.type === 'verse' && (t || b.ref)) S.push({ k: 'verse', t, r: b.ref, v: b.version, ref: [b.ref, ver(b)].filter(Boolean).join(' · '), notes: [] });
       else if (b.type === 'quote' && t) S.push({ k: 'quote', t, notes: [] });
       else if (b.type === 'image' && b.src) S.push({ k: 'img', src: b.src, notes: t ? [{ html: sanitizeHTML(b.html) }] : [] });
       else if (b.type === 'mind' && b.mind) S.push({ k: 'img', src: Mind.png(b.mind, 1800).src, notes: [] });
@@ -12666,7 +12712,7 @@ const Present = {
         this.blackB, B('⟳ Atualizar', 'Recarregar os slides com as últimas alterações da página', () => { const at = this.i; this.S = this.build(App.sermons.get(this.s.id) || this.s, this.withText); this.i = Math.min(at, this.S.length - 1); this.show(); UI.toast('Slides atualizados'); }),
         B('✕ Encerrar', 'Fechar a apresentação (Esc)', () => this.stop(), 'danger')),
       el('div', { class: 'pzp-main' },
-        el('div', { class: 'pzp-left' }, el('div', { class: 'pzp-l muted small', text: 'No telão agora' }), this.cur,
+        el('div', { class: 'pzp-left' }, el('div', { class: 'pzp-l muted small', text: 'No telão agora' }), this.cur, (this.vers = el('div', { class: 'vp-chips pzp-vers' })),
           el('div', { class: 'pzp-nav' }, B('◀ Anterior', '← ou PageUp', () => this.go(-1), 'lg'), B('Próximo ▶', '→, espaço ou PageDown (passadores de slide funcionam)', () => this.go(1), 'primary lg'))),
         el('div', { class: 'pzp-right' }, el('div', { class: 'pzp-l muted small', text: 'Próximo' }), this.next, el('div', { class: 'pzp-l muted small', text: 'Suas anotações (só aqui)' }), this.notes)),
       this.strip);
@@ -12679,6 +12725,7 @@ const Present = {
   show() {
     if (!this.S) return; const sl = this.S[this.i];
     this.cur.innerHTML = ''; this.cur.append(this.mini(sl)); if (this.black) this.cur.firstChild.firstChild.classList.add('black');
+    this.versions(sl);
     this.next.innerHTML = ''; const nx = this.S[this.i + 1]; this.next.append(nx ? this.mini(nx) : el('div', { class: 'pzp-end muted', text: 'Fim da apresentação' }));
     this.notes.innerHTML = '';
     if (!sl.notes.length) this.notes.append(el('p', { class: 'muted', text: '—' }));
@@ -12688,6 +12735,25 @@ const Present = {
     this.S.forEach((x, j) => { const t = el('button', { class: 'pzp-th' + (j === this.i ? ' on' : ''), title: x.t || x.ref || x.k, onclick: () => { this.i = j; this._hforce = true; this.show(); } }, el('span', { text: String(j + 1) }), el('span', { class: 'pzp-tt', text: { title: '🏷', point: '●', verse: '📖', quote: '❝', img: '🖼', text: '¶' }[x.k] + ' ' + (x.t || x.ref || '').slice(0, 26) })); this.strip.append(t); if (j === this.i) setTimeout(() => t.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); });
     this.paintWin();
     if (this.holyOn && (this.i !== this._hsent || this._hforce)) { this._hforce = false; this._hsent = this.i; this.holySend(sl); }
+  },
+  /* troca a versão do versículo que está no telão (só na apresentação; a página não muda) */
+  versions(sl) {
+    this.vers.innerHTML = ''; const own = sl.v || null;
+    const others = sl.k === 'verse' && parseRef(sl.r) ? Bible.installed.filter(b => b.id !== own) : [];
+    this.vers.hidden = !others.length; if (!others.length) return;
+    const chip = (id, t, title) => el('button', { class: 'vp-chip' + ((sl.alt?.id || null) === id ? ' on' : ''), text: t, title, onclick: e => { e.currentTarget.blur(); this.setVersion(sl, id); } });
+    this.vers.append(el('span', { class: 'muted small', text: 'Versão:' }), chip(null, Bible.info(own)?.short || 'Da página', 'O texto que está na página'), ...others.map(b => chip(b.id, b.short, b.name)));
+  },
+  async setVersion(sl, id) {
+    sl.page ||= { t: sl.t, ref: sl.ref };
+    if (!id) { Object.assign(sl, sl.page); sl.alt = null; }
+    else {
+      const r = await Bible.lookup(sl.r, id); if (r.error) return UI.toast(r.error);
+      const text = Bible.versesText(r.verses), short = Bible.info(id)?.short || '';
+      Object.assign(sl, { t: text, ref: `${sl.r} · ${short}`, alt: { id, short, text } });
+    }
+    if (this.S?.[this.i] !== sl) return;   // já passou para outro slide
+    this._hforce = true; this.show();
   },
   async holySend(sl) {
     const st = this.hst; if (st) { st.className = 'pzp-holy busy'; st.textContent = '📡 enviando…'; }
@@ -13063,13 +13129,17 @@ const Holy = {
   },
 
   /* ---------- o que enviar ---------- */
+  /* versão escolhida na hora: vai como texto (o Holyrics pode não ter essa Bíblia), a menos que seja a configurada nele */
+  altItem(ref, a) { return a.short === this.cfg().version ? { verse: ref } : { text: `${a.text}\n(${ref} ${a.short})`, name: `${ref} ${a.short}` }; },
   item(x) {   // x: slide do Present ({k,t,ref,r,html,sub,lab}) ou bloco ({type,html,ref})
     const T = h => htmlToText(h || '').trim();
     if (x.type) {   // bloco do editor/leitura
+      if (x.type === 'verse' && x.alt) return this.altItem(x.ref, x.alt);
       if (x.type === 'verse') return x.ref ? { verse: x.ref } : null;
       const t = T(x.html); if (!t) return null;
       return { text: t, name: (BLOCK_TYPES[x.type]?.label || 'Texto') + ': ' + t.slice(0, 40) };
     }
+    if (x.k === 'verse' && x.alt) return this.altItem(x.r, x.alt);
     if (x.k === 'verse') return x.r || x.ref ? { verse: x.r || String(x.ref).split(' · ')[0] } : null;
     if (x.k === 'img') return null;
     if (x.k === 'title') return { text: [x.t, x.sub].filter(Boolean).join('\n'), name: 'Título: ' + (x.t || '') };
