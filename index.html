@@ -1350,6 +1350,15 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 .dash-nbg{display:flex;flex-direction:column;gap:12px}.dash-nbg .small{margin-bottom:4px}
 .dash-add{width:min(400px,calc(100vw - 16px));box-sizing:border-box}.dash-dest{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}.dash-dest select{width:100%;min-width:0}
 @container (max-width:680px){.dash-to>.dash-nbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.dash-to>.dash-nbs .chip{flex:none;max-width:85%}}
+#sec-arch{display:flex;flex-direction:column;align-items:flex-start}#sec-arch .btn{text-align:left}.sec.arch{opacity:.6}
+.arc-nb{border-top:1px solid var(--line);padding:8px 0}.arc-h{display:flex;align-items:flex-start;gap:10px}.arc-h>input{margin-top:9px}.arc-h details{flex:1;min-width:0}.arc-h summary{cursor:pointer;padding:6px 0}.arc-s{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}.arc input{width:18px;height:18px;flex:none}
+.sp-arch summary{cursor:pointer;padding:8px 4px}.sp-arch .sp-sec{width:100%;margin-top:3px}
+.r-verse .r-ref{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .5em}.r-verse .r-ver{margin-left:0}.r-passage .r-ver{font-size:.75em}
+.vp-sp{flex:1}.vp-top .r-ref{font-size:max(18px,.6em)}.vp-top .vp-chip{flex:none}
+.r-pop.vp-full{left:0;right:0;bottom:0;transform:none;width:auto;max-height:none;border:0;border-top:1px solid var(--rline);border-radius:0;box-shadow:none;padding:0 5vw;overscroll-behavior:contain}#reader:not(.serif) .r-pop.vp-full{font-family:inherit}
+.vp-full .vp-top{flex-wrap:wrap;margin:0 -5vw;padding:10px max(14px,5vw) 8px;border-bottom:1px solid var(--rline)}.vp-full .vp-chips{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0}.vp-full .vp-chips .vp-chip{flex:none}.vp-ch{max-width:46em;margin:0 auto;padding:.4em 0 12vh}
+.vp-cv{padding:.12em .4em .12em .55em;border-left:.16em solid transparent;border-radius:.2em}.vp-cv.on{border-color:var(--rverse);background:color-mix(in srgb,var(--rverse) 14%,transparent)}.vp-cv.holy-host{padding-right:44px}.vp-cv sup{font-size:.55em;color:var(--rverse);margin-right:.35em}
+.vp-x:disabled{opacity:.3}.vp-next{display:block;margin:1.2em auto 0}
 </style>
 </head>
 <body>
@@ -1488,7 +1497,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
   </div>
   <div class="rpanel" data-panel="view" hidden></div>
   <div class="rpanel" data-panel="find" hidden>
-    <div class="rgroup"><span class="rlabel">Procure em todos os cadernos e livros: palavras, "frase exata" entre aspas, tipo de página, caderno e período. Os resultados aparecem abaixo.</span></div>
+    <div class="rgroup"><span class="rlabel">Procure em todos os cadernos e livros: palavras, "palavra ou frase exata" entre aspas, tipo de página, caderno e período. Os resultados aparecem abaixo.</span></div>
   </div>
   <div class="rpanel" data-panel="team" hidden>
     <div class="rgroup">
@@ -1509,6 +1518,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
     </div>
     <div id="sec-list"></div>
     <button class="btn link" id="sec-add">＋ Adicionar seção</button>
+    <div id="sec-arch"></div>
     <div class="app-foot"><button class="app-ver" id="app-guide" title="Ver o guia de como usar o app">❓ Guia</button><button class="app-ver" title="Ver e trocar os atalhos do teclado" onclick="Keys.open()">⌨ Atalhos</button><button class="app-ver" id="app-dl" title="Baixar instaladores para Windows e Android">⬇ Apps</button><button class="app-ver" id="app-ver" title="Novidades desta versão"></button></div>
   </nav>
   <nav id="pages-pane">
@@ -1538,7 +1548,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
       <select id="bp-version2" title="Segunda versão para comparar"></select>
       <button class="btn sm" id="bp-cmp-layout" title="Alternar entre versículo a versículo e lado a lado">◫ Lado a lado</button>
     </div>
-    <div class="bp-search"><input id="bp-search" class="inp" placeholder="Jo 3:16, 1 Co 13 ou uma palavra"><button class="btn sm" id="bp-go">Ir</button></div>
+    <div class="bp-search"><input id="bp-search" class="inp" placeholder="Jo 3:16, palavra ou &quot;palavra exata&quot;" title="Entre aspas, procura só a palavra ou frase inteira: &quot;som&quot; não traz somente nem somos"><button class="btn sm" id="bp-go">Ir</button></div>
     <div class="bp-nav">
       <button class="icon-btn sm" id="bp-prev" title="Capítulo anterior">‹</button>
       <select id="bp-book"></select><select id="bp-chapter"></select>
@@ -1547,7 +1557,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
     <div id="bp-verses"></div>
     <div class="bp-actions">
       <span id="bp-sel-label" class="muted small"></span>
-      <div class="bp-act-btns"><select id="bp-pick-ver" class="bp-pick-ver" hidden title="Qual versão copiar ou inserir"></select><button class="btn sm" id="bp-study" disabled title="Hebraico/grego com números de Strong">🔍 Estudo</button> <button class="btn sm" id="bp-copy" disabled>Copiar</button> <button class="btn sm primary" id="bp-insert" disabled>Inserir no sermão</button></div>
+      <div class="bp-act-btns"><select id="bp-pick-ver" class="bp-pick-ver" hidden title="Qual versão copiar ou inserir"></select><button class="btn sm" id="bp-study" disabled title="Hebraico/grego com números de Strong">🔍 Estudo</button> <button class="btn sm" id="bp-copy" disabled>Copiar</button> <button class="btn sm primary" id="bp-insert" disabled>Inserir no sermão</button> <button class="btn sm primary" id="bp-update" hidden>Atualizar versículo</button></div>
     </div>
     <div id="bp-attrib" class="bp-attrib"></div>
   </aside>
@@ -1580,7 +1590,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.117", "code": "ea03bb", "at": "30/12 18:47", "notes": [{"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}, {"v": "3.12.109", "d": "24/12/2026", "items": ["A tela de pregar não volta mais ao topo sozinha. Acontecia quando o app sincronizava com o outro aparelho no meio da pregação.", "Trocar o tema (Escuro, Sépia, Claro) durante a pregação também mantém você no mesmo lugar."]}, {"v": "3.12.108", "d": "24/12/2026", "items": ["Novo tipo de página: 🔥 Ministração, entre a Devocional e o Sermão. Já vem com 20 minutos planejados (dá para mudar em cada página).", "O tipo aparece em ＋ Página, no cabeçalho, no filtro, nas séries e no Tipo… de várias páginas. A revisão e o Começar com IA tratam a Ministração como uma palavra média, sem cobrar estrutura de sermão."]}, {"v": "3.12.107", "d": "24/12/2026", "items": ["Número do ponto mais forte na tela de pregar. Ele saía mais apagado que o título; agora tem a mesma cor, em negrito mais pesado."]}, {"v": "3.12.106", "d": "24/12/2026", "items": ["Mais espaço no modo Pontos. Saiu o vazio grande acima do título do ponto, e a margem de baixo diminuiu: cabe mais texto na tela.", "Listas dentro de Frase-chave, Ilustração, Aplicação e outros destaques não deixam mais um vão em cima e embaixo."]}]};
+<script>window.SS_BUILD = {"version": "3.12.121", "code": "2ebbce", "at": "30/12 18:47", "notes": [{"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}, {"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}, {"v": "3.12.111", "d": "29/12/2026", "items": ["🏠 Painel. Um toque na casinha, ao lado do ☰, abre uma tela com a próxima ministração, a página em que você parou, as recentes e o calendário do mês.", "Recentes em ordem decrescente: só ministrações ou todas as páginas, por última edição, abertas neste aparelho ou data da ministração. Mudar páginas de ordem ou de caderno não conta mais como edição.", "⋯ ao lado de cada tema, nas recentes, no mês e no calendário grande: pregar, criar a apresentação, mover ou copiar para outro caderno, mudar a data e excluir.", "🎞 Apresentação com IA, guardada na ministração. A IA monta os slides a partir da página; você ajusta textos, ordem e fundo. Ela vai junto para os outros aparelhos e é a que aparece em Apresentar em tela externa e no Holyrics.", "O texto dos versículos vem da sua Bíblia, não da IA, e só entram capítulos citados na página. O que você escreveu na página aparece como anotação no painel do pregador.", "Ao abrir o app: escolha entre o Painel e a última página, no pé do Painel ou em Exibir › Preferências. Vale para todos os seus aparelhos."]}, {"v": "3.12.110", "d": "29/12/2026", "items": ["⇄ Outras versões do versículo na hora de pregar. Na tela de pregar, toque em ⇄ Versões ao lado da referência: abre um painel com as Bíblias que você baixou. Um toque na sigla troca a versão; Todas mostra uma embaixo da outra. Tocar fora fecha e a rolagem continua de onde estava.", "As referências no meio do texto (ex.: Jo 3:16) abrem o mesmo painel.", "No telão também: em Apresentar em tela externa e no Holyrics, as versões aparecem embaixo do slide do versículo. A troca vale só na apresentação; a página não muda.", "No Holyrics, a versão escolhida na hora vai como texto, para aparecer igual mesmo que ele não tenha aquela Bíblia."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1967,7 +1977,25 @@ const Bible = {
   },
   versesHTML(verses) { return verses.length === 1 ? esc(verses[0][1]) : verses.map(([n, t]) => `<sup>${n}</sup>${esc(t)}`).join(' '); },
   versesText(verses) { return verses.map(([n, t]) => (verses.length > 1 ? n + ' ' : '') + t).join(' '); },
+  norm(t) { return stripAccents(String(t).toLowerCase()).replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim(); },
+  /* entre aspas: só a palavra (ou frase) inteira. "som" não traz somente nem somos. Fora das aspas, vale parte da palavra.
+     Aceita as aspas curvas do celular e a que ainda não foi fechada. Sem aspas, devolve null */
+  quoted(q) {
+    const whole = [], part = []; q = String(q).replace(/[“”„«»]/g, '"'); if (!q.includes('"')) return null;
+    q.split('"').forEach((x, i) => { const n = this.norm(x); if (n) i % 2 ? whole.push(n) : part.push(...n.split(' ')); });
+    return whole.length ? { whole, part } : null;
+  },
+  async searchQuoted(Q, version, limit) {
+    const books = await this.load(version || this.current()); if (!books) return null;
+    const out = []; let total = 0;
+    books.forEach((bk, b) => bk?.forEach((ch, c) => ch.forEach((t, v) => {
+      if (!t) return; const n = ' ' + this.norm(t) + ' ';
+      if (Q.whole.every(w => n.includes(' ' + w + ' ')) && Q.part.every(w => n.includes(w)) && ++total <= limit) out.push({ book: b + 1, ch: c + 1, v: v + 1, t, exact: true });
+    })));
+    return Object.assign(out, { total, words: Q, exactCount: out.length });
+  },
   async search(q, version, limit = 300) {
+    const Q = this.quoted(q); if (Q) return await this.searchQuoted(Q, version, limit) || [];
     const books = await this.load(version || this.current()); if (!books) return [];
     const nq = stripAccents(q.toLowerCase()); const out = [];
     for (let b = 0; b < 66 && out.length < limit; b++) {
@@ -1980,6 +2008,7 @@ const Bible = {
   },
   // Busca por frase ou palavras (sem acento, qualquer ordem). Frase exata vem primeiro.
   async searchWords(q, version, limit = 120) {
+    const Q = this.quoted(q); if (Q) return this.searchQuoted(Q, version, limit);
     const books = await this.load(version || this.current()); if (!books) return null;
     const norm = t => stripAccents(String(t).toLowerCase()).replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
     const nq = norm(q), words = nq.split(' ').filter(w => w.length > 1 || nq.length <= 2); if (!nq) return [];
@@ -1996,9 +2025,10 @@ const Bible = {
   },
   // marca as palavras buscadas no texto (ignora acentos)
   highlight(text, words) {
-    let h = esc(text); if (!words?.length) return h;
+    let h = esc(text); const Q = words?.whole ? words : null; if (Q) words = Q.part; if (!Q && !words?.length) return h;
     const plain = stripAccents(h.toLowerCase()); const marks = [];
     for (const w of words) { const ww = stripAccents(w); let i = 0; while ((i = plain.indexOf(ww, i)) >= 0) { marks.push([i, i + ww.length]); i += ww.length; } }
+    for (const w of Q?.whole || []) for (const m of plain.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${w.split(' ').join('[^\\p{L}\\p{N}]+')}(?![\\p{L}\\p{N}])`, 'gu'))) marks.push([m.index, m.index + m[0].length]);
     marks.sort((a, b) => a[0] - b[0]); let out = '', last = 0;
     for (const [a, z] of marks) { if (a < last) continue; out += h.slice(last, a) + '<mark>' + h.slice(a, z) + '</mark>'; last = z; }
     return out + h.slice(last);
@@ -2007,7 +2037,32 @@ const Bible = {
 
 /* ===== Painel lateral da Bíblia ===== */
 const BiblePane = {
-  sel: new Set(), lastClick: null, pop: null, pane: null,
+  sel: new Set(), lastClick: null, pop: null, pane: null, tmp: null, link: null,
+  /* versão à vista: a sua, ou a do versículo cujo capítulo você abriu (não muda a sua versão padrão) */
+  ver() { return this.tmp && Bible.has(this.tmp) ? this.tmp : Bible.current(); },
+  /* abre o capítulo inteiro de uma referência, com os versículos dela marcados. Com o bloco, dá para atualizar esse versículo */
+  chapter(refStr, version, block) {
+    const r = parseRef(refStr); if (!r) return UI.toast('Informe uma referência, como Jo 3:16.');
+    this.tmp = version && version !== Bible.current() && Bible.has(version) ? version : null;
+    this.link = block ? { sid: App.cur?.id, bid: block.id, book: r.book, ch: r.ch } : null;
+    App.meta.bibleNav = { book: r.book, ch: r.ch, v: r.ranges[0]?.[0] || 1 }; this.sel.clear(); this.lastClick = null;
+    for (const [a, z] of r.ranges) for (let v = a; v <= z; v++) this.sel.add(v);
+    App.saveMeta(); this.refreshVersions(true); this.open();
+  },
+  /* bloco ligado: só enquanto você está no mesmo capítulo e na mesma página */
+  linked() {
+    const L = this.link, n = App.meta.bibleNav; if (!L || App.cur?.id !== L.sid || n.book !== L.book || n.ch !== L.ch || !Shared.canEdit(App.cur)) return null;
+    return App.cur.blocks.find(b => b.id === L.bid && b.type === 'verse') || null;
+  },
+  async update() {
+    const b = this.linked(), r = this.selectionRef(); if (!b || !r) return;
+    const s = App.cur, res = await Bible.lookup(r, this.pickedVersions()[0]); if (res.error) return UI.toast(res.error); if (App.cur !== s) return;
+    const old = { ref: b.ref, version: b.version, html: b.html, verLabel: b.verLabel };
+    const put = d => { if (!s.blocks.includes(b)) return; Object.assign(b, d); App.touch(s); if (App.cur === s) { $(`#blocks .block[data-id="${b.id}"]`)?.replaceWith(App.blockEl(b)); this.updateActions(); } };
+    put({ ref: res.label, version: res.version, html: Bible.versesHTML(res.verses), verLabel: undefined });
+    UI.toast('Versículo atualizado: ' + res.label, { label: 'Desfazer', fn: () => put(old) });
+    if (innerWidth < 980 && !(this.pop && !this.pop.closed)) { this.close(); $(`#blocks .block[data-id="${b.id}"]`)?.scrollIntoView({ block: 'center' }); }
+  },
   q(s) { return (this.pane || $('#bible-pane'))?.querySelector(s) || $(s); },
   qa(s) { return [...((this.pane || $('#bible-pane'))?.querySelectorAll(s) || $$(s))]; },
   open() {
@@ -2018,7 +2073,7 @@ const BiblePane = {
   close() {
     this.pane ||= $('#bible-pane');
     if (this.pop && !this.pop.closed) { this.dockBack(false); return; }
-    this.pane.classList.remove('bp-float'); this.pane.hidden = true; document.body.classList.remove('bible-open');
+    this.pane.classList.remove('bp-float'); this.pane.hidden = true; document.body.classList.remove('bible-open'); this.tmp = this.link = null; this.refreshVersions(true);
   },
   toggle() {
     this.pane ||= $('#bible-pane');
@@ -2057,14 +2112,14 @@ const BiblePane = {
     if (keepOpen) this.open();
     else { this.pane.hidden = true; document.body.classList.remove('bible-open'); }
   },
-  secondVersion(primary = Bible.current()) {
+  secondVersion(primary = this.ver()) {
     const v2 = App.meta.bibleVersion2;
     if (v2 && v2 !== primary && Bible.has(v2)) return v2;
     return Bible.installed.find(b => b.id !== primary)?.id || primary;
   },
-  refreshVersions() {
+  refreshVersions(quiet) {
     const s = this.q('#bp-version'); if (!s) return;
-    const cur = Bible.current();
+    const cur = this.ver();
     const opts = Bible.installed.map(b => `<option value="${b.id}">${esc(b.short)} — ${esc(b.name)}</option>`).join('') || '<option value="">(nenhuma versão)</option>';
     s.innerHTML = opts; s.value = cur || '';
     const s2 = this.q('#bp-version2');
@@ -2072,12 +2127,13 @@ const BiblePane = {
       const cur2 = this.secondVersion(cur);
       s2.innerHTML = opts; s2.value = cur2 || '';
     }
+    if (quiet) return;
     $$('.verse-version').forEach(sel => App.fillVersionSelect(sel, sel.value));
     if (this.pane && !this.pane.hidden) this.render();
   },
   async render() {
     this.pane ||= $('#bible-pane');
-    const box = this.q('#bp-verses'); const ver = Bible.current();
+    const box = this.q('#bp-verses'); const ver = this.ver();
     const cmp = !!App.meta.bibleCompare;
     const layout = App.meta.bibleCmpLayout || 'stack';
     const ver2 = cmp ? this.secondVersion(ver) : null;
@@ -2172,10 +2228,13 @@ const BiblePane = {
   updateActions() {
     const r = this.selectionRef();
     this.q('#bp-insert').disabled = !r; this.q('#bp-copy').disabled = !r; this.q('#bp-study').disabled = !r;
+    const b = this.linked(), up = this.q('#bp-update'), ins = this.q('#bp-insert');
+    up.hidden = !b; ins.classList.toggle('primary', !b); ins.textContent = b ? 'Inserir como novo' : 'Inserir no sermão';
+    if (b) { const same = r && refLabel(parseRef(b.ref) || {book:1,ch:0,ranges:[]}) === refLabel(r) && (b.version || this.ver()) === this.pickedVersions()[0]; up.disabled = !r || same; up.title = same ? 'Toque em mais versículos para juntar a este bloco' : 'Troca o versículo do bloco pelos marcados'; }
     this.q('#bp-sel-label').textContent = r ? refLabel(r) : 'Toque nos versículos para selecionar';
     const pk = this.q('#bp-pick-ver');
     if (pk) {
-      const ver = Bible.current(), cmp = !!App.meta.bibleCompare && Bible.installed.length >= 2, ver2 = cmp ? this.secondVersion(ver) : null;
+      const ver = this.ver(), cmp = !!App.meta.bibleCompare && Bible.installed.length >= 2, ver2 = cmp ? this.secondVersion(ver) : null;
       if (cmp && ver && ver2 && ver2 !== ver) {
         const sh1 = Bible.info(ver)?.short || ver, sh2 = Bible.info(ver2)?.short || ver2;
         const want = App.meta.biblePickVer;
@@ -2187,7 +2246,7 @@ const BiblePane = {
   },
   go(book, ch, v) { App.meta.bibleNav = { book, ch, v }; this.sel.clear(); if (v) this.sel.add(v); App.saveMeta(); this.render(); },
   pickedVersions() {
-    const ver = Bible.current(), pk = this.q('#bp-pick-ver');
+    const ver = this.ver(), pk = this.q('#bp-pick-ver');
     if (!App.meta.bibleCompare || !pk || pk.hidden) return [ver];
     const v2 = this.secondVersion(ver);
     return pk.value === 'both' ? [ver, v2] : [pk.value || ver];
@@ -2210,16 +2269,17 @@ const BiblePane = {
   },
   async searchBox(q) {
     q = q.trim(); if (!q) return;
-    const r = parseRef(q);
+    const Q = Bible.quoted(q), r = !Q && parseRef(q);
     if (r) { this.go(r.book, r.ch, r.ranges[0]?.[0]); if (r.ranges.length) { this.sel.clear(); for (const [a, z] of r.ranges) for (let v = a; v <= z; v++) this.sel.add(v); this.render(); } return; }
     const box = this.q('#bp-verses'); box.innerHTML = '<p class="muted pad">Pesquisando…</p>';
-    const res = await Bible.search(q);
+    const res = await Bible.search(q, this.ver());
     box.innerHTML = '';
-    box.append(el('h4', { class: 'bp-title', text: `${res.length >= 300 ? '300+' : res.length} resultado(s) para “${q}”` }));
+    box.append(el('h4', { class: 'bp-title', text: `${res.length >= 300 ? '300+' : res.length} resultado(s) para ${Q ? q : `“${q}”`}` }));
+    if (!Q && res.length) box.append(el('button', { class: 'btn link sm', text: `Só “${q}”, palavra inteira`, title: 'O mesmo que escrever entre aspas', onclick: () => { this.q('#bp-search').value = `"${q}"`; this.searchBox(`"${q}"`); } }));
     const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
     for (const it of res) {
       const row = el('div', { class: 'bp-v' }, el('b', { text: `${BOOKS[it.book - 1].abbr} ${it.ch}:${it.v} ` }));
-      row.insertAdjacentHTML('beforeend', esc(it.t).replace(rx, '<mark>$1</mark>'));
+      row.insertAdjacentHTML('beforeend', Q ? Bible.highlight(it.t, Q) : esc(it.t).replace(rx, '<mark>$1</mark>'));
       row.addEventListener('click', () => this.go(it.book, it.ch, it.v));
       box.append(row);
     }
@@ -2228,17 +2288,18 @@ const BiblePane = {
     this.pane ||= $('#bible-pane');
     this.q('#bp-close').onclick = () => this.close();
     this.q('#bp-pop').onclick = () => this.popOut();
-    this.q('#bp-version').onchange = e => { App.meta.bibleVersion = e.target.value; App.saveMeta(); this.render(); };
+    this.q('#bp-version').onchange = e => { this.tmp = null; App.meta.bibleVersion = e.target.value; App.saveMeta(); this.render(); };
     this.q('#bp-cmp').onclick = () => { App.meta.bibleCompare = !App.meta.bibleCompare; App.saveMeta(); this.render(); };
     this.q('#bp-version2').onchange = e => { App.meta.bibleVersion2 = e.target.value; App.saveMeta(); this.render(); };
     this.q('#bp-cmp-layout').onclick = () => { App.meta.bibleCmpLayout = (App.meta.bibleCmpLayout || 'stack') === 'side' ? 'stack' : 'side'; App.saveMeta(); this.render(); };
-    this.q('#bp-pick-ver').onchange = e => { App.meta.biblePickVer = e.target.value; App.saveMeta(); };
+    this.q('#bp-pick-ver').onchange = e => { App.meta.biblePickVer = e.target.value; App.saveMeta(); this.updateActions(); };
     this.q('#bp-book').onchange = e => this.go(+e.target.value, 1);
     this.q('#bp-chapter').onchange = e => this.go(App.meta.bibleNav.book, +e.target.value);
     this.q('#bp-prev').onclick = () => { const n = App.meta.bibleNav; if (n.ch > 1) this.go(n.book, n.ch - 1); else if (n.book > 1) this.go(n.book - 1, 999); };
-    this.q('#bp-next').onclick = async () => { const n = App.meta.bibleNav; const books = await Bible.load(Bible.current()); const len = books?.[n.book - 1]?.length || 1; if (n.ch < len) this.go(n.book, n.ch + 1); else if (n.book < 66) this.go(n.book + 1, 1); };
+    this.q('#bp-next').onclick = async () => { const n = App.meta.bibleNav; const books = await Bible.load(this.ver()); const len = books?.[n.book - 1]?.length || 1; if (n.ch < len) this.go(n.book, n.ch + 1); else if (n.book < 66) this.go(n.book + 1, 1); };
     this.q('#bp-search').onkeydown = e => { if (e.key === 'Enter') this.searchBox(e.target.value); };
     this.q('#bp-go').onclick = () => this.searchBox(this.q('#bp-search').value);
+    this.q('#bp-update').onclick = () => this.update();
     this.q('#bp-insert').onclick = () => this.insert();
     this.q('#bp-copy').onclick = () => this.copy();
     this.q('#bp-study').onclick = () => { const r = this.selectionRef(); if (r) StrongUI.open(r); };
@@ -2248,7 +2309,7 @@ const BiblePane = {
 // Ajusta capítulo 999 (= último)
 const _go = BiblePane.go.bind(BiblePane);
 BiblePane.go = async function (book, ch, v) {
-  if (ch === 999) { const b = await Bible.load(Bible.current()); ch = b?.[book - 1]?.length || 1; }
+  if (ch === 999) { const b = await Bible.load(BiblePane.ver()); ch = b?.[book - 1]?.length || 1; }
   _go(book, ch, v);
 };
 
@@ -2708,6 +2769,7 @@ const App = {
         this.saveMeta(); this.renderNav(); this.renderEditor(); } },
       ...(Book.isNb(nb) ? [] : [{ label: Notes.isNb(nb) ? '🎤 Voltar a caderno de ministrações' : '🗒 Transformar em caderno de anotações', onClick: () => { nb.kind = Notes.isNb(nb) ? '' : 'notes'; this.saveMeta(); this.renderNav(); this.renderEditor(); UI.toast(Notes.isNb(nb) ? 'Agora é um caderno de anotações' : 'Agora é um caderno de ministrações'); } }]),
       ...(Book.isNb(nb) ? [] : [{ label: nb.songs ? '🗒 Voltar a caderno de anotações' : '🎵 Transformar em caderno de músicas', onClick: () => { if (nb.songs) delete nb.songs; else { nb.kind = 'notes'; nb.songs = true; } this.saveMeta(); this.renderNav(); this.renderEditor(); UI.toast(nb.songs ? '🎵 Agora é um caderno de músicas' : 'Agora é um caderno de anotações'); } }]),
+      ...(SecArch.can(nb) ? [{ label: '🗄 Arquivar seções vazias…', onClick: () => SecArch.open() }] : []),
       { label: 'Excluir caderno', danger: true, onClick: async () => {
         if (this.meta.notebooks.length < 2) { UI.toast('Mantenha pelo menos um caderno'); return; }
         if (!await UI.confirm('Excluir caderno', `Excluir “${nb.name}” e todas as suas ministrações?`)) return;
@@ -2728,12 +2790,12 @@ const App = {
       $('#nb-select').title = NbPanel.gname(Book.cur() ? 'book' : 'ser');
       document.body.classList.toggle('in-book', !!Book.cur());
     }
-    const secs = m.sections.filter(s => s.nb === m.currentNb);
+    const used = SecArch.used(), { on, off } = SecArch.split(m.currentNb, used), secs = SecArch.show ? [...on, ...off] : [...on, ...off.filter(s => s.id === m.currentSec)];   // a arquivada que você escolheu fica à vista
     if (!secs.some(s => s.id === m.currentSec)) m.currentSec = secs[0]?.id || null;
     const list = $('#sec-list'); list.innerHTML = '';
     for (const s of secs) {
       const count = this.sectionSermons(s.id).length;
-      const row = el('div', { class: 'sec' + (s.id === m.currentSec ? ' active' : ''), style: { '--sc': s.color }, draggable: 'true', 'data-sid': s.id,
+      const row = el('div', { class: 'sec' + (s.id === m.currentSec ? ' active' : '') + (off.includes(s) ? ' arch' : ''), style: { '--sc': s.color }, draggable: 'true', 'data-sid': s.id,
         ondragstart: e => { if (e.target !== row) return; e.dataTransfer.setData('text/x-section', s.id); e.dataTransfer.effectAllowed = 'move'; this._dragSec = s.id; }, ondragend: () => { this._dragSec = null; } },
         Book.secBadge(s) || el('span', { class: 'sec-dot' }), el('span', { class: 'sec-name', text: s.name }), el('span', { class: 'sec-count', text: count }),
         el('button', { class: 'icon-btn sm', title: 'Opções da seção', text: '⋯', onclick: e => { e.stopPropagation(); this.sectionMenu(s); } }));
@@ -2749,6 +2811,7 @@ const App = {
         const id = e.dataTransfer.getData('text/x-sermon'); if (!id) return; const ids = this.selMode && this.sel.has(id) ? [...this.sel] : [id]; this.moveSermons(ids, s.id, e.ctrlKey); });
       list.append(row);
     }
+    SecArch.foot(m.currentNb, off, used);
     const cs = m.sections.find(s => s.id === m.currentSec);
     $('#pages-title').textContent = cs ? cs.name : '';
     document.documentElement.style.setProperty('--sec-color', cs?.color || '#7719aa');
@@ -2758,7 +2821,7 @@ const App = {
   /* ===== Ordem das seções ===== */
   moveSection(id, dir) {
     const A = this.meta.sections, i = A.findIndex(x => x.id === id); if (i < 0) return;
-    const nb = A[i].nb; let j = i + dir; while (j >= 0 && j < A.length && A[j].nb !== nb) j += dir;
+    const see = SecArch.split(A[i].nb).on; let j = i + dir; while (j >= 0 && j < A.length && !see.includes(A[j])) j += dir;   // pula as arquivadas
     if (j < 0 || j >= A.length) return;
     [A[i], A[j]] = [A[j], A[i]]; this.saveMeta(); this.renderNav();
   },
@@ -2780,7 +2843,8 @@ const App = {
       el('div', { class: 'pm' },
         el('button', { class: 'on-item', onclick: () => { m.close(); this.moveSection(s.id, -1); } }, el('b', { text: '↑ Subir' })),
         el('button', { class: 'on-item', onclick: () => { m.close(); this.moveSection(s.id, 1); } }, el('b', { text: '↓ Descer' })),
-        el('button', { class: 'on-item', onclick: () => { m.close(); this.sectionToNotebook(s); } }, el('b', { text: '⇢ Mover para outro caderno' }))),
+        el('button', { class: 'on-item', onclick: () => { m.close(); this.sectionToNotebook(s); } }, el('b', { text: '⇢ Mover para outro caderno' })),
+        SecArch.can(this.meta.notebooks.find(n => n.id === s.nb)) && !this.sectionSermons(s.id).length ? el('button', { class: 'on-item', onclick: () => { m.close(); const v = !s.arch; SecArch.set([s], v); UI.toast(v ? 'Seção arquivada' : 'Seção de volta à lista', { label: 'Desfazer', fn: () => SecArch.set([s], !v) }); } }, el('b', { text: s.arch ? '↩ Tirar do arquivo' : '🗄 Arquivar (só esconde)' })) : null),
       Book.isNb(this.meta.notebooks.find(n => n.id === s.nb)) ? el('div', {}, el('p', { class: 'muted', text: 'Tipo da parte' }), el('div', { class: 'sl-chips' }, ...PART_KINDS.map(([id, l, ic, tip]) => el('button', { class: 'chip' + (Book.secKind(s) === id ? ' on' : ''), title: tip, text: ic + ' ' + l, onclick: () => { s.kind = id; this.saveMeta(); m.close(); this.renderNav(); this.cur && this.renderEditor(); } })))) : null,
       el('p', { class: 'muted', text: 'Cor da seção' }), colors), actions: [
       { label: 'Renomear', onClick: async () => { const n = await UI.ask('Renomear seção', s.name); if (n) { s.name = n; this.saveMeta(); this.renderNav(); } } },
@@ -2954,13 +3018,13 @@ const App = {
     if (!s) { ed.append(el('div', { class: 'empty-state' }, el('h2', { text: 'Nenhuma ministração aberta' }), el('button', { class: 'btn primary', text: '+ Nova ministração', onclick: () => this.newSermon() }))); return; }
     if (Book.is(s)) { Book.renderHead(s, ed); document.body.classList.remove('pg-simple'); }
     else {
-      const secOpts = this.meta.sections.map(x => { const nb = this.meta.notebooks.find(n => n.id === x.nb); return `<option value="${x.id}" ${x.id === s.sec ? 'selected' : ''}>${esc(nb?.name || '')} › ${esc(x.name)}</option>`; }).join('');
+      const used = SecArch.used(), hid = new Set(this.meta.notebooks.flatMap(n => SecArch.split(n.id, used).off)), secOpts = this.meta.sections.filter(x => !hid.has(x) || x.id === s.sec).map(x => { const nb = this.meta.notebooks.find(n => n.id === x.nb); return `<option value="${x.id}" ${x.id === s.sec ? 'selected' : ''}>${esc(nb?.name || '')} › ${esc(x.name)}</option>`; }).join('');
       const head = el('div', { class: 's-head' });
       head.innerHTML = `
         <input id="s-title" class="s-title" value="${esc(s.title)}" placeholder="Título da ministração">
         <div class="s-meta">
           <label>Data <input type="date" id="s-date" value="${esc(s.date || '')}"></label>
-          <label>Texto-base <input id="s-passage" value="${esc(s.passage || '')}" placeholder="Ex.: Rm 8:28-39"></label>
+          <label>Texto-base <input id="s-passage" value="${esc(s.passage || '')}" placeholder="Ex.: Rm 8:28-39"><button type="button" class="icon-btn sm" id="s-chap" title="Abrir o capítulo inteiro ao lado" aria-label="Abrir o capítulo do texto-base">📖</button></label>
           <label id="s-dur-label">Duração <input id="s-duration" type="number" min="0" max="240" value="${s.duration || ''}" style="width:4.2em"> min</label>
           <span class="s-est" id="s-est"></span>
           <label>Seção <select id="s-sec">${secOpts}</select></label>
@@ -2983,6 +3047,7 @@ const App = {
       $('#s-title').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('#blocks .b-body'); f && f.focus(); } };
       $('#s-date').onchange = e => { s.date = e.target.value; s.dateFrom = 'manual'; this.touch(); this.renderPages(); };
       $('#s-passage').oninput = e => { s.passage = e.target.value; this.touch(); };
+      $('#s-chap').onclick = e => { e.preventDefault(); BiblePane.chapter($('#s-passage').value.split(';')[0].trim()); };
       $('#s-passage').onchange = async e => {
         const r = parseRef(e.target.value); if (!r || !Bible.current()) return;
         if (s.blocks.some(b => b.type === 'verse' && b.ref === refLabel(r))) return;
@@ -3073,7 +3138,7 @@ const App = {
       this.bindEditable(cap, b); wrap.append(cap); return wrap;
     }
     if (b.type === 'verse') {
-      const ref = el('input', { class: 'verse-ref', value: b.ref || '', placeholder: 'Referência (Jo 3:16) ou uma frase/palavra para procurar' });
+      const ref = el('input', { class: 'verse-ref', value: b.ref || '', placeholder: 'Referência (Jo 3:16), palavra ou "palavra exata"' });
       const ver = el('select', { class: 'verse-version', title: 'Versão' }); this.fillVersionSelect(ver, b.version);
       const go = el('button', { class: 'btn sm', text: 'Buscar', title: 'Referência: traz o texto · Frase/palavra: procura na versão escolhida' });
       const list = el('div', { class: 'vs-list', hidden: true }); let hits = [], idx = -1, timer;
@@ -3121,7 +3186,8 @@ const App = {
       const body = el('div', { class: 'b-body', contenteditable: 'true', 'data-ph': T.ph, html: b.html || '' });
       this.bindEditable(body, b);
       const study = el('button', { class: 'btn sm', text: '🔍', title: 'Estudo das palavras no original (Strong)', onclick: () => ref.value.trim() ? StrongUI.open(ref.value) : UI.toast('Informe a referência') });
-      wrap.append(el('div', { class: 'verse-head' }, el('div', { class: 'vs-wrap' }, ref, list), b.verLabel && !b.version ? el('span', { class: 'pill', text: b.verLabel, title: 'Versão do texto colado' }) : null, ver, go, study), body);
+      const chap = el('button', { class: 'btn sm', text: '📖 Capítulo', title: 'Abrir o capítulo inteiro ao lado, para ler ou pegar mais versículos', onclick: () => BiblePane.chapter(ref.value, ver.value, b) });
+      wrap.append(el('div', { class: 'verse-head' }, el('div', { class: 'vs-wrap' }, ref, list), b.verLabel && !b.version ? el('span', { class: 'pill', text: b.verLabel, title: 'Versão do texto colado' }) : null, ver, go, chap, study), body);
       if (!b.html && b.ref && Bible.current() && parseRef(b.ref)) setTimeout(() => fetchIt(true), 0);
       return wrap;
     }
@@ -3485,13 +3551,14 @@ const SectionPicker = {
       mode.append(bMove, bCopy);
       const finish = sec => { done = true; res(withMode ? { sec, copy } : sec); m.close(); };
       const list = el('div', { class: 'sp-list' });
-      const nbs = [...M.notebooks].sort((a, b) => (b.id === M.currentNb) - (a.id === M.currentNb)); // caderno aberto primeiro
+      const used = SecArch.used(), nbs = [...M.notebooks].sort((a, b) => (b.id === M.currentNb) - (a.id === M.currentNb)); // caderno aberto primeiro
       for (const nb of nbs) {
         list.append(el('div', { class: 'sp-nb', text: nb.name + (nb.id === M.currentNb ? ' (aberto)' : '') }));
-        for (const sc of M.sections.filter(x => x.nb === nb.id)) {
+        const { on, off } = SecArch.split(nb.id, used), row = sc => {
           const count = App.sectionSermons(sc.id).length;
-          list.append(el('button', { class: 'sp-sec' + (sc.id === M.currentSec ? ' cur' : ''), style: { '--sc': sc.color }, onclick: () => finish(sc.id) }, el('span', { class: 'sec-dot' }), el('span', { text: sc.name }), el('span', { class: 'muted small', text: count })));
-        }
+          return el('button', { class: 'sp-sec' + (sc.id === M.currentSec ? ' cur' : ''), style: { '--sc': sc.color }, onclick: () => finish(sc.id) }, el('span', { class: 'sec-dot' }), el('span', { text: sc.name }), el('span', { class: 'muted small', text: count }));
+        };
+        list.append(...on.map(row)); if (off.length) list.append(el('details', { class: 'sp-arch' }, el('summary', { class: 'muted small', text: `Arquivadas (${off.length})` }), ...off.map(row)));
         const inp = el('input', { class: 'inp sp-new', placeholder: `+ Nova seção em “${nb.name}”` });
         inp.onkeydown = e => { if (e.key === 'Enter' && inp.value.trim()) { const sc = { id: uid(), nb: nb.id, name: inp.value.trim(), color: SECTION_COLORS[M.sections.length % 10] }; M.sections.push(sc); App.saveMeta(); finish(sc.id); } };
         list.append(inp);
@@ -3735,7 +3802,22 @@ const Search = {
   setScope(v) { try { localStorage.setItem('ss-search-scope', v); } catch (e) { } App.renderPages(); },
   /* normaliza letra por letra (mesmo comprimento) para o trecho apontar o lugar certo do texto original */
   norm(t) { let o = ''; for (const ch of t) { const n = ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); o += n.length === ch.length ? n : ch; } return o; },
-  terms(q) { const out = []; q.replace(/"([^"]+)"|(\S+)/g, (_, a, b) => { const t = this.norm((a || b).trim()); if (t) out.push(t); }); return out; },
+  /* termos da busca. Entre aspas vira RegExp: só a palavra ou frase inteira ("som" não acha somente), igual à busca da Bíblia.
+     Fora das aspas é texto: vale parte da palavra. Aceita aspas curvas e a que ainda não foi fechada */
+  terms(q) {
+    const out = [], W = '[\\p{L}\\p{N}]';
+    String(q).replace(/[“”„«»]/g, '"').split('"').forEach((x, i) => {
+      if (!(i % 2)) return out.push(...this.norm(x).split(/\s+/).filter(Boolean));
+      const w = this.norm(x).match(/[\p{L}\p{N}]+/gu); if (w) out.push(new RegExp(`(?<!${W})${w.join('[^\\p{L}\\p{N}]+')}(?!${W})`, 'gu'));
+    });
+    return out;
+  },
+  /* onde o termo aparece: [início, fim] */
+  spans(hay, t) {
+    if (t instanceof RegExp) return [...hay.matchAll(t)].map(m => [m.index, m.index + m[0].length]);
+    const out = []; let i = 0; while ((i = hay.indexOf(t, i)) >= 0) { out.push([i, i + t.length]); i += t.length; } return out;
+  },
+  has(hay, t) { return t instanceof RegExp ? hay.search(t) >= 0 : hay.includes(t); },
   doc(s) {
     const c = this.cache.get(s.id); if (c && c.u === s.updated) return c;
     const raw = s.blocks.map(b => [b.ref, htmlToText(b.html || ''), b.alt, b.caption].filter(Boolean).join(' ')).join('\n').replace(/[ \t]+/g, ' ');
@@ -3748,7 +3830,7 @@ const Search = {
     if (sc === 'nb') { const secs = new Set(m.sections.filter(x => x.nb === this.baseNb).map(x => x.id)); return [...App.sermons.values()].filter(s => secs.has(s.sec)); }
     return App.sectionSermons(this.baseSec);
   },
-  count(hay, t) { let n = 0, i = 0; while ((i = hay.indexOf(t, i)) >= 0) { n++; i += t.length; } return n; },
+  count(hay, t) { return this.spans(hay, t).length; },
   run(q) {
     const ts = this.terms(q); if (!ts.length) return [];
     const res = [];
@@ -3760,12 +3842,12 @@ const Search = {
     return res.sort((a, b) => b.score - a.score || (b.s.date || '').localeCompare(a.s.date || ''));
   },
   snippet(d, ts) {
-    let at = -1, len = 0; for (const t of ts) { const i = d.nr.indexOf(t); if (i >= 0 && (at < 0 || i < at)) { at = i; len = t.length; } }
+    let at = -1, len = 0; for (const t of ts) { const f = this.spans(d.nr, t)[0]; if (f && (at < 0 || f[0] < at)) { at = f[0]; len = f[1] - f[0]; } }
     const frag = el('div', { class: 'page-sub sr-snip' });
     if (at < 0) { frag.textContent = d.raw.slice(0, 90); return frag; }
     const a = Math.max(0, at - 40), b = Math.min(d.raw.length, at + len + 70);
     let piece = d.raw.slice(a, b).replace(/\n/g, ' · '), np = d.nr.slice(a, b);
-    const marks = []; for (const t of ts) { let i = 0; while ((i = np.indexOf(t, i)) >= 0) { marks.push([i, i + t.length]); i += t.length; } }
+    const marks = ts.flatMap(t => this.spans(np, t));
     marks.sort((x, y) => x[0] - y[0]); let pos = 0;
     if (a > 0) frag.append('…');
     for (const [x, y] of marks) { if (x < pos) continue; frag.append(piece.slice(pos, x), el('mark', { text: piece.slice(x, y) })); pos = y; }
@@ -3805,7 +3887,7 @@ const Search = {
     const ranges = []; const w = document.createTreeWalker($('#editor-inner'), NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
       const h = this.norm(n.data);
-      for (const t of ts) { let i = 0; while ((i = h.indexOf(t, i)) >= 0) { const r = new Range(); r.setStart(n, i); r.setEnd(n, i + t.length); ranges.push(r); i += t.length; } }
+      for (const t of ts) for (const [x, y] of this.spans(h, t)) { const r = new Range(); r.setStart(n, x); r.setEnd(n, y); ranges.push(r); }
     }
     if (!ranges.length) return;
     CSS.highlights.set('ss-find', new Highlight(...ranges));
@@ -3814,7 +3896,7 @@ const Search = {
     ed.scrollTo({ top: ed.scrollTop + r0.top - er.top - er.height / 3, behavior: 'smooth' });
   },
   init() {
-    const inp = $('#page-search'); inp.placeholder = 'Pesquisar…  (Ctrl+Shift+F)';
+    const inp = $('#page-search'); inp.placeholder = 'Pesquisar…  (Ctrl+Shift+F)'; inp.title = 'Entre aspas, procura só a palavra ou frase inteira: "som" não traz somente';
     let t; inp.oninput = () => {
       if (inp.value.trim() && !this.active) { this.baseSec = App.meta.currentSec; this.baseNb = App.meta.currentNb; }
       this.active = !!inp.value.trim();
@@ -4265,28 +4347,60 @@ const Checklist = {
    ⇄ na referência (ou toque numa referência do texto) abre o painel; um toque na sigla troca a versão.
    Não altera a página. A última versão escolhida fica lembrada para o próximo versículo. ===== */
 const VersePop = {
-  ref: null, cur: null, was: false,
+  ref: null, cur: null, was: false, ch: null,   // ch: capítulo inteiro aberto { book, ch }
   isOpen() { return !$('#r-pop').hidden; },
   /* own: versão que já está na página (abre direto em outra) */
   open(ref, own) {
     if (!this.isOpen()) this.was = Reader.playing;
-    Reader.pause(); this.ref = ref;
+    Reader.pause(); this.ref = ref; this.ch = null;
     const ids = Bible.installed.map(b => b.id), alt = App.meta.readerAltVer;
     this.cur = own === undefined ? Bible.current() : ids.includes(alt) && alt !== own ? alt : alt === 'all' && ids.length > 1 ? 'all' : ids.find(i => i !== own) || ids[0] || null;
     $('#r-pop').hidden = false; this.draw();
   },
-  hide() { $('#r-pop').hidden = true; this.was = false; },
+  /* 📖 capítulo inteiro, na versão da página. Cobre a mensagem, mas deixa a barra do cronômetro à vista; ao fechar, tudo está onde parou */
+  chapter(ref, own) {
+    const r = parseRef(ref); if (!r) return; if (!this.isOpen()) this.was = Reader.playing;
+    Reader.pause(); this.ref = ref; this.ch = { book: r.book, ch: r.ch };
+    this.cur = own && Bible.has(own) ? own : this.isOpen() && Bible.has(this.cur) ? this.cur : Bible.current();
+    $('#r-pop').hidden = false; this.drawChapter('ref');
+  },
+  /* at: 'ref' vai ao versículo da mensagem; número mantém esse versículo no alto (troca de versão ou de letra) */
+  async drawChapter(at) {
+    const pop = $('#r-pop'), { book, ch } = this.ch, cur = this.cur, me = this.ch, books = cur && await Bible.load(cur);
+    if (this.ch !== me || this.cur !== cur || !this.isOpen()) return;
+    const bk = books?.[book - 1] || [], V = bk[ch - 1] || [], r = parseRef(this.ref), here = r.book === book && r.ch === ch, on = v => here && r.ranges.some(([a, z]) => v >= a && v <= z), vs = Bible.installed, sh = Bible.info(cur)?.short || '';
+    const len = b => books?.[b - 1]?.length || 0, go = (b, c) => { this.ch = { book: b, ch: c }; this.drawChapter(r.book === b && r.ch === c ? 'ref' : 1); };
+    const prev = ch > 1 ? [book, ch - 1] : book > 1 && len(book - 1) ? [book - 1, len(book - 1)] : null, next = ch < bk.length ? [book, ch + 1] : book < 66 && len(book + 1) ? [book + 1, 1] : null;
+    const nav = (t, title, to) => el('button', { class: 'vp-x', text: t, title, 'aria-label': title, disabled: !to, onclick: () => go(...to) });
+    pop.innerHTML = ''; pop.classList.add('vp-full'); pop.style.top = $('#reader .r-top').getBoundingClientRect().bottom + 'px'; pop.style.fontSize = Reader.s.settings.fontSize + 'px';
+    const top = el('div', { class: 'vp-top' }, nav('‹', 'Capítulo anterior', prev), el('div', { class: 'r-ref', text: `${BOOKS[book - 1].name} ${ch}` }), nav('›', 'Próximo capítulo', next), el('span', { class: 'vp-sp' }),
+      here ? null : el('button', { class: 'vp-chip', text: '↩ ' + refLabel(r), title: 'Voltar ao versículo da mensagem', onclick: () => go(r.book, r.ch) }), el('button', { class: 'vp-x', text: '✕', title: 'Voltar à mensagem', 'aria-label': 'Voltar à mensagem', onclick: () => this.close() }),
+      vs.length > 1 ? el('div', { class: 'vp-chips' }, vs.map(v => el('button', { class: 'vp-chip' + (v.id === cur ? ' on' : ''), text: v.short, title: v.name, onclick: () => { const k = this.topVerse(); this.cur = v.id; this.drawChapter(k); } }))) : null);
+    const body = el('div', { class: 'vp-ch' });
+    V.forEach((t, i) => {
+      if (t == null) return; const n = el('div', { class: 'vp-cv' + (on(i + 1) ? ' on' : ''), 'data-v': i + 1 }, el('sup', { text: i + 1 }), t);
+      Holy.decorate(n, { type: 'verse', ref: `${BOOKS[book - 1].name} ${ch}:${i + 1}`, alt: { short: sh, text: t } }); body.append(n);
+    });
+    if (!V.length) body.append(el('p', { text: vs.length ? 'Este capítulo não está nesta versão.' : 'Nenhuma Bíblia baixada neste aparelho.' }), vs.length ? '' : el('button', { class: 'btn', text: '⬇ Baixar uma versão…', onclick: () => { this.hide(); BibleManager.open(); } }));
+    else if (next) body.append(el('button', { class: 'vp-chip vp-next', text: `${BOOKS[next[0] - 1].name} ${next[1]} ›`, onclick: () => go(...next) }));
+    pop.append(top, body); const to = at === 'ref' ? body.querySelector('.vp-cv.on') : at > 1 ? body.querySelector(`[data-v="${at}"]`) : null;
+    pop.scrollTop = to ? to.offsetTop - top.offsetHeight - (at === 'ref' ? pop.clientHeight * 0.2 : 0) : 0;
+  },
+  topVerse() { const y = $('#r-pop').scrollTop + $('#r-pop .vp-top').offsetHeight; return +([...$$('#r-pop .vp-cv')].find(n => n.offsetTop + n.offsetHeight / 2 > y)?.dataset.v || 1); },
+  scroll(dir) { const p = $('#r-pop'); p.scrollBy({ top: dir * p.clientHeight * 0.8, behavior: 'smooth' }); },
+  hide() { $('#r-pop').hidden = true; this.was = false; this.ch = null; },
   close() { const back = this.was; this.hide(); if (back) Reader.play(); },
   pick(id) { this.cur = id; App.meta.readerAltVer = id; App.saveMeta(); this.draw(); },
   async draw() {
-    const pop = $('#r-pop'), ref = this.ref, cur = this.cur, vs = Bible.installed;
+    const pop = $('#r-pop'), ref = this.ref, cur = this.cur, vs = Bible.installed; if (this.ch) return;
     const list = await Promise.all((cur === 'all' ? vs.map(v => v.id) : [cur]).map(async id => ({ id, r: await Bible.lookup(ref, id) })));
-    if (ref !== this.ref || cur !== this.cur) return;   // trocou enquanto carregava
+    if (this.ch || ref !== this.ref || cur !== this.cur) return;   // trocou enquanto carregava
     const chip = (id, t, title) => el('button', { class: 'vp-chip' + (id === cur ? ' on' : ''), text: t, title, onclick: () => this.pick(id) });
-    pop.innerHTML = ''; pop.scrollTop = 0;
+    pop.innerHTML = ''; pop.scrollTop = 0; pop.classList.remove('vp-full'); pop.style.top = '';
     pop.style.fontSize = clamp(Reader.s.settings.fontSize * 0.85, 18, 60) + 'px';
     pop.append(el('div', { class: 'vp-top' },
-      el('div', { class: 'r-ref', text: list.find(x => !x.r.error)?.r.label || ref }),
+      el('div', { class: 'r-ref', text: list.find(x => !x.r.error)?.r.label || ref }), el('span', { class: 'vp-sp' }),
+      el('button', { class: 'vp-chip', text: '📖 Capítulo', title: 'Ler o capítulo inteiro', onclick: () => this.chapter(ref) }),
       el('button', { class: 'vp-x', text: '✕', title: 'Fechar', onclick: () => this.close() })));
     if (vs.length) pop.append(el('div', { class: 'vp-chips' }, vs.map(v => chip(v.id, v.short, v.name)), vs.length > 1 ? chip('all', 'Todas', 'Todas as versões, uma embaixo da outra') : null));
     for (const { id, r } of list) {
@@ -4360,7 +4474,7 @@ const Reader = {
     const list = st.mode === 'points' ? this.segments[this.seg].blocks : this.s.blocks;
     if (st.mode === 'scroll' || this.seg === 0) {
       C.append(el('h1', { class: 'r-h1', text: this.s.title }));
-      if (this.s.passage) C.append(el('div', { class: 'r-passage', text: this.s.passage }));
+      if (this.s.passage) { const ps = this.s.passage.split(';')[0].trim(); C.append(el('div', { class: 'r-passage', text: this.s.passage }, parseRef(ps) ? el('button', { class: 'r-ver', text: '📖 Capítulo', title: 'Ler o capítulo do texto-base', onclick: () => VersePop.chapter(ps) }) : null)); }
     }
     for (const b of list) { const n = this.blockEl(b, numbers.get(b.id)); const ms = Marks.strip(b, 30); if (ms && n.prepend) { ms.classList.add('r-marks'); n.prepend(ms); } if (b.type !== 'text' && b.type !== 'subhead') Holy.decorate(n, b); C.append(n); }
     if (st.mode === 'scroll') C.append(el('div', { class: 'r-end', text: '— fim —' }));
@@ -4383,7 +4497,7 @@ const Reader = {
       case 'verse': {
         const ver = b.version ? (Bible.info(b.version)?.short || '') : (b.verLabel || '');
         const q = el('blockquote', { class: 'r-verse' }, el('div', { class: 'r-ref', text: [b.ref, ver].filter(Boolean).join(' · ') }), el('div', { html: b.html || '' }));
-        if (parseRef(b.ref)) q.firstChild.append(el('button', { class: 'r-ver', text: '⇄ Versões', title: 'Ver este versículo em outras versões', onclick: () => VersePop.open(b.ref, b.version || null) }));
+        if (parseRef(b.ref)) q.firstChild.append(el('button', { class: 'r-ver', text: '⇄ Versões', title: 'Ver este versículo em outras versões', onclick: () => VersePop.open(b.ref, b.version || null) }), el('button', { class: 'r-ver r-chap', text: '📖 Capítulo', title: 'Ler o capítulo inteiro sem sair da mensagem', onclick: () => VersePop.chapter(b.ref, b.version) }));
         if (!b.html && b.ref) Bible.lookup(b.ref, b.version).then(r => { if (!r.error) q.lastChild.innerHTML = Bible.versesHTML(r.verses); });
         return q;
       }
@@ -4481,6 +4595,7 @@ const Reader = {
     const ratio = sc.scrollHeight > sc.clientHeight ? sc.scrollTop / (sc.scrollHeight - sc.clientHeight) : 0;
     st.fontSize = clamp(px, 14, 120); $('#r-content').style.fontSize = st.fontSize + 'px'; $('#r-size').textContent = Math.round(st.fontSize);
     if (keepAnchor) { sc.scrollTop = ratio * (sc.scrollHeight - sc.clientHeight); this.pos = sc.scrollTop; }
+    if (VersePop.ch) { const k = VersePop.topVerse(), P = $('#r-pop'); P.style.fontSize = st.fontSize + 'px'; const n = P.querySelector(`[data-v="${k}"]`); if (n) P.scrollTop = n.offsetTop - P.querySelector('.vp-top').offsetHeight; }
     this._saveFont();
   },
   _saveFont: debounce(() => App.touch(Reader.s), 500),
@@ -4544,6 +4659,8 @@ const Reader = {
       if (!this.active) return;
       const m = this.s.settings.mode;
       if (e.key === 'Escape') { if ($('.modal-back')) return; if (VersePop.isOpen()) VersePop.close(); else if (!document.fullscreenElement) this.close(); return; }
+      // com o capítulo aberto, as setas e o passador de slides rolam o capítulo, não a mensagem
+      if (VersePop.ch && VersePop.isOpen()) { const d = ['ArrowRight', 'PageDown', 'ArrowDown', ' '].includes(e.key) ? 1 : ['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key) ? -1 : 0; if (d) { e.preventDefault(); VersePop.scroll(d); return; } if (e.key === 'Enter') return; }
       if (this.song && m !== 'points' && ['ArrowRight', 'PageDown', 'ArrowDown', 'ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'scroll') Song.jump(this, ['ArrowRight', 'PageDown', 'ArrowDown'].includes(e.key) ? 1 : -1); return; }
       if (['ArrowRight', 'PageDown', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (m === 'scroll' && (e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown')) this.toggle(); else if (m === 'points') this.next(); else sc.scrollBy({ top: 80 }); }
       if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (m === 'points') this.prev(); else sc.scrollBy({ top: -80 }); }
@@ -9418,7 +9535,7 @@ const Verseify = {
       const res = await Bible.lookup(ref); if (!res.error) { html = Bible.versesHTML(res.verses); version = res.version; } else { note = res.error; }
     } else if (text) html = esc(text);
     if (!ref && text.length >= 12) { // sem referência → procura a frase na Bíblia
-      try { const res = await Bible.searchWords(text.split(' ').slice(0, 14).join(' '), Bible.current(), 6); const ex = (res || []).filter(x => x.exact); if (ex.length === 1) { ref = parseRef(`${BOOKS[ex[0].book - 1].name} ${ex[0].ch}:${ex[0].v}`); note = 'Referência encontrada pela frase — confira.'; } else note = ex.length > 1 ? 'Essa frase aparece em mais de um versículo — escreva a referência na caixa.' : 'Não achei a referência — escreva na caixa do versículo.'; } catch (e) { }
+      try { const res = await Bible.searchWords(text.replace(/["“”„«»]/g, '').split(' ').slice(0, 14).join(' '), Bible.current(), 6); const ex = (res || []).filter(x => x.exact); if (ex.length === 1) { ref = parseRef(`${BOOKS[ex[0].book - 1].name} ${ex[0].ch}:${ex[0].v}`); note = 'Referência encontrada pela frase — confira.'; } else note = ex.length > 1 ? 'Essa frase aparece em mais de um versículo — escreva a referência na caixa.' : 'Não achei a referência — escreva na caixa do versículo.'; } catch (e) { }
     }
     const vb = { id: uid(), type: 'verse', ref: ref ? refLabel(ref, lang) : '', version, html };
     const list = []; if (before) list.push({ ...c.b, html: before }); list.push(vb); if (after) list.push({ id: uid(), type: c.b.type === 'point' ? 'text' : c.b.type, html: after });
@@ -9958,7 +10075,7 @@ const Archive = {
     const only = el('input', { type: 'checkbox', checked: true });
     const paint = () => {
       const terms = q.value.trim() ? Search.terms(q.value) : [];
-      let items = pool.filter(x => (!only.checked || x.mk || terms.length) && terms.every(t => x.n.includes(t)));
+      let items = pool.filter(x => (!only.checked || x.mk || terms.length) && terms.every(t => Search.has(x.n, t)));
       if (!terms.length && only.checked) items = pool.filter(x => x.mk);
       items.sort((a, b) => (b.mk - a.mk) || (b.s.date || '').localeCompare(a.s.date || ''));
       list.innerHTML = '';
@@ -10605,6 +10722,58 @@ const Notes = {
   },
 };
 
+/* ===== 🗄 Arquivar seções vazias: só esconde, nunca apaga =====
+   A marca é s.arch, na própria seção, e vai para os outros aparelhos com ela. Uma seção só fica escondida enquanto estiver
+   VAZIA: se chegar uma página (de outro aparelho, da IA, movida), ela volta a aparecer sozinha. ===== */
+const SecArch = {
+  show: false,
+  used() { return new Set([...App.sermons.values()].map(s => s.sec)); },
+  /* livro, caderno da igreja e caderno dos outros têm seções fixas */
+  can(nb) { return !!nb && !Book.isNb(nb) && !nb.foreign && !nb.c2a; },
+  /* seções de um caderno: { on: à vista, off: arquivadas }. Sempre sobra pelo menos uma à vista */
+  split(nbId, used = this.used()) {
+    const S = App.meta.sections.filter(x => x.nb === nbId);
+    if (!this.can(App.meta.notebooks.find(n => n.id === nbId))) return { on: S, off: [] };
+    let on = S.filter(x => !x.arch || used.has(x.id)); if (!on.length) on = S.slice(0, 1);
+    return { on, off: S.filter(x => !on.includes(x)) };
+  },
+  empties(nbId, used = this.used()) { const { on } = this.split(nbId, used), E = on.filter(x => !used.has(x.id)); return E.length === on.length ? E.slice(1) : E; },
+  set(L, v) {
+    for (const s of L) v ? s.arch = true : delete s.arch;
+    const m = App.meta, { on } = this.split(m.currentNb); if (!this.show && !on.some(x => x.id === m.currentSec)) m.currentSec = on[0]?.id || null;
+    App.saveMeta(); App.renderNav();
+  },
+  /* no pé da lista de seções */
+  foot(nbId, off, used) {
+    const box = $('#sec-arch'), nb = App.meta.notebooks.find(n => n.id === nbId), n = this.can(nb) ? this.empties(nbId, used).length : 0;
+    if (!off.length) this.show = false;
+    box.replaceChildren(...[
+      n > 2 ? el('button', { class: 'btn link', text: `🗄 Arquivar seções vazias (${n})…`, onclick: () => this.open() }) : null,
+      off.length ? el('button', { class: 'btn link', 'aria-expanded': String(this.show), text: this.show ? 'Esconder as arquivadas' : `Ver ${off.length} arquivada${off.length > 1 ? 's' : ''}`, onclick: () => { this.show = !this.show; this.set([], true); } }) : null,
+      off.length && this.show ? el('button', { class: 'btn link', text: 'Trazer todas de volta', onclick: () => { this.set(off, false); UI.toast(`${off.length} de volta à lista`); } }) : null].filter(Boolean));
+  },
+  /* escolher o que arquivar: o caderno aberto já vem marcado, os outros não */
+  open() {
+    const m = App.meta, used = this.used(), pick = new Set(), body = el('div', { class: 'arc' });
+    const G = m.notebooks.filter(n => this.can(n)).map(nb => ({ nb, L: this.empties(nb.id, used) })).filter(g => g.L.length).sort((a, b) => (b.nb.id === m.currentNb) - (a.nb.id === m.currentNb));
+    if (!G.length) return UI.toast('Nenhuma seção vazia para arquivar.');
+    body.append(el('p', { class: 'muted', text: 'As marcadas saem da lista, sem apagar nada. Desmarque as que você ainda vai usar. Se uma página entrar numa seção arquivada, ela volta sozinha.' }));
+    const go = () => { const b = d.box.querySelector('.modal-foot .primary'); b.textContent = pick.size ? `Arquivar ${pick.size}` : 'Arquivar'; b.disabled = !pick.size; };
+    for (const { nb, L } of G) {
+      const all = el('input', { type: 'checkbox', 'aria-label': `Todas as vazias de ${nb.name}` }), one = L.map(s => el('input', { type: 'checkbox', onchange: e => { e.target.checked ? pick.add(s.id) : pick.delete(s.id); sync(); go(); } }));
+      const sync = () => { const c = one.filter(i => i.checked).length; all.checked = c === L.length; all.indeterminate = c > 0 && c < L.length; };
+      const mark = v => { one.forEach((i, j) => { i.checked = v; v ? pick.add(L[j].id) : pick.delete(L[j].id); }); sync(); };
+      all.onchange = () => { mark(all.checked); go(); }; if (nb.id === m.currentNb) mark(true);
+      body.append(el('div', { class: 'arc-nb' }, el('div', { class: 'arc-h' }, all, el('details', { open: nb.id === m.currentNb }, el('summary', {}, el('b', { text: nb.name }), el('span', { class: 'muted small', text: ` ${L.length} vazia${L.length > 1 ? 's' : ''}` })),
+        ...L.map((s, j) => el('label', { class: 'arc-s' }, one[j], el('span', { text: s.name })))))));
+    }
+    const d = UI.modal({ title: '🗄 Arquivar seções vazias', body, actions: [{ label: 'Cancelar' }, { label: 'Arquivar', primary: true, onClick: () => {
+      const L = m.sections.filter(s => pick.has(s.id)); this.show = false; this.set(L, true);
+      UI.toast(`${L.length} ${L.length > 1 ? 'seções arquivadas' : 'seção arquivada'}`, { label: 'Desfazer', fn: () => this.set(m.sections.filter(s => pick.has(s.id)), false) });
+    } }] }); go();
+  },
+};
+
 /* ===== Séries de mensagens =====
    Uma série é uma página do tipo "serie" com as mensagens como subpáginas (como no OneNote).
    - "Nova série": nome + temas → cria a página da série e uma página (vazia) para cada tema.
@@ -11133,7 +11302,7 @@ const FindView = {
   render(focus) {
     App.inkSurfaces.forEach(i => i.destroy()); App.inkSurfaces = [];
     const ed = $('#editor-inner'); ed.innerHTML = ''; const st = this.st;
-    const q = el('input', { class: 'inp fv-q', type: 'search', value: st.q, placeholder: 'Palavras ou "uma frase exata"…', enterkeyhint: 'search' });
+    const q = el('input', { class: 'inp fv-q', type: 'search', value: st.q, placeholder: 'Palavras ou "palavra exata"…', enterkeyhint: 'search' });
     const opt = (v, t, cur) => el('option', { value: v, text: t, selected: v === cur });
     const where = el('select', { class: 'inp', title: 'Onde procurar' }, opt('all', '📚 Todo o app', st.where), opt('sec', '📄 Só a seção aberta', st.where),
       opt('shared', '👥 Todos os compartilhados', st.where), opt('withme', '👥 Compartilhados comigo', st.where),
@@ -11287,7 +11456,7 @@ const Split = {
       kinds.has('-') ? el('option', { value: '-', text: '— sem tipo —', selected: this._akind === '-' }) : null);
     if (this._anb && !used.has(this._anb)) this._anb = ''; if (this._akind && !kinds.has(this._akind)) this._akind = '';
     const snip = (t, n, ts) => {
-      let at = -1, len = 0; for (const w of ts) { const k = n.indexOf(w); if (k >= 0 && (at < 0 || k < at)) { at = k; len = w.length; } }
+      let at = -1, len = 0; for (const w of ts) { const f = Search.spans(n, w)[0]; if (f && (at < 0 || f[0] < at)) { at = f[0]; len = f[1] - f[0]; } }
       if (at < 0) return el('span', { text: t.slice(0, 140) });
       const a = Math.max(0, at - 60), z = Math.min(t.length, at + len + 80);
       return el('span', {}, a > 0 ? '…' : '', t.slice(a, at), el('mark', { text: t.slice(at, at + len) }), t.slice(at + len, z), z < t.length ? '…' : '');
@@ -11315,7 +11484,7 @@ const Split = {
       const ok = new Set(pages.map(s => s.id)), filt = !!(nbSel.value || kSel.value);
       nbSel.classList.toggle('on', !!nbSel.value); kSel.classList.toggle('on', !!kSel.value);
       const ts = q.value.trim() ? Search.terms(q.value) : [];
-      const hit = n => ts.every(t => n.includes(t));
+      const hit = n => ts.every(t => Search.has(n, t));
       let bl = (only.checked ? blocks.filter(x => x.mk) : blocks).filter(x => ok.has(x.s.id));
       if (ts.length) {
         const byTitle = pages.filter(s => hit(txt.get(s.id).title)).sort((a, b) => (b.updated || 0) - (a.updated || 0));
@@ -13896,7 +14065,7 @@ const Dash = {
   isMinNb(nb) { return !!nb && !Book.isNb(nb) && !Notes.isNb(nb); },
   used(nb) { return App.meta.lastOpen?.[nb.id]?.t || 0; },
   /* seção em que você esteve por último no caderno, ou a primeira (no livro, a primeira de capítulos: Planejamento não vai para o manuscrito) */
-  secOf(id) { const l = App.lastIn(id, true); const S = App.meta.sections.filter(x => x.nb === id); return l ? l.sec : (Book.isNb(App.meta.notebooks.find(n => n.id === id)) && S.find(x => Book.secKind(x) === 'parte') || S[0])?.id || null; },
+  secOf(id) { const l = App.lastIn(id, true); const S = SecArch.split(id).on; return l ? l.sec : (Book.isNb(App.meta.notebooks.find(n => n.id === id)) && S.find(x => Book.secKind(x) === 'parte') || S[0])?.id || null; },
   groups(L) {
     const of = n => n.foreign ? 'shared' : Book.isNb(n) ? 'book' : Notes.isNb(n) ? (n.songs ? 'songs' : 'notes') : 'ser';
     return ['ser', 'notes', 'songs', 'book', 'shared'].map(k => [NbPanel.gname(k), L.filter(n => of(n) === k)]).filter(g => g[1].length);
@@ -13908,10 +14077,10 @@ const Dash = {
   aimPlan() { const nb = this.planNb(); if (nb && nb.id !== App.meta.currentNb) this.aim(nb.id); },
   /* “Vai para: caderno › seção”, no alto do menu de página nova */
   dest(nbId, secId, L, pick) {
-    const S = App.meta.sections.filter(x => x.nb === nbId);
+    const { on, off } = SecArch.split(nbId), O = x => el('option', { value: x.id, text: x.name, selected: x.id === secId });
     return el('div', { class: 'dash-dest' }, el('span', { class: 'muted small', text: 'Vai para' }),
       el('select', { class: 'inp', 'aria-label': 'Caderno', onchange: e => pick(e.target.value, this.secOf(e.target.value)) }, ...this.groups(L).map(([g, N]) => el('optgroup', { label: g }, ...N.map(n => el('option', { value: n.id, text: this.icon(n) + ' ' + n.name, selected: n.id === nbId }))))),
-      S.length > 1 ? el('select', { class: 'inp', 'aria-label': 'Seção', onchange: e => pick(nbId, e.target.value) }, ...S.map(x => el('option', { value: x.id, text: x.name, selected: x.id === secId }))) : null);
+      on.length + off.length > 1 ? el('select', { class: 'inp', 'aria-label': 'Seção', onchange: e => pick(nbId, e.target.value) }, ...on.map(O), off.length ? el('optgroup', { label: 'Arquivadas (vazias)' }, ...off.map(O)) : null) : null);
   },
   /* ＋ Página: as opções são as do tipo do caderno escolhido (ministrações, anotações, músicas ou livro) */
   addMenu(anchor) {
@@ -14042,7 +14211,7 @@ const Dash = {
   },
   /* o campo de busca fica fora do que é redesenhado, para não perder o cursor enquanto você digita */
   shell() {
-    const q = this.qEl = el('input', { type: 'search', class: 'dash-q', value: this.q, placeholder: 'Tema, versículo, frase ou ano. Ex.: perdão 2024', 'aria-label': 'Pesquisar em todas as páginas', enterkeyhint: 'search' });
+    const q = this.qEl = el('input', { type: 'search', class: 'dash-q', value: this.q, placeholder: 'Tema, versículo, "palavra exata" ou ano. Ex.: perdão 2024', title: 'Entre aspas, procura só a palavra ou frase inteira', 'aria-label': 'Pesquisar em todas as páginas', enterkeyhint: 'search' });
     const run = debounce(() => { if (!this.active || this.q === q.value) return; this.q = q.value; this.max = 10; this.render(); }, 180);
     q.oninput = run; q.onkeydown = e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; run(); } };
     const start = el('select', { class: 'inp', 'aria-label': 'Ao abrir o app, ir para', onchange: e => this.setStart(e.target.value) }, el('option', { value: 'dash', text: 'Painel' }), el('option', { value: 'last', text: 'Última ministração' }));
