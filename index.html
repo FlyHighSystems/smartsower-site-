@@ -438,7 +438,7 @@ body.dragging #sec-list .sec{transition:background .15s}
 .pm{display:flex;flex-direction:column;gap:6px}
 
 /* Estudo Strong */
-.st-head{display:flex;align-items:center;gap:10px}.st-head h3{margin:0;flex:1;text-align:center}
+.st-head{display:flex;align-items:center;gap:10px}.st-head h3{margin:0;text-align:center;min-width:0}.st-head select.inp{width:auto;max-width:9em;margin-left:auto}
 .st-pt{font-family:Georgia,serif;font-size:19px;line-height:1.6;margin:6px 0}
 .st-pt.aligned .st-link{border-bottom:2px solid color-mix(in srgb,var(--accent) 40%,transparent);cursor:pointer}
 .st-link sup{font-family:"Segoe UI",sans-serif;font-size:10px;color:var(--accent);margin-left:1px}
@@ -1366,6 +1366,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 @media(prefers-reduced-motion:reduce){.r-veil,.r-pop.vp-full{transition:none}.vp-ch{animation:none}}
 .vp-cv{padding:.12em .4em .12em .55em;border-left:.16em solid transparent;border-radius:.2em}.vp-cv.on{border-color:var(--rverse);background:color-mix(in srgb,var(--rverse) 14%,transparent)}.vp-cv.holy-host{padding-right:44px}.vp-cv sup{font-size:.55em;color:var(--rverse);margin-right:.35em}
 .vp-x:disabled{opacity:.3}.vp-next{display:block;margin:1.2em auto 0}
+.modal-back{grid-template-columns:minmax(0,1fr)}.modal .st .btn{white-space:normal;text-align:left}
 </style>
 </head>
 <body>
@@ -1598,7 +1599,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.123", "code": "fc1dc2", "at": "31/12 10:32", "notes": [{"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}, {"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}, {"v": "3.12.112", "d": "29/12/2026", "items": ["Barra de cima alinhada de novo. A casinha do Painel empurrava as abas e o botão Pregar encostava na borda direita da tela.", "No celular, os botões da barra voltaram a ficar no centro quando o Painel está aberto."]}]};
+<script>window.SS_BUILD = {"version": "3.12.124", "code": "000803", "at": "31/12 11:06", "notes": [{"v": "3.12.124", "d": "31/12/2026", "items": ["O 🔍 Estudo usa a versão do seu versículo. Antes ele mostrava sempre a versão padrão da Bíblia. Agora abre na versão escolhida no bloco ou no painel da Bíblia, e dá para trocar ali mesmo, no alto do Estudo.", "No celular, as janelas não passam mais da borda da tela."]}, {"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}, {"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}, {"v": "3.12.113", "d": "29/12/2026", "items": ["🏠 Painel novo, em tela toda. Os cadernos e as páginas ficam recolhidos; o ☰ mostra quando você precisar.", "Semana ou Mês. A semana mostra os 7 dias; o mês abre o calendário inteiro. O ＋ de cada dia planeja uma ministração, e o ⋯ de cada tema abre as opções.", "O que falta na próxima ministração: mensagem, revisão e apresentação, com o próximo passo num botão.", "Busca em tudo, no alto: tema, frase, ano ou versículo. “perdão 2024” acha o que você escreveu sobre perdão naquele ano; “Rm 8:28” acha onde esse versículo aparece.", "Biblioteca: tabela com texto-base, data, caderno, última edição e apresentação, com filtro por tipo, caderno e “Já pregadas”.", "Ao abrir o app, ir para: Painel ou Última ministração. A escolha agora fica no alto do Painel."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1680,7 +1681,7 @@ const UI = {
     if (actions.length) box.append(el('div', { class: 'modal-foot' }, actions.map(a => el('button', { class: a.primary ? 'btn primary' : (a.danger ? 'btn danger' : 'btn'), text: a.label, onclick: async () => { const r = await a.onClick?.(); if (r !== false) close(); } }))));
     back.addEventListener('pointerdown', e => { if (e.target === back) close(); });
     back.append(box); document.body.append(back);
-    setTimeout(() => { const f = box.querySelector('input,textarea,select'); f && f.focus(); }, 30);
+    setTimeout(() => { const f = box.querySelector('input,textarea,select:not([data-nofocus])'); f && f.focus(); }, 30);
     return { close, box, body: b };
   },
   ask(title, value = '', label = '') {
@@ -2310,7 +2311,7 @@ const BiblePane = {
     this.q('#bp-update').onclick = () => this.update();
     this.q('#bp-insert').onclick = () => this.insert();
     this.q('#bp-copy').onclick = () => this.copy();
-    this.q('#bp-study').onclick = () => { const r = this.selectionRef(); if (r) StrongUI.open(r); };
+    this.q('#bp-study').onclick = () => { const r = this.selectionRef(); if (r) StrongUI.open(r, this.pickedVersions()[0]); };
     this.q('#bp-manage').onclick = () => BibleManager.open();
   }
 };
@@ -3193,7 +3194,7 @@ const App = {
       go.onclick = () => fetchIt();
       const body = el('div', { class: 'b-body', contenteditable: 'true', 'data-ph': T.ph, html: b.html || '' });
       this.bindEditable(body, b);
-      const study = el('button', { class: 'btn sm', text: '🔍', title: 'Estudo das palavras no original (Strong)', onclick: () => ref.value.trim() ? StrongUI.open(ref.value) : UI.toast('Informe a referência') });
+      const study = el('button', { class: 'btn sm', text: '🔍', title: 'Estudo das palavras no original (Strong)', onclick: () => ref.value.trim() ? StrongUI.open(ref.value, ver.value) : UI.toast('Informe a referência') });
       const chap = el('button', { class: 'btn sm', text: '📖 Capítulo', title: 'Abrir o capítulo inteiro ao lado, para ler ou pegar mais versículos', onclick: () => BiblePane.chapter(ref.value, ver.value, b) });
       wrap.append(el('div', { class: 'verse-head' }, el('div', { class: 'vs-wrap' }, ref, list), b.verLabel && !b.version ? el('span', { class: 'pill', text: b.verLabel, title: 'Versão do texto colado' }) : null, ver, go, chap, study), body);
       if (!b.html && b.ref && Bible.current() && parseRef(b.ref)) setTimeout(() => fetchIt(true), 0);
@@ -7927,38 +7928,40 @@ const Strong = {
 
 /* ===== Painel de estudo ===== */
 const StrongUI = {
-  async open(ref) {
+  /* version: a do versículo que está sendo estudado; sem ela, a sua versão padrão */
+  async open(ref, version) {
     const r = typeof ref === 'string' ? parseRef(ref) : ref;
     if (!r) return UI.toast('Referência não reconhecida');
     const v = r.ranges?.[0]?.[0] || 1;
-    this.state = { book: r.book, ch: r.ch, v, sel: null, align: null };
+    this.state = { book: r.book, ch: r.ch, v, ver: version && Bible.has(version) ? version : Bible.current(), sel: null, align: null };
     const body = el('div', { class: 'st' });
     this.m = UI.modal({ title: 'Estudo das palavras (Strong)', body, wide: true }); this.m.box.classList.add('xl');
     this.body = body; this.render();
   },
   go(d) {
     const s = this.state; let { book, ch, v } = s; v += d;
-    const books = Bible.cache[Bible.current()];
+    const books = Bible.cache[this.state.ver];
     const maxV = books?.[book - 1]?.[ch - 1]?.length || 200;
     if (v < 1) { if (ch > 1) { ch--; v = books?.[book - 1]?.[ch - 1]?.length || 1; } else v = 1; }
     else if (v > maxV) { const maxC = books?.[book - 1]?.length || ch; if (ch < maxC) { ch++; v = 1; } else v = maxV; }
     Object.assign(s, { ch, v, sel: null, align: null }); this.render();
   },
   async render() {
-    const s = this.state, B = this.body; B.innerHTML = '';
+    const s = this.state, B = this.body, me = this.tk = {}; B.innerHTML = '';   // tk: trocar rápido de versículo ou versão não mistura as telas
     const label = `${BOOKS[s.book - 1].name} ${s.ch}:${s.v}`;
     const status = el('p', { class: 'muted', text: 'Carregando…' });
     B.append(el('div', { class: 'st-head' },
       el('button', { class: 'btn sm', text: '‹', title: 'Versículo anterior', onclick: () => this.go(-1) }),
       el('h3', { text: label }),
-      el('button', { class: 'btn sm', text: '›', title: 'Próximo versículo', onclick: () => this.go(1) })), status);
+      el('button', { class: 'btn sm', text: '›', title: 'Próximo versículo', onclick: () => this.go(1) }),
+      Bible.installed.length > 1 ? el('select', { class: 'inp', 'data-nofocus': '', title: 'Versão em português', 'aria-label': 'Versão em português', onchange: e => { s.ver = e.target.value; this.render(); } }, ...Bible.installed.map(x => el('option', { value: x.id, text: x.short, title: x.name, selected: x.id === s.ver }))) : null), status);
     // texto em português
-    const pt = await Bible.lookup({ book: s.book, ch: s.ch, ranges: [[s.v, s.v]] });
+    const pt = await Bible.lookup({ book: s.book, ch: s.ch, ranges: [[s.v, s.v]] }, s.ver); if (this.tk !== me) return;
     const ptBox = el('div', { class: 'st-pt' }); ptBox.textContent = pt.error ? '(Baixe uma Bíblia em português para ver o texto aqui.)' : pt.verses[0][1];
     let words = null, err = null;
     try { words = await Strong.verse(s.book, s.ch, s.v, msg => status.textContent = msg); } catch (e) { err = e; }
-    status.remove();
-    B.append(el('div', { class: 'st-sub muted small', text: pt.error ? '' : `${Bible.info(pt.version)?.short || ''}` }), ptBox);
+    if (this.tk !== me) return; status.remove();
+    B.append(el('div', { class: 'st-sub muted small', text: pt.error || Bible.installed.length > 1 ? '' : `${Bible.info(pt.version)?.short || ''}` }), ptBox);
     if (!words) {
       B.append(el('div', { class: 'on-log', text: err ? `Não consegui carregar o texto original: ${err.message}` : 'Versículo não encontrado no texto original (a numeração pode ser diferente — comum em Salmos).' }),
         el('p', { class: 'muted small', text: 'Verifique a internet na primeira vez (os dados ficam guardados depois). Você também pode pedir à IA uma análise, que será marcada como não verificada.' }),
@@ -7982,7 +7985,7 @@ const StrongUI = {
     B.append(el('div', { class: 'row-btns', style: { marginTop: '10px', flexWrap: 'wrap' } },
       AI.has() ? el('button', { class: 'btn', text: '✦ Ligar cada palavra ao português (IA)', onclick: e => this.align(e.target, ptBox, pt) }) : el('button', { class: 'btn link', text: 'Configure a IA para ligar as palavras ao português', onclick: () => AI.settings(() => this.render()) })), alignBox);
     this.ptBox = ptBox;
-    const cached = !pt.error && await DB.get('kv', `align:${pt.version}:${s.book}:${s.ch}:${s.v}`);
+    const cached = !pt.error && await DB.get('kv', `align:${pt.version}:${s.book}:${s.ch}:${s.v}`); if (this.tk !== me) return;
     if (cached) this.paintAlign(cached, ptBox);
     this.det = el('div', { class: 'st-det' }); B.append(this.det);
     if (s.sel != null) this.detail();
@@ -8003,7 +8006,7 @@ const StrongUI = {
     const out = el('div', { class: 'st-ai' });
     d.append(AI.has() ? el('button', { class: 'btn primary', text: '✦ Explicar esta palavra em português', onclick: async ev => {
       ev.target.disabled = true; ev.target.textContent = 'Pensando…';
-      const key = `wexp:${w.strong}:${this.state.book}:${this.state.ch}:${this.state.v}`;
+      const key = `wexp:${w.strong}:${this.state.book}:${this.state.ch}:${this.state.v}:${this.state.ver || ''}`;
       try {
         let t = await DB.get('kv', key);
         if (!t) {
