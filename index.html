@@ -1367,6 +1367,21 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 .vp-cv{padding:.12em .4em .12em .55em;border-left:.16em solid transparent;border-radius:.2em}.vp-cv.on{border-color:var(--rverse);background:color-mix(in srgb,var(--rverse) 14%,transparent)}.vp-cv.holy-host{padding-right:44px}.vp-cv sup{font-size:.55em;color:var(--rverse);margin-right:.35em}
 .vp-x:disabled{opacity:.3}.vp-next{display:block;margin:1.2em auto 0}
 .modal-back{grid-template-columns:minmax(0,1fr)}.modal .st .btn{white-space:normal;text-align:left}
+/* ✦ versão para compartilhar */
+.sv-card .inp{margin-bottom:10px}.sv-fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sv-fmt{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:12px;cursor:pointer}.sv-fmt:hover:not(:disabled){border-color:var(--accent)}.sv-fmt:disabled{opacity:.55;cursor:default}
+.sv-go{margin-top:auto;padding-top:4px;color:color-mix(in srgb,var(--accent) 70%,var(--text));font-weight:600}
+.sv-warn ul{margin:4px 0;padding-left:20px}
+.sv-doc{border:1px solid var(--line);border-radius:12px;padding:16px;margin:8px 0 12px;line-height:1.6;font-size:16px}
+.sv-title{width:100%;border:0;background:transparent;color:inherit;font-size:22px;font-weight:700;padding:4px 6px;border-radius:6px}
+.sv-b{display:flex;align-items:flex-start;gap:4px}.sv-in{flex:1;min-width:0}.sv-txt{padding:5px 6px;border-radius:6px;overflow-wrap:anywhere}.sv-txt[contenteditable]:hover{background:var(--panel2)}
+.sv-b>.icon-btn{opacity:.5;flex:none}.sv-b>.icon-btn:hover,.sv-b>.icon-btn:focus-visible{opacity:1}
+.sv-subhead .sv-txt{font-weight:700;font-size:18px;margin-top:8px}.sv-quote .sv-txt{font-weight:700}
+.sv-verse .sv-in{border-left:3px solid #0f6cbd;padding-left:8px;margin:6px 0}.sv-verse .sv-txt{font-style:italic}.sv-ref{font-weight:700;font-size:13px;padding:0 6px}
+.sv-foot{position:sticky;bottom:-12px;background:var(--modal);border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px}.sv-link{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+@media(max-width:600px){.sv-fmts{grid-template-columns:1fr}.sv-foot{position:static}.sv-doc{padding:10px 6px}}
+/* 🎙 meu estilo */
+.st-line{margin:0 0 10px}.st-row{display:flex;gap:10px;align-items:baseline;padding:8px 6px;cursor:pointer}.st-text{font:inherit;line-height:1.5;resize:vertical}
 </style>
 </head>
 <body>
@@ -1599,7 +1614,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.125", "code": "091189", "at": "31/12 11:12", "notes": [{"v": "3.12.125", "d": "31/12/2026", "items": ["O ＋ flutuante aparece sempre que o cursor está no texto. Antes ele sumia nas páginas curtas e perto do fim, quando a barra “Adicionar” estava na tela, e aí não dava para dividir o texto no cursor e colocar um versículo no meio."]}, {"v": "3.12.124", "d": "31/12/2026", "items": ["O 🔍 Estudo usa a versão do seu versículo. Antes ele mostrava sempre a versão padrão da Bíblia. Agora abre na versão escolhida no bloco ou no painel da Bíblia, e dá para trocar ali mesmo, no alto do Estudo.", "No celular, as janelas não passam mais da borda da tela."]}, {"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}, {"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}, {"v": "3.12.114", "d": "29/12/2026", "items": ["❓ O guia agora mostra o Painel. Quem entra pela primeira vez vê a agenda, a próxima ministração, a busca e onde escolher a tela em que o app abre. Para ver de novo, toque em ❓ Guia no rodapé da lista de cadernos."]}]};
+<script>window.SS_BUILD = {"version": "3.12.126", "code": "ad3b83", "at": "01/01 11:47", "notes": [{"v": "3.12.126", "d": "01/01/2027", "items": ["✦ Versão para compartilhar, em ↗ Enviar. A IA passa a mensagem do tom de pregação para o de leitura, em três formatos: Texto para ler, Devocional e Mensagem curta. A página original não muda, e os versículos são copiados dela, sem reescrita.", "Você revisa e ajusta o texto antes de copiar para o WhatsApp, para o Word ou criar um link. O app avisa o que conferir antes de tornar público, e o link só muda quando você toca em Atualizar.", "🎙 Meu estilo. A IA lê mensagens que você escolher e descreve como você escreve. Você corrige o que não bater, e ela passa a usar isso na Versão para compartilhar e no Começar com IA. As correções que você faz nas versões geradas também ensinam. Fica na sua conta, só para você.", "Os intertítulos agora saem em destaque no WhatsApp e no link de leitura.", "Duplicar, copiar ou traduzir uma página não leva mais os links da original junto."]}, {"v": "3.12.125", "d": "31/12/2026", "items": ["O ＋ flutuante aparece sempre que o cursor está no texto. Antes ele sumia nas páginas curtas e perto do fim, quando a barra “Adicionar” estava na tela, e aí não dava para dividir o texto no cursor e colocar um versículo no meio."]}, {"v": "3.12.124", "d": "31/12/2026", "items": ["O 🔍 Estudo usa a versão do seu versículo. Antes ele mostrava sempre a versão padrão da Bíblia. Agora abre na versão escolhida no bloco ou no painel da Bíblia, e dá para trocar ali mesmo, no alto do Estudo.", "No celular, as janelas não passam mais da borda da tela."]}, {"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}, {"v": "3.12.117", "d": "30/12/2026", "items": ["Escolha o caderno no Painel. Os cadernos aparecem logo abaixo da busca: toque em um e o ＋ Página cria nele. Ficam à vista os 8 mais usados, e “Ver os cadernos” mostra todos, separados por tipo.", "O ＋ Página muda com o caderno. Ministrações, anotações, músicas e livro têm cada um as suas opções. No alto do menu dá para trocar o caderno e a seção.", "O ＋ de cada dia também mostra para onde a página vai, e não planeja mais dentro de um livro."]}, {"v": "3.12.116", "d": "29/12/2026", "items": ["⇅ Organizar o Painel. Um botão no alto encolhe os painéis para você arrastar cada um para a ordem que quiser, com mouse, dedo ou caneta. Também dá para usar as setas ↑ ↓.", "A ordem vale em todos os seus aparelhos, e dá para voltar à original."]}, {"v": "3.12.115", "d": "29/12/2026", "items": ["Contas novas começam no Painel. Quem já usa o app continua com a tela de abertura que tem hoje, também ao entrar num aparelho novo. Para mudar, use “Ao abrir o app, ir para”, no alto do Painel."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1681,7 +1696,7 @@ const UI = {
     if (actions.length) box.append(el('div', { class: 'modal-foot' }, actions.map(a => el('button', { class: a.primary ? 'btn primary' : (a.danger ? 'btn danger' : 'btn'), text: a.label, onclick: async () => { const r = await a.onClick?.(); if (r !== false) close(); } }))));
     back.addEventListener('pointerdown', e => { if (e.target === back) close(); });
     back.append(box); document.body.append(back);
-    setTimeout(() => { const f = box.querySelector('input,textarea,select:not([data-nofocus])'); f && f.focus(); }, 30);
+    setTimeout(() => { const f = box.querySelector('input:not([data-nofocus]),textarea:not([data-nofocus]),select:not([data-nofocus])'); f && f.focus(); }, 30);
     return { close, box, body: b };
   },
   ask(title, value = '', label = '') {
@@ -2944,7 +2959,7 @@ const App = {
       if (!copy && !Shared.isAuthor(s) && !Shared.isNbOwner(s)) { UI.toast(`“${s.title}” é de outra pessoa — use Copiar.`); continue; }
       if (copy) {
         const c = structuredClone(s); c.id = uid(); c.sec = secId; c.created = Date.now(); Deck.reId(c); c.level = 0; delete c.collapsed; if (c.order != null) c.order = s.order + 0.5;
-        delete c.preached; delete c.reviews; delete c.source; delete c.welcome;
+        delete c.preached; delete c.reviews; delete c.source; delete c.welcome; delete c.shares;
         if (secId === s.sec) c.title += ' (cópia)';
         this.sermons.set(c.id, c); this.touch(c); last = c;
       } else if (s.sec !== secId) { s.sec = secId; s.level = 0; const l = this.sectionSermons(secId); if (l.some(x => x.order != null && x !== s)) s.order = 1e6 + Date.now() % 1e6; this.touch(s, true); last = s; }
@@ -3011,7 +3026,7 @@ const App = {
     this.renderNav(); const n = this.sectionSermons(this.meta.currentSec)[0]; n ? this.open(n.id, false, true) : this.renderEditor();
   },
   duplicateSermon() {
-    const s = structuredClone(this.cur); s.id = uid(); s.title += ' (cópia)'; s.created = Date.now(); Deck.reId(s);
+    const s = structuredClone(this.cur); s.id = uid(); s.title += ' (cópia)'; s.created = Date.now(); delete s.shares; Deck.reId(s);
     this.sermons.set(s.id, s); this.touch(s); this.flush(); this.renderNav(); this.open(s.id);
   },
 
@@ -6092,7 +6107,7 @@ const Cloud = {
   /* Cadernos/seções/tipos: une por id; o mais recente vence nos itens em comum; exclusões viajam como lista */
   metaPayload() {
     const m = App.meta;
-    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, startPage: m.startPage, dashOrder: m.dashOrder, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
+    return { notebooks: m.notebooks.filter(n => !n.foreign), sections: m.sections.filter(x => !x.foreign), customTypes: m.customTypes || [], deleted: m.deleted || {}, theme: m.theme, dateFmt: m.dateFmt, driveFreq: m.driveFreq, readerTheme: m.readerTheme, readerSerif: !!m.readerSerif, dict: m.dict || [], keys: m.keys, startPage: m.startPage, dashOrder: m.dashOrder, groupNames: m.groupNames || {}, tourDone: m.tourDone || 0, voice: m.voice, follow: { on: !!m.follow, onT: m.followT || 0, last: m.follow ? (m.lastOpen || {}) : undefined }, ai: (typeof AI !== 'undefined' && AI.cloudPayload()) || undefined };
   },
   async syncMeta() {
     const r = await this.rest('/rest/v1/user_meta?select=data,updated_at,server_updated');
@@ -6124,7 +6139,7 @@ const Cloud = {
       m.customTypes = merge(m.customTypes || [], rd.customTypes, 'customTypes');
       if (remote.updated_at > m.metaUpdated) { if (rd.theme) m.theme = rd.theme; if (rd.dateFmt) m.dateFmt = rd.dateFmt; if (rd.startPage) m.startPage = rd.startPage; if (rd.dashOrder) m.dashOrder = rd.dashOrder; if (rd.driveFreq) m.driveFreq = rd.driveFreq; if (rd.readerTheme) m.readerTheme = rd.readerTheme; if (rd.readerSerif != null) m.readerSerif = rd.readerSerif; }
       try { AI.fromCloud(rd.ai); } catch (e) { }
-      Keys.fromCloud(rd.keys);
+      Keys.fromCloud(rd.keys); Style.fromCloud(rd.voice);
       if (rd.groupNames && remote.updated_at > m.metaUpdated) m.groupNames = rd.groupNames;
       if (rd.tourDone && !m.tourDone) m.tourDone = rd.tourDone;
       if (rd.follow) { // continuar de onde parei em outro aparelho
@@ -6352,6 +6367,7 @@ const CloudUI = {
         el('button', { class: 'btn sm', text: '⟳ Atualizar agora', title: 'Baixa a versão mais nova do app (seus textos não são afetados)', onclick: () => Updater.now() })),
       el('div', { class: 'row-btns' }, btn,
         el('button', { class: 'btn', text: '✦ IA e Voz', title: 'Configurar chaves do Claude, Gemini e ditado por voz (Whisper)', onclick: () => AI.settings() }),
+        el('button', { class: 'btn', text: '🎙 Meu estilo', title: 'Ensinar a IA a escrever do seu jeito', onclick: () => Style.open() }),
         el('button', { class: 'btn', text: 'Sair desta conta', onclick: async () => { Cloud.listeners.delete(paint); App.flush(); await Cloud.signOut(); location.reload(); } }),
         el('button', { class: 'btn danger', text: 'Sair e apagar deste aparelho', title: 'Para computador emprestado ou da igreja', onclick: () => Gate.wipe() })),
       el('p', { class: 'muted small', text: 'A sincronização é automática: alguns segundos depois de cada alteração, ao abrir o app e a cada minuto e meio. As Bíblias baixadas ficam em cada aparelho; ministrações, livros, cadernos, imagens e chaves sincronizam.' }));
@@ -8093,10 +8109,11 @@ const Share = {
       if (b.type === 'ink' || b.type === 'image') continue;
       if (b.type === 'mind' && b.mind) { const lines = [`🧠 *${b.mind.t}*`]; const w = (k, d) => k.forEach(x => { lines.push('   '.repeat(d) + (d ? '◦ ' : '• ') + x.t); w(x.k || [], d + 1); }); w(b.mind.k || [], 0); out.push(mk + lines.join('\n')); continue; }
       if (!t) continue;
+      if (b.type === 'subhead') { out.push(`\n${mk}*${htmlToText(b.html)}*`); continue; }
       if (isCallout(b.type)) { out.push(`${mk}*${(BLOCK_TYPES[b.type]?.label || '').toUpperCase()}:* ${t}`); continue; }
       out.push(mk + t);
     }
-    return out.join('\n').replace(/\n{3,}/g, '\n\n');
+    return out.join(s.gap ? '\n\n' : '\n').replace(/\n{3,}/g, '\n\n');
   },
   /* HTML limpo (para colar formatado no Word, e-mail, Google Docs) e para o link de leitura */
   html(s, { inkAsImage = true } = {}) {
@@ -8108,6 +8125,7 @@ const Share = {
     for (const b of s.blocks) {
       if (b.type !== 'image' && b.type !== 'ink' && b.type !== 'mind' && !htmlToText(b.html) && !/<img/i.test(b.html || '') && !b.ref) continue;
       if (b.type === 'point') box.append(Marks.tag(el('h2', { text: `${++n}. ${htmlToText(b.html)}` }), b, true));
+      else if (b.type === 'subhead') box.append(Marks.tag(el('h3', { text: htmlToText(b.html) }), b, true));
       else if (b.type === 'verse') box.append(Marks.tag(el('blockquote', { class: 'verse' }, el('div', { class: 'ref', text: (b.ref || '') + (b.version ? ' · ' + (Bible.info(b.version)?.short || '') : b.verLabel ? ' · ' + b.verLabel : '') }), el('div', { html: sanitizeHTML(b.html || '') })), b, true));
       else if (isCallout(b.type)) box.append(Marks.tag(el('div', { class: 'call', 'data-c': blockColor(b.type) }, el('small', { text: BLOCK_TYPES[b.type]?.label || '' }), el('div', { html: sanitizeHTML(b.html || '') })), b, true));
       else if (b.type === 'image' && b.src) box.append(Marks.tag(el('figure', { style: ImgSize.fig(b) }, el('img', { src: b.src, alt: '', style: ImgSize.style(b) }), b.html ? el('figcaption', { text: htmlToText(b.html) }) : null), b, true));
@@ -8128,15 +8146,16 @@ const Share = {
   /* ---------- Link de leitura (Supabase: tabela shares + função get_share) ---------- */
   viewerURL(id) { return location.origin + location.pathname.replace(/[^/]*$/, '') + 'ler.html?id=' + id; },
   token() { const a = crypto.getRandomValues(new Uint8Array(16)); return b64url(a.buffer).slice(0, 22); },
-  async publish(s, { id, allowCopy, days, live = true, expires: keepExp }) {
+  /* ver: link da ✦ versão para compartilhar (ShareVer). Nunca fica “ao vivo”: só muda quando o pastor toca em atualizar */
+  async publish(s, { id, allowCopy, days, live = true, expires: keepExp, ver }) {
     if (!Cloud.configured() || !Cloud.session) throw new Error('Entre na sua conta (☁) para criar links.');
-    id ||= this.token();
+    const prev = (s.shares || []).find(x => x.id === id); ver ||= prev?.ver; if (ver) live = false;
+    const doc = ver ? ShareVer.doc(s, ver) : s; id ||= this.token();
     const expires = keepExp !== undefined ? keepExp : days ? new Date(Date.now() + days * 86400000).toISOString() : null;
-    const data = { title: s.title, date: s.date, passage: s.passage, html: this.html(s), author: Cloud.session.user?.email ? '' : '' };
+    const data = { title: doc.title, date: doc.date, passage: doc.passage, html: this.html(doc), author: Cloud.session.user?.email ? '' : '' };
     const body = { id, user_id: Cloud.uid(), sermon_id: s.id, data, allow_copy: !!allowCopy, revoked: false, expires_at: expires, updated_at: new Date().toISOString() };
     await Cloud.rest('/rest/v1/shares?on_conflict=id', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(body) });
-    const prev = (s.shares || []).find(x => x.id === id);
-    const rec = { id, at: prev?.at || Date.now(), upd: Date.now(), allowCopy: !!allowCopy, expires, live: !!live };
+    const rec = { id, at: prev?.at || Date.now(), upd: Date.now(), allowCopy: !!allowCopy, expires, live: !!live, ...(ver ? { ver } : {}) };
     s.shares = (s.shares || []).filter(x => x.id !== id); s.shares.unshift(rec); this._quiet = true; App.touch(s); this._quiet = false;
     return id;
   },
@@ -8163,7 +8182,8 @@ const Share = {
     const body = el('div', { class: 'imp' }); const m = UI.modal({ title: 'Compartilhar: ' + s.title, body, wide: true });
     const draw = () => {
       body.innerHTML = '';
-      body.append(el('div', { class: 'imp-card' }, el('h4', { text: 'Copiar o texto' }),
+      if (ShareVer.fits(s)) body.append(ShareVer.card(s, draw));
+      body.append(el('div', { class: 'imp-card' }, el('h4', { text: ShareVer.fits(s) ? 'Copiar o texto como está' : 'Copiar o texto' }),
         el('p', { class: 'muted small', text: 'Com a formatação do WhatsApp (*negrito*, _itálico_, versículos como citação). Desenhos e imagens ficam de fora.' }),
         el('div', { class: 'row-btns', style: { flexWrap: 'wrap' } },
           el('button', { class: 'btn primary', text: '📋 Copiar para WhatsApp', onclick: () => this.copyText(this.whatsapp(s)) }),
@@ -8180,12 +8200,12 @@ const Share = {
         const url = this.viewerURL(sh.id);
         const live = this.isLive(sh);
         out.append(el('div', { class: 'sh-row' },
-          el('div', { class: 'sh-url' }, el('code', { text: url }), el('div', { class: 'muted small', text: `${live ? '🔴 Ao vivo' : '📌 Fixo'} · criado ${new Date(sh.at).toLocaleString(DL())}${sh.upd ? ' · atualizado ' + new Date(sh.upd).toLocaleString(DL(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''} · ${sh.allowCopy ? 'cópia permitida' : 'cópia bloqueada'}${sh.expires ? ' · expira ' + new Date(sh.expires).toLocaleDateString(DL()) : ''}` })),
+          el('div', { class: 'sh-url' }, el('code', { text: url }), el('div', { class: 'muted small', text: `${sh.ver ? '✦ ' + (ShareVer.FMT[sh.ver]?.label || 'Versão') : live ? '🔴 Ao vivo' : '📌 Fixo'} · criado ${new Date(sh.at).toLocaleString(DL())}${sh.upd ? ' · atualizado ' + new Date(sh.upd).toLocaleString(DL(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''} · ${sh.allowCopy ? 'cópia permitida' : 'cópia bloqueada'}${sh.expires ? ' · expira ' + new Date(sh.expires).toLocaleDateString(DL()) : ''}` })),
           el('div', { class: 'row-btns', style: { flexWrap: 'wrap' } },
             el('button', { class: 'btn sm', text: 'Copiar link', onclick: () => this.copyLink(sh.id) }),
-            el('a', { class: 'btn sm', href: 'https://wa.me/?text=' + encodeURIComponent(`${s.title}\n${url}`), target: '_blank', rel: 'noopener', text: 'Enviar no WhatsApp' }),
+            el('a', { class: 'btn sm', href: 'https://wa.me/?text=' + encodeURIComponent(`${(sh.ver && ShareVer.get(s, sh.ver)?.title) || s.title}\n${url}`), target: '_blank', rel: 'noopener', text: 'Enviar no WhatsApp' }),
             el('a', { class: 'btn sm', href: url, target: '_blank', rel: 'noopener', text: 'Abrir' }),
-            el('button', { class: 'btn sm', text: live ? '📌 Congelar' : '🔴 Deixar ao vivo', title: live ? 'Parar de atualizar: o link fica com o conteúdo de agora' : 'Voltar a acompanhar as alterações', onclick: async () => { try { await this.publish(s, { id: sh.id, allowCopy: sh.allowCopy, expires: sh.expires || null, live: !live }); UI.toast(live ? 'Link congelado no conteúdo atual' : 'Link ao vivo de novo'); draw(); } catch (er) { UI.toast(er.message); } } }),
+            sh.ver ? null : el('button', { class: 'btn sm', text: live ? '📌 Congelar' : '🔴 Deixar ao vivo', title: live ? 'Parar de atualizar: o link fica com o conteúdo de agora' : 'Voltar a acompanhar as alterações', onclick: async () => { try { await this.publish(s, { id: sh.id, allowCopy: sh.allowCopy, expires: sh.expires || null, live: !live }); UI.toast(live ? 'Link congelado no conteúdo atual' : 'Link ao vivo de novo'); draw(); } catch (er) { UI.toast(er.message); } } }),
             el('button', { class: 'btn sm', text: '↻ Atualizar agora', title: 'Publicar o conteúdo atual no mesmo link', onclick: async () => { try { await this.publish(s, { id: sh.id, allowCopy: sh.allowCopy, live, days: sh.expires ? Math.max(1, Math.round((new Date(sh.expires) - Date.now()) / 86400000)) : 0 }); UI.toast('Link atualizado com o conteúdo atual'); draw(); } catch (er) { UI.toast(er.message); } } }),
             el('button', { class: 'btn sm danger-text', text: 'Revogar', onclick: async () => { if (!await UI.confirm('Revogar link', 'Quem tiver o link não vai mais conseguir abrir. Continuar?', 'Revogar')) return; try { await this.revoke(s, sh.id); UI.toast('Link revogado'); draw(); } catch (er) { UI.toast(er.message); } } }))));
       }
@@ -8194,6 +8214,230 @@ const Share = {
     draw();
   },
   async copyLink(id) { const url = this.viewerURL(id); try { await navigator.clipboard.writeText(url); UI.toast('Link copiado!'); } catch (e) { UI.toast(url); } }
+};
+
+/* ===== ✦ Versão para compartilhar =====
+   A ministração é escrita para FALAR; aqui a IA reescreve para quem vai LER, num texto separado
+   (s.shareVers[formato]). A página original não muda. Os versículos são copiados da página, nunca reescritos pela IA,
+   e nada vai para um link público sem o pastor tocar em Criar/Atualizar link. */
+const ShareVer = {
+  FMT: {
+    ler: { ic: '📄', label: 'Texto para ler', hint: 'A mensagem inteira em forma de artigo, para quem quer reler ou não esteve no culto.', ask: 'um TEXTO PARA LER, em forma de artigo, com 700 a 1500 palavras (menos, se a mensagem for curta). Traga TODOS os pontos principais e use os versículos de cada um, com um intertítulo por ponto. Parágrafos de 2 a 4 frases.' },
+    devocional: { ic: '🌅', label: 'Devocional', hint: 'Leitura de 2 a 3 minutos: uma ideia, aplicação e oração.', ask: 'um DEVOCIONAL de 300 a 500 palavras. Escolha só a ideia central e 1 ou 2 versículos; termine com uma aplicação prática e uma oração curta. No máximo 2 intertítulos.' },
+    zap: { ic: '💬', label: 'Mensagem curta', hint: 'Para o grupo de WhatsApp: lida em menos de 1 minuto.', ask: 'uma MENSAGEM CURTA de WhatsApp, de 80 a 150 palavras. Uma ideia só, no máximo 1 versículo, sem intertítulos, parágrafos de 1 ou 2 frases, terminando com uma frase que fique na memória.' },
+  },
+  fits(s) { return !Book.is(s) && !Notes.simple(s) && s.kind !== 'serie'; },
+  now(s) { return App.sermons.get(s.id) || s; },   // a sincronização pode ter trocado o objeto da página
+  get(s, f) { return this.now(s).shareVers?.[f] || null; },
+  /* a versão no formato que o Share já sabe copiar e publicar */
+  doc(s, f) { const v = this.get(s, f); if (!v) throw new Error('Esta versão não existe mais. Gere de novo em ✦ Versão para compartilhar.'); return { id: s.id, title: v.title, passage: s.passage, date: '', gap: true, blocks: v.blocks.map(b => b.type === 'quote' ? { ...b, type: 'text', html: `<b>${b.html}</b>` } : b) }; },
+  links(s, f) { return (this.now(s).shares || []).filter(x => x.ver === f); },
+  stale(s, f) { const v = this.get(s, f); return !!v && v.h !== this.hash(this.source(this.now(s)).text); },
+  hash(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; },
+  source(s) {
+    const L = [`# ${s.title}`], verses = []; if (s.passage) L.push('Texto-base: ' + s.passage); let n = 0;
+    for (const b of s.blocks) {
+      const t = htmlToText(b.html || '').trim();
+      if (b.type === 'ink' || b.type === 'image') continue;
+      if (b.type === 'verse') { if (t || b.ref) { verses.push(b); L.push(`[V${verses.length}] ${b.ref || ''} ${t}`); } continue; }
+      if (!t) continue;
+      L.push(b.type === 'point' ? `\n## Ponto ${++n}: ${t}` : b.type === 'text' ? t : `[${BLOCK_TYPES[b.type]?.label || 'Bloco'}] ${t}`);
+    }
+    return { text: L.join('\n'), verses };
+  },
+  sys(f) {
+    return `Você é o editor de um pastor evangélico brasileiro. Ele escreve a ministração para PREGAR; transforme-a em ${this.FMT[f].ask}
+O leitor está sozinho, com o celular na mão, e não ouviu a mensagem.
+- Mude o tom de fala para o de leitura: tire chamadas ao público ("repita comigo", "olhe para o irmão ao lado"), marcações de palco, lembretes do pastor para si mesmo, avisos do culto e repetições que só funcionam na voz. Complete as frases que estão só em tópicos.
+- Mantenha a voz dele: as ideias, as expressões próprias, as histórias e a primeira pessoa. Não invente história, dado, citação, doutrina ou versículo. Se um tópico for curto demais para entender, deixe-o de fora e diga isso em "avisos".
+- Não copie nem reescreva o texto dos versículos. Para colocar um, use um bloco {"type":"verse","v":número} com o número do marcador [V1], [V2]… No meio de um parágrafo, cite só a referência.
+- Tire nomes e detalhes que identifiquem pessoas da igreja (doença, pecado, crise, aconselhamento) e conte isso em "avisos".
+- Em "avisos", liste também o que o pastor deve conferir antes de tornar público. Frases curtas; lista vazia se não houver nada.
+- Escreva no idioma da ministração. Texto puro; **negrito** só em poucas frases importantes.
+Responda SOMENTE com JSON válido, nesta ordem:
+{"title":"","blocks":[{"type":"text|sub|quote|verse","text":"","v":0}],"avisos":[""],"fim":true}
+"sub" é intertítulo; "quote" é uma frase de destaque do próprio pastor; cada parágrafo é um bloco "text".`;
+  },
+  toBlocks(list, verses) {
+    const html = t => esc(String(t).trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n+/g, '<br>'), used = new Set(), out = [];
+    for (const b of list || []) {
+      if (b?.type === 'verse') { const i = parseInt(String(b.v).replace(/\D/g, ''), 10), o = verses[i - 1]; if (!o || used.has(i)) continue; used.add(i); out.push({ id: uid(), type: 'verse', ref: o.ref, version: o.version, verLabel: o.verLabel, html: o.html || '' }); continue; }
+      if (!b?.text || !String(b.text).trim()) continue;
+      out.push({ id: uid(), type: { sub: 'subhead', quote: 'quote' }[b.type] || 'text', html: html(b.text), o: htmlToText(html(b.text)) });   // o: como a IA escreveu (Style aprende com a correção)
+    }
+    return { blocks: out, left: verses.filter((_, i) => !used.has(i + 1)).map(v => v.ref).filter(Boolean) };
+  },
+  async generate(s, f, note) {
+    const prov = Translate.provider(), src = this.source(this.now(s));
+    const user = src.text + (note ? `\n\n---\nPEDIDO DO PASTOR PARA ESTA VERSÃO: ${note}` : '') + '\n\nDevolva o JSON.';
+    const r = AI.parseJSON(await AI.ask(prov, this.sys(f) + Style.prompt(), user, { maxTokens: 12000 }));
+    const { blocks, left } = this.toBlocks(r.blocks, src.verses);
+    if (!blocks.some(b => b.type === 'text')) throw new Error('a IA não devolveu um texto. Tente de novo.');
+    const warn = (Array.isArray(r.avisos) ? r.avisos : []).filter(x => typeof x === 'string' && x.trim());
+    if (r.fim !== true) warn.unshift('A resposta da IA pode ter sido cortada: confira se o final está completo.');
+    if (f === 'ler' && left.length) warn.push('Versículos que ficaram de fora: ' + left.join(', ') + '.');
+    const v = { title: String(r.title || s.title).trim(), blocks, warn, note: note || '', h: this.hash(src.text), at: Date.now() };
+    const t = this.now(s); (t.shareVers ||= {})[f] = v; App.touch(t, true);
+    return v;
+  },
+  changed(s, f) { const v = this.get(s, f); if (!v) return; v.at = Date.now(); App.touch(this.now(s), true); },
+
+  /* ---------- cartão dentro de ↗ Enviar ---------- */
+  card(s, redraw) {
+    const note = el('input', { class: 'inp', 'data-nofocus': true, placeholder: 'Pedido opcional: “mais acolhedor”…', 'aria-label': 'Pedido para a IA (opcional)' });
+    return el('div', { class: 'imp-card hl sv-card' }, el('h4', { text: '✦ Versão para compartilhar' }),
+      el('p', { class: 'muted small', text: 'A IA passa a mensagem do tom de pregação para o de leitura. Você revisa antes de enviar, e a sua página não muda.' }),
+      AI.has() ? note : el('p', { class: 'po-warn' }, 'Para gerar é preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => AI.settings(redraw) })),
+      AI.has() ? Style.line(redraw) : null,
+      el('div', { class: 'sv-fmts' }, ...Object.entries(this.FMT).map(([f, F]) => {
+        const has = this.get(s, f);
+        return el('button', { class: 'sv-fmt' + (has ? ' on' : ''), 'data-f': f, disabled: !has && !AI.has(), onclick: () => this.open(s, f, { note: note.value.trim(), onClose: redraw }) },
+          el('b', { text: F.ic + ' ' + F.label }), el('span', { class: 'muted small', text: F.hint }), el('span', { class: 'sv-go small', text: has ? '✓ Pronta: abrir' : '✦ Gerar' }));
+      })));
+  },
+
+  /* ---------- revisar, copiar e publicar ---------- */
+  open(s, f, { note = '', onClose } = {}) {
+    const F = this.FMT[f], body = el('div', { class: 'sv' }); let closed = false, busy = false;
+    const m = UI.modal({ title: `${F.ic} ${F.label}`, body, wide: true, onClose: () => { closed = true; onClose && onClose(); } });
+    const run = async () => {
+      if (busy) return; busy = true;
+      body.innerHTML = ''; body.append(el('div', { class: 'spa-load' }, el('span', { class: 'spa-spin' }), el('span', { text: `Reescrevendo para leitura com ${Translate.provider() === 'claude' ? 'Claude' : 'Gemini'}…` })));
+      try { await this.generate(s, f, note); if (closed) UI.toast(`${F.label} pronta em ↗ Enviar`); }
+      catch (e) {
+        busy = false; if (closed) return UI.toast('Não consegui gerar: ' + e.message);
+        body.innerHTML = ''; body.append(el('p', { class: 'po-warn', text: '⚠ Não consegui gerar: ' + e.message }), el('div', { class: 'row-btns' }, el('button', { class: 'btn primary', text: '↻ Tentar de novo', onclick: run }), this.get(s, f) ? el('button', { class: 'btn', text: 'Voltar à versão anterior', onclick: draw }) : null)); return;
+      }
+      busy = false; if (!closed) draw();
+    };
+    const draw = () => {
+      const v = this.get(s, f); if (!v) return run();
+      body.innerHTML = '';
+      if (this.stale(s, f)) body.append(el('p', { class: 'po-warn', text: 'A ministração mudou depois que esta versão foi gerada. Gere de novo se quiser incluir as mudanças.' }));
+      if (!Shared.canEdit(this.now(s))) body.append(el('p', { class: 'po-warn', text: 'Esta página é só de leitura para você: a versão não fica guardada. Copie antes de sair.' }));
+      if (v.warn?.length) body.append(el('div', { class: 'po-warn sv-warn' }, el('b', { text: 'Confira antes de compartilhar' }), el('ul', {}, ...v.warn.map(t => el('li', { text: t }))), el('button', { class: 'btn link sm', text: 'Já conferi', onclick: e => { const x = this.get(s, f); if (x) { x.warn = []; App.touch(this.now(s), true); } e.target.closest('.sv-warn').remove(); } })));
+      const edited = () => { this.changed(s, f); linkBar(); };
+      const list = el('div', { class: 'sv-doc' }, el('input', { class: 'sv-title', 'data-nofocus': true, value: v.title, 'aria-label': 'Título', oninput: e => { const x = this.get(s, f); if (x) { x.title = e.target.value; edited(); } } }));
+      for (const b of v.blocks) {
+        const txt = el('div', { class: 'sv-txt', html: sanitizeHTML(b.html || '') });
+        if (b.type !== 'verse') {
+          txt.contentEditable = 'true'; txt.spellcheck = true;
+          txt.oninput = () => { const x = this.get(s, f)?.blocks.find(y => y.id === b.id); if (x) { x.html = sanitizeHTML(txt.innerHTML); edited(); } };
+          txt.onpaste = e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); };
+        }
+        const row = el('div', { class: 'sv-b sv-' + b.type }, el('div', { class: 'sv-in' }, b.type === 'verse' ? el('div', { class: 'sv-ref', text: '📖 ' + (b.ref || '') }) : null, txt),
+          el('button', { class: 'icon-btn', title: 'Tirar este trecho', 'aria-label': 'Tirar este trecho', text: '✕', onclick: () => { const x = this.get(s, f); if (!x) return; const i = x.blocks.findIndex(y => y.id === b.id); if (i < 0) return; const [gone] = x.blocks.splice(i, 1); edited(); row.remove(); UI.toast('Trecho removido', { label: 'Desfazer', fn: () => { const z = this.get(s, f); if (!z) return; z.blocks.splice(Math.min(i, z.blocks.length), 0, gone); this.changed(s, f); if (!closed) draw(); } }); } }));
+        list.append(row);
+      }
+      const bar = el('div', { class: 'sv-link' });
+      const allow = el('input', { type: 'checkbox', checked: true });
+      const linkBar = () => {
+        const L = this.links(s, f)[0], old = L && this.get(s, f)?.at > (L.upd || L.at); bar.innerHTML = '';
+        const pub = async (e, o, msg) => { e.target.disabled = true; try { const id = await Share.publish(this.now(s), { ver: f, ...o }); await Share.copyLink(id); if (msg) UI.toast(msg); linkBar(); } catch (er) { UI.toast(er.message); e.target.disabled = false; } };
+        if (!L) bar.append(...[el('button', { class: 'btn', text: '🔗 Criar link de leitura', disabled: !Cloud.session, onclick: e => pub(e, { allowCopy: allow.checked }) }), el('label', { class: 'on-check small' }, allow, ' Permitir copiar o texto'), Cloud.session ? null : el('span', { class: 'muted small', text: 'Entre na sua conta (☁) para criar links.' })].filter(Boolean));
+        else bar.append(...[el('button', { class: 'btn', text: '🔗 Copiar link', onclick: () => Share.copyLink(L.id) }), old ? el('button', { class: 'btn primary', text: '↻ Atualizar link', onclick: e => pub(e, { id: L.id, allowCopy: L.allowCopy, expires: L.expires || null }, 'Link atualizado e copiado') }) : null, el('span', { class: 'muted small', text: old ? 'Quem abrir o link ainda vê o texto anterior.' : 'O link está com este texto.' })].filter(Boolean));
+      };
+      linkBar();
+      body.append(el('p', { class: 'muted small', text: 'Toque no texto para ajustar. Tudo fica salvo junto com a ministração.' }), list,
+        el('div', { class: 'sv-foot' },
+          el('div', { class: 'row-btns' },
+            el('button', { class: 'btn primary', text: '📋 Copiar para WhatsApp', onclick: () => Share.copyText(Share.whatsapp(this.doc(s, f))) }),
+            el('button', { class: 'btn', text: 'Copiar formatado (Word/e-mail)', onclick: () => Share.copyRich(this.doc(s, f)) }),
+            el('button', { class: 'btn', text: '↻ Gerar de novo', disabled: !AI.has(), onclick: async () => { const t = await UI.ask('Gerar de novo: o que mudar?', this.get(s, f)?.note || '', 'Ex.: mais curto, mais acolhedor (pode deixar vazio)'); if (t === null) return; if (!await UI.confirm('Gerar de novo', 'O texto atual desta versão, com os seus ajustes, será substituído. Um link já criado continua com o texto anterior até você atualizar.', 'Gerar')) return; note = t; run(); } })),
+          bar));
+    };
+    this.get(s, f) ? draw() : run();
+  },
+};
+
+/* ===== 🎙 Meu estilo =====
+   A IA lê mensagens escolhidas pelo pastor e descreve COMO ele escreve. O perfil é texto comum: ele lê, corrige e manda.
+   Vai junto nos pedidos que escrevem em nome dele (✦ Versão para compartilhar e ✦ Começar com IA).
+   As correções que ele faz nas versões geradas entram sozinhas como exemplo (bloco.o = o que a IA tinha escrito). */
+const Style = {
+  MAX: 12, MIN: 3,
+  get() { return App.meta.voice || {}; },
+  on() { const v = this.get(); return !!(v.text && v.use !== false); },
+  save(v) { App.meta.voice = { ...v, at: Date.now() }; App.saveMeta(); },
+  fromCloud(r) { if (r?.at && r.at > (this.get().at || 0)) App.meta.voice = r; },
+  /* só o que ele escreveu: sem versículos, desenhos e imagens */
+  text(s) { return (s.blocks || []).filter(b => !['verse', 'ink', 'image', 'mind', 'song'].includes(b.type)).map(b => htmlToText(b.html || '').trim()).filter(Boolean).join('\n'); },
+  byAI: s => !!(s.fromAI || s.aiDraft),   // conector (Claude/Gemini) ou ✦ Começar com IA
+  words: t => (t.match(/\S+/g) || []).length,
+  pages() {
+    return [...App.sermons.values()].filter(s => Shared.isAuthor(s) && !s.lang && !s.welcome && !Notes.simple(s) && s.kind !== 'serie')
+      .map(s => ({ s, n: this.words(this.text(s)) })).filter(x => x.n >= 150).sort((a, b) => App.editedAt(b.s) - App.editedAt(a.s));
+  },
+  fresh() { const at = this.get().learned || 0; return at ? this.pages().filter(x => !this.byAI(x.s) && (x.s.created || 0) > at).length : 0; },
+  fixes() {
+    const out = [];
+    for (const s of App.sermons.values()) { if (!Shared.isAuthor(s)) continue;
+      for (const v of Object.values(s.shareVers || {})) for (const b of v?.blocks || []) { if (!b.o) continue; const t = htmlToText(b.html || '').trim(); if (t && t !== b.o) out.push({ at: v.at || 0, a: b.o.slice(0, 400), b: t.slice(0, 400) }); } }
+    return out.sort((x, y) => y.at - x.at).slice(0, 10);
+  },
+  /* trecho que entra no pedido à IA */
+  prompt() {
+    if (!this.on()) return ''; const v = this.get(), fx = this.fixes();
+    return `\n\n=== ESTILO DESTE PASTOR ===
+Escreva como ele escreveria. O estilo define COMO dizer; o conteúdo vem só da mensagem pedida. Não copie dos exemplos histórias, fatos nem frases inteiras, e não exagere nos bordões: uma expressão dele por texto já basta.
+${v.text}${v.ex?.length ? '\n\nTRECHOS REAIS DELE (ritmo e vocabulário):\n' + v.ex.map(t => '- ' + t).join('\n') : ''}${fx.length ? '\n\nCORREÇÕES QUE ELE FEZ EM TEXTOS DA IA (aprenda a preferência de linguagem; ignore correções de conteúdo):\n' + fx.map(f => `- A IA escreveu: ${f.a}\n  Ele mudou para: ${f.b}`).join('\n') : ''}
+=== FIM DO ESTILO ===`;
+  },
+  SYS: `Você é especialista em estilo de escrita. Leia as mensagens de um pastor e descreva COMO ele escreve, para que outra pessoa consiga escrever no lugar dele sem ninguém estranhar.
+- Registre só o que se repete em pelo menos duas mensagens. Seja específico e concreto: "abre com uma pergunta direta ao ouvinte" serve; "linguagem envolvente" não serve.
+- Descreva o que existe, sem elogiar e sem corrigir. Não comente doutrina nem a vida pessoal dele.
+- Muitas mensagens são esboços em tópicos: não confunda a forma de esboço com o estilo.
+- "trechos": de 5 a 8 frases ou parágrafos curtos (até 300 caracteres) copiados EXATAMENTE como estão, que mostrem bem a voz dele. Nada que identifique outras pessoas, e nenhum versículo.
+- Se as mensagens parecerem escritas por pessoas diferentes ou por IA, diga em "aviso"; senão, deixe vazio.
+Responda SOMENTE com JSON válido, nesta ordem:
+{"tom":"","abertura":"","frases":"tamanho, ritmo, perguntas, repetição","expressoes":"palavras e expressões próprias, separadas por vírgula","historias":"","aplicacao":"","fecho":"","evita":"o que ele não faz","trechos":[""],"aviso":"","fim":true}`,
+  LBL: { tom: 'Tom', abertura: 'Como abre', frases: 'Frases', expressoes: 'Expressões próprias', historias: 'Histórias e ilustrações', aplicacao: 'Como aplica', fecho: 'Como termina', evita: 'O que não faz' },
+  async learn(list) {
+    const src = list.map(s => `### ${s.title}\n${this.text(s).slice(0, 7000)}`).join('\n\n');
+    const r = AI.parseJSON(await AI.ask(Translate.provider(), this.SYS, src + '\n\nDevolva o JSON.', { maxTokens: 6000 }));
+    const text = Object.entries(this.LBL).filter(([k]) => r[k] && String(r[k]).trim()).map(([k, l]) => `${l}: ${Array.isArray(r[k]) ? r[k].join(', ') : String(r[k]).trim()}`).join('\n');
+    if (!text) throw new Error('a IA não devolveu o perfil. Tente de novo.');
+    const nz = t => stripAccents(String(t).toLowerCase()).replace(/[^a-z0-9]+/g, ' ').trim(), all = nz(src);
+    const ex = (Array.isArray(r.trechos) ? r.trechos : []).filter(t => typeof t === 'string' && nz(t).length > 15 && all.includes(nz(t))).slice(0, 8);   // só fica o que está mesmo nas mensagens dele
+    return { text, ex, use: true, n: list.length, learned: Date.now(), warn: String(r.aviso || '').trim() };
+  },
+  /* linha curta para as janelas que usam o estilo */
+  line(after) {
+    const on = this.on(), n = on ? this.fresh() : 0;
+    return el('p', { class: 'small st-line' }, on ? `🎙 Escrevendo no seu estilo${n >= 5 ? ` (${n} mensagens novas para aprender)` : ''}. ` : '🎙 A IA ainda não usa o seu estilo. ', el('button', { class: 'btn link sm', text: on ? 'Ver e ajustar' : 'Ensinar meu estilo', onclick: () => this.open(after) }));
+  },
+  open(after) {
+    const body = el('div', { class: 'sv' }); let closed = false;
+    UI.modal({ title: '🎙 Meu estilo', body, wide: true, onClose: () => { closed = true; after && after(); } });
+    const pick = () => {
+      body.innerHTML = ''; const P = this.pages().slice(0, 60), sel = new Set(P.filter(x => !this.byAI(x.s)).slice(0, this.MAX).map(x => x.s.id));
+      if (!AI.has()) body.append(el('p', { class: 'po-warn' }, 'Para aprender é preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => AI.settings(pick) })));
+      body.append(el('p', { text: 'Escolha as mensagens que mais soam como você.' }), el('p', { class: 'muted small', text: `De ${this.MIN} a ${this.MAX}. Desmarque as que nasceram de IA (esboços do Gemini ou do Claude): com elas, a IA aprenderia o estilo dela, não o seu. Os textos marcados vão para a IA que você configurou.` }));
+      const go = el('button', { class: 'btn primary', onclick: async () => {
+        const L = [...sel].map(id => App.sermons.get(id)).filter(Boolean);
+        body.innerHTML = ''; body.append(el('div', { class: 'spa-load' }, el('span', { class: 'spa-spin' }), el('span', { text: `Lendo ${L.length} mensagens…` })));
+        try { this.save(await this.learn(L)); if (closed) UI.toast('🎙 Seu estilo está pronto'); else show(); }
+        catch (e) { if (closed) return UI.toast('Não consegui aprender: ' + e.message); pick(); body.prepend(el('p', { class: 'po-warn', text: '⚠ Não consegui aprender: ' + e.message })); }
+      } });
+      const upd = () => { go.textContent = `Aprender com ${sel.size} mensagens`; go.disabled = !AI.has() || sel.size < this.MIN || sel.size > this.MAX; };
+      const list = el('div', { class: 'po-list' }, ...P.map(({ s, n }) => el('label', { class: 'st-row' }, el('input', { type: 'checkbox', 'data-nofocus': true, checked: sel.has(s.id), onchange: e => { e.target.checked ? sel.add(s.id) : sel.delete(s.id); upd(); } }), el('span', {}, s.title || 'Sem título', el('span', { class: 'muted small', text: ` · ${n} palavras${this.byAI(s) ? ' · ✦ feita com IA' : ''}` })))));
+      if (P.length < this.MIN) list.append(el('p', { class: 'muted small', text: `Preciso de pelo menos ${this.MIN} páginas suas com 150 palavras ou mais.` }));
+      upd(); body.append(list, el('div', { class: 'row-btns' }, go, this.get().text ? el('button', { class: 'btn', text: 'Cancelar', onclick: show }) : null));
+    };
+    const show = () => {
+      const v = this.get(); body.innerHTML = '';
+      const put = o => this.save({ ...this.get(), ...o }), n = this.fresh(), fx = this.fixes().length;
+      if (v.warn) body.append(el('p', { class: 'po-warn', text: '⚠ ' + v.warn }));
+      const ta = el('textarea', { class: 'inp st-text', rows: 12, 'data-nofocus': true, 'aria-label': 'Descrição do meu estilo', oninput: () => put({ text: ta.value }) }); ta.value = v.text;
+      body.append(el('label', { class: 'on-check' }, el('input', { type: 'checkbox', 'data-nofocus': true, checked: v.use !== false, onchange: e => put({ use: e.target.checked }) }), ' Usar quando a IA escrever por mim'),
+        el('p', { class: 'muted small', text: `Aprendido com ${v.n} mensagens em ${new Date(v.learned).toLocaleDateString(DL())}${n ? ` · ${n} novas desde então` : ''}${fx ? ` · aprendendo também com ${fx} correções suas` : ''}.` }),
+        el('p', { class: 'small', text: 'É assim que a IA enxerga você. Corrija o que não bate e acrescente o que faltou, como “nunca uso a palavra jornada”.' }), ta);
+      if (v.ex?.length) body.append(el('p', { class: 'small' }, el('b', { text: 'Trechos seus usados como exemplo' })), ...v.ex.map(t => { const r = el('div', { class: 'sv-b' }, el('div', { class: 'sv-in sv-txt small', text: '“' + t + '”' }), el('button', { class: 'icon-btn', title: 'Não usar este trecho', 'aria-label': 'Não usar este trecho', text: '✕', onclick: () => { put({ ex: (this.get().ex || []).filter(x => x !== t) }); r.remove(); } })); return r; }));
+      body.append(el('div', { class: 'row-btns', style: { marginTop: '10px' } }, el('button', { class: 'btn', text: '↻ Aprender de novo', onclick: async () => { if (await UI.confirm('Aprender de novo', 'O perfil atual, com os seus ajustes, será substituído quando a leitura terminar.', 'Continuar')) pick(); } }),
+        el('button', { class: 'btn danger-text', text: 'Apagar', onclick: async () => { if (await UI.confirm('Apagar meu estilo', 'A IA volta a escrever sem o seu estilo, em todos os seus aparelhos.')) { this.save({}); pick(); } } })));
+    };
+    this.get().text ? show() : pick();
+  },
 };
 
 /* ===== Marcações nos blocos (como as "marcas" do OneNote) =====
@@ -13701,7 +13945,7 @@ Responda SOMENTE com JSON válido: {"title":"","passage":"","blocks":[{"type":"i
         idea.value.trim() ? 'IDEIA DO PASTOR: ' + idea.value.trim() : series.length ? 'Escreva a PRÓXIMA mensagem desta série.' : '',
         base.value.trim() ? '\nTEXTO-BASE: ' + base.value.trim() : '', '\nDevolva o JSON.'].join('');
       try {
-        const out = await AI.ask(prov, this.sys(kind, series.length > 0), user, { maxTokens: 6000 });
+        const out = await AI.ask(prov, this.sys(kind, series.length > 0) + Style.prompt(), user, { maxTokens: 6000 });
         res = AI.parseJSON(out); res.blocks = (res.blocks || []).filter(b => b && (b.text || b.ref)).map(b => ({ ...b, type: PhotoOutline.TYPES[b.type] ? b.type : 'text' }));
         if (!res.blocks.length) throw new Error('a IA não devolveu um esboço — tente de novo');
         if (base.value.trim() && !res.passage) res.passage = base.value.trim();
@@ -13723,17 +13967,18 @@ Responda SOMENTE com JSON válido: {"title":"","passage":"","blocks":[{"type":"i
         el('button', { class: 'btn primary', text: '＋ Criar a página', onclick: async () => {
           const bl = await PhotoOutline.toBlocks(res, keep, []); m.close();
           try { localStorage.setItem('ss-last-kind', kind); } catch (e) { }
-          App.newSermon({ title: res.title || 'Nova mensagem', passage: res.passage || '', blocks: bl, kind, date: date.value || undefined, duration: KIND_TIME[kind]?.[1], durSet: false });
+          App.newSermon({ title: res.title || 'Nova mensagem', passage: res.passage || '', blocks: bl, kind, aiDraft: true, date: date.value || undefined, duration: KIND_TIME[kind]?.[1], durSet: false });
           UI.toast('✦ Página criada a partir do esboço. Agora é com você!');
         } })));
       prev.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
+    const styleBox = el('div'), drawStyle = () => styleBox.replaceChildren(...(provs.length ? [Style.line(drawStyle)] : [])); drawStyle();
     const body = el('div', { class: 'po ais' },
       provs.length ? null : el('p', { class: 'po-warn' }, 'Para gerar é preciso uma chave do Claude ou do Gemini. ', el('button', { class: 'btn link', text: '⚙ Configurar IA', onclick: () => AI.settings(() => { m.close(); this.open(o); }) })),
       el('label', { class: 'lbl', text: 'O que você quer ministrar?' }), idea,
       el('div', { class: 'ais-grid' }, el('div', {}, el('label', { class: 'lbl', text: 'Texto-base' }), base), el('div', {}, el('label', { class: 'lbl', text: 'Data (aparece no calendário)' }), date)),
       el('label', { class: 'lbl', text: 'Tipo' }), kinds, serBox,
-      el('div', { class: 'po-go' }, chips, go), status, prev);
+      styleBox, el('div', { class: 'po-go' }, chips, go), status, prev);
     const m = UI.modal({ title: '✦ Começar uma página com IA', body, wide: true });
     setTimeout(() => idea.focus(), 50);
   },
@@ -14571,7 +14816,7 @@ const Translate = {
     const L = LANGS[lang], prov = this.provider();
     const log = el('p', { class: 'muted', text: 'Preparando…' }); body.innerHTML = ''; body.append(el('div', { class: 'spinner' }), log);
     const s = structuredClone(src); s.id = uid(); s.created = s.updated = Date.now(); s.blocks.forEach(b => b.id = uid());
-    s.lang = lang; s.translatedFrom = src.id; delete s.reviews; delete s.preached; delete s.deck;
+    s.lang = lang; s.translatedFrom = src.id; delete s.reviews; delete s.preached; delete s.deck; delete s.shares; delete s.shareVers;
     // o que mandar para a IA
     const items = [], put = (k, t) => { if (t && String(t).replace(/<[^>]+>/g, '').trim()) items.push({ k, t: String(t) }); };
     put('title', s.title);
