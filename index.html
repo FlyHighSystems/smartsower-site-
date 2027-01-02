@@ -429,7 +429,8 @@ body.dragging #sec-list .sec{transition:background .15s}
 .pg-main{flex:1;min-width:0}
 .page.lv1{padding-left:26px}.page.lv2{padding-left:46px}
 .page.lv1 .page-title,.page.lv2 .page-title{font-weight:500}
-.page.lv1 .page-sub,.page.lv2 .page-sub{display:none}
+.page.lv1 .page-sub,.page.lv2 .page-sub{display:none}.page.srt .page-sub{display:block}
+.page-tools #page-sort.on{color:var(--accent)}[data-theme=dark] .page-tools #page-sort.on{color:#e6cdfa}
 .pg-tog{border:0;background:transparent;color:var(--muted);width:18px;min-width:18px;padding:0;font-size:12px;line-height:20px}
 .pg-tog.sp{display:inline-block}
 .pg-menu{opacity:0;align-self:center}.page:hover .pg-menu,.page.active .pg-menu{opacity:1}
@@ -1552,7 +1553,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
     </div>
     <input id="page-search" class="inp search" placeholder="Pesquisar em tudo…">
     <div id="kind-bar" class="kind-bar" hidden></div>
-    <div class="page-tools"><button class="btn sm" id="page-select" title="Selecionar várias páginas para mover, copiar ou excluir">☑ Selecionar</button></div>
+    <div class="page-tools"><button class="btn sm" id="page-sort" title="Ordenar as páginas">⇅ Ordenar</button><button class="btn sm" id="page-select" title="Selecionar várias páginas para mover, copiar ou excluir">☑ Selecionar</button></div>
     <div id="page-bulk" class="page-bulk" hidden></div>
     <button class="btn link onenote-link" id="page-import">⇪ Importar páginas do OneNote</button>
     <div id="page-list"></div>
@@ -1614,7 +1615,7 @@ body.dash-on #editor{background:var(--bg)}body.dash-on #editor-inner{max-width:1
 <div id="print-area"></div>
 <div id="toasts"></div>
 <script src="config.js"></script>
-<script>window.SS_BUILD = {"version": "3.12.129", "code": "46978d", "at": "02/01 10:03", "notes": [{"v": "3.12.129", "d": "02/01/2027", "items": ["Conector do Claude: buscar páginas. O Claude agora procura em todos os seus cadernos por palavras, tipo e período, sem precisar saber em que seção a página está. Só lê, não altera nada."]}, {"v": "3.12.128", "d": "02/01/2027", "items": ["Conector do Claude: trocar o tipo de uma página. Dá para pedir “marque estas páginas como Princípio”. O tempo planejado acompanha o tipo novo, a não ser que você já tenha definido outro. O conteúdo não muda."]}, {"v": "3.12.127", "d": "02/01/2027", "items": ["Novo tipo de página: 🔑 Princípio, nos cadernos de ministração, logo depois da Devocional. É para a palavra curta com uma ideia só: já vem com 2 minutos planejados (dá para mudar em cada página).", "O Princípio aparece também nos filtros, no Calendário, nas séries, no Começar com IA e na Revisão com IA, que passa a avaliar a página como palavra curta, e não como sermão.", "Conector do Claude: atualizar uma página. O Claude agora corrige título, data, texto-base e posição na seção de uma página que já existe, sem mexer no conteúdo."]}, {"v": "3.12.126", "d": "01/01/2027", "items": ["✦ Versão para compartilhar, em ↗ Enviar. A IA passa a mensagem do tom de pregação para o de leitura, em três formatos: Texto para ler, Devocional e Mensagem curta. A página original não muda, e os versículos são copiados dela, sem reescrita.", "Você revisa e ajusta o texto antes de copiar para o WhatsApp, para o Word ou criar um link. O app avisa o que conferir antes de tornar público, e o link só muda quando você toca em Atualizar.", "🎙 Meu estilo. A IA lê mensagens que você escolher e descreve como você escreve. Você corrige o que não bater, e ela passa a usar isso na Versão para compartilhar e no Começar com IA. As correções que você faz nas versões geradas também ensinam. Fica na sua conta, só para você.", "Os intertítulos agora saem em destaque no WhatsApp e no link de leitura.", "Duplicar, copiar ou traduzir uma página não leva mais os links da original junto."]}, {"v": "3.12.125", "d": "31/12/2026", "items": ["O ＋ flutuante aparece sempre que o cursor está no texto. Antes ele sumia nas páginas curtas e perto do fim, quando a barra “Adicionar” estava na tela, e aí não dava para dividir o texto no cursor e colocar um versículo no meio."]}, {"v": "3.12.124", "d": "31/12/2026", "items": ["O 🔍 Estudo usa a versão do seu versículo. Antes ele mostrava sempre a versão padrão da Bíblia. Agora abre na versão escolhida no bloco ou no painel da Bíblia, e dá para trocar ali mesmo, no alto do Estudo.", "No celular, as janelas não passam mais da borda da tela."]}, {"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}, {"v": "3.12.118", "d": "30/12/2026", "items": ["Palavra exata na Bíblia. Entre aspas, a busca traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no painel da Bíblia e no bloco de versículo. Sem digitar aspas, toque em “Só … palavra inteira” no alto dos resultados.", "🗄 Arquivar seções vazias. Tira da lista as seções sem nenhuma página, sem apagar nada. Fica no pé da lista de seções e no ⋯ do caderno: você confere quais, desmarca as que ainda vai usar e arquiva. Vale em todos os seus aparelhos.", "Nada se perde de vista. Se uma página entrar numa seção arquivada, ela volta sozinha. “Ver arquivadas” mostra e traz de volta quando quiser."]}]};
+<script>window.SS_BUILD = {"version": "3.12.130", "code": "1737ac", "at": "02/01 10:16", "notes": [{"v": "3.12.130", "d": "02/01/2027", "items": ["⇅ Ordenar as páginas. Ao lado de Selecionar, na lista de páginas: por nome, data, duração ou tipo. Toque de novo na mesma opção para inverter.", "É só o jeito de ver a lista: a sua ordem não se perde e volta em “Minha ordem”. Cada seção lembra a escolha, neste aparelho. Funciona também no filtro por tipo, que junta o caderno inteiro.", "As mensagens de uma série continuam na sequência e com o mesmo número. Se quiser, dá para ordenar também as subpáginas.", "Por duração, vale o tempo planejado da página; em caso de empate, o tamanho do texto. Páginas sem duração ficam no fim."]}, {"v": "3.12.129", "d": "02/01/2027", "items": ["Conector do Claude: buscar páginas. O Claude agora procura em todos os seus cadernos por palavras, tipo e período, sem precisar saber em que seção a página está. Só lê, não altera nada."]}, {"v": "3.12.128", "d": "02/01/2027", "items": ["Conector do Claude: trocar o tipo de uma página. Dá para pedir “marque estas páginas como Princípio”. O tempo planejado acompanha o tipo novo, a não ser que você já tenha definido outro. O conteúdo não muda."]}, {"v": "3.12.127", "d": "02/01/2027", "items": ["Novo tipo de página: 🔑 Princípio, nos cadernos de ministração, logo depois da Devocional. É para a palavra curta com uma ideia só: já vem com 2 minutos planejados (dá para mudar em cada página).", "O Princípio aparece também nos filtros, no Calendário, nas séries, no Começar com IA e na Revisão com IA, que passa a avaliar a página como palavra curta, e não como sermão.", "Conector do Claude: atualizar uma página. O Claude agora corrige título, data, texto-base e posição na seção de uma página que já existe, sem mexer no conteúdo."]}, {"v": "3.12.126", "d": "01/01/2027", "items": ["✦ Versão para compartilhar, em ↗ Enviar. A IA passa a mensagem do tom de pregação para o de leitura, em três formatos: Texto para ler, Devocional e Mensagem curta. A página original não muda, e os versículos são copiados dela, sem reescrita.", "Você revisa e ajusta o texto antes de copiar para o WhatsApp, para o Word ou criar um link. O app avisa o que conferir antes de tornar público, e o link só muda quando você toca em Atualizar.", "🎙 Meu estilo. A IA lê mensagens que você escolher e descreve como você escreve. Você corrige o que não bater, e ela passa a usar isso na Versão para compartilhar e no Começar com IA. As correções que você faz nas versões geradas também ensinam. Fica na sua conta, só para você.", "Os intertítulos agora saem em destaque no WhatsApp e no link de leitura.", "Duplicar, copiar ou traduzir uma página não leva mais os links da original junto."]}, {"v": "3.12.125", "d": "31/12/2026", "items": ["O ＋ flutuante aparece sempre que o cursor está no texto. Antes ele sumia nas páginas curtas e perto do fim, quando a barra “Adicionar” estava na tela, e aí não dava para dividir o texto no cursor e colocar um versículo no meio."]}, {"v": "3.12.124", "d": "31/12/2026", "items": ["O 🔍 Estudo usa a versão do seu versículo. Antes ele mostrava sempre a versão padrão da Bíblia. Agora abre na versão escolhida no bloco ou no painel da Bíblia, e dá para trocar ali mesmo, no alto do Estudo.", "No celular, as janelas não passam mais da borda da tela."]}, {"v": "3.12.123", "d": "31/12/2026", "items": ["A janela do capítulo fica parada no centro. Ao rolar até o fim, ela não salta mais para o lado. Vale também para a janela de versões."]}, {"v": "3.12.122", "d": "31/12/2026", "items": ["O capítulo agora abre numa janela por cima da mensagem. Cantos arredondados, borda fina e entrada suave, com a ministração escurecida atrás, para ficar claro que ela continua ali. Tocar fora da janela ou no ✕ volta à mensagem.", "Em telas largas, o capítulo e as versões ficam numa linha só, com mais espaço para o texto. A janela se ajusta ao girar ou abrir o aparelho."]}, {"v": "3.12.121", "d": "30/12/2026", "items": ["📖 Capítulo na hora de pregar. Ao lado da referência do versículo e do texto-base, no modo Pregar. Abre o capítulo inteiro com a letra da mensagem e o seu versículo destacado; o cronômetro continua à vista. O ✕ volta ao ponto exato em que você estava.", "Tocando numa referência no meio do texto, o painel também oferece o capítulo. O passador de slides rola o capítulo enquanto ele está aberto, sem avançar a mensagem."]}, {"v": "3.12.120", "d": "30/12/2026", "items": ["📖 Capítulo no bloco de versículo. Abre o capítulo inteiro na Bíblia ao lado, na mesma versão, com o seu versículo marcado. Toque em mais versículos e escolha: “Atualizar versículo” junta tudo no mesmo bloco, e “Inserir como novo” cria outro.", "O 📖 ao lado do Texto-base também abre o capítulo."]}, {"v": "3.12.119", "d": "30/12/2026", "items": ["Palavra exata também nas suas páginas. Entre aspas, a pesquisa traz só a palavra ou frase inteira: \"som\" não mostra mais somente nem somos. Vale no Painel, na aba Pesquisar, na lista de páginas, no acervo ao lado e no acervo do livro.", "As aspas curvas do celular também funcionam."]}]};
 'use strict';
 /* ===== Utilidades básicas ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -2680,6 +2681,7 @@ const App = {
   blockEnd(l, i) { let j = i; const lv = l[i].level || 0; while (j + 1 < l.length && (l[j + 1].level || 0) > lv) j++; return j; },
   saveOrder(l) { l.forEach((s, i) => { if (s.order !== i) { s.order = i; this.touch(s, true); } }); this.normalizeLevels(l); this.flush(); this.renderPages(); },
   movePage(id, dir) {
+    if (PageSort.locked()) return;
     const l = this.pageList(this.meta.currentSec); const i = l.findIndex(s => s.id === id); if (i < 0) return;
     const j = this.blockEnd(l, i), blk = l.slice(i, j + 1), lv = l[i].level || 0;
     if (dir < 0) {
@@ -2694,6 +2696,7 @@ const App = {
     this.saveOrder(l);
   },
   indentPage(id, d) {
+    if (PageSort.locked()) return;
     const l = this.pageList(this.meta.currentSec); const i = l.findIndex(s => s.id === id); if (i < 0) return;
     if (d > 0 && i === 0) { UI.toast('A primeira página não pode ser subpágina'); return; }
     const j = this.blockEnd(l, i); const cur = l[i].level || 0;
@@ -2704,6 +2707,7 @@ const App = {
   },
   toggleCollapse(id) { const s = this.sermons.get(id); s.collapsed = !s.collapsed; this.touch(s, true); this.renderPages(); },
   dropPage(dragId, targetId, after) {
+    if (dragId !== targetId && PageSort.locked()) return;
     const drag = this.sermons.get(dragId), target = this.sermons.get(targetId); if (!drag || !target || dragId === targetId) return;
     if (drag.sec !== target.sec) { drag.sec = target.sec; drag.level = 0; }
     const l = this.pageList(target.sec); const i = l.findIndex(s => s.id === dragId);
@@ -2764,6 +2768,7 @@ const App = {
     $('#page-add').onclick = e => PageKinds.addMenu(e.currentTarget);
     $('#page-import').onclick = () => Porter.importDialog();
     Search.init();
+    $('#page-sort').onclick = e => PageSort.menu(e.currentTarget);
     $('#page-select').onclick = () => { this.selMode = !this.selMode; this.sel = new Set(); this.renderPages(); };
     $('#toggle-nav').onclick = () => Dash.active ? Dash.nav() : document.body.classList.toggle('nav-collapsed');
     for (const [n, f] of [['EditorView', () => EditorView.init()], ['Checklist', () => Checklist.init()], ['Marks', () => Marks.init()], ['MarkSummary', () => MarkSummary.init()], ['Spell', () => Spell.init()], ['Footnotes', () => Footnotes.init()], ['NbPanel', () => NbPanel.init()], ['PaneResize', () => PaneResize.init()], ['FloatBar', () => FloatBar.init()], ['AddFloat', () => AddFloat.init()], ['CaretKeep', () => CaretKeep.init()], ['Focus', () => Focus.init()], ['Split', () => Split.init()], ['Recent', () => Recent.init()], ['Bookmark', () => Bookmark.init()], ['Reminders', () => Reminders.init()], ['Dictate', () => Dictate.init()], ['ViewTab', () => ViewTab.init()], ['TopFit', () => TopFit.init()], ['NavEdge', () => NavEdge.init()], ['Team', () => Team.init()], ['Emoji', () => Emoji.init()], ['Shared', () => Shared.init()], ['C2aBar', () => C2aBar.init()]]) this.safe(n, f);
@@ -2884,7 +2889,7 @@ const App = {
   renderPages() {
     Dash.refresh();
     const q = ($('#page-search').value || '').trim();
-    Search.renderScope(q);
+    Search.renderScope(q); PageSort.paint();
     if (q && !this.selMode) return Search.renderResults(q);
     PageKinds.renderBar(); const kf = PageKinds.filter();
     let items = kf ? PageKinds.filtered(kf) : this.sectionSermons(this.meta.currentSec);
@@ -2896,13 +2901,15 @@ const App = {
     if (!items.length) list.append(el('p', { class: 'muted pad', text: q ? 'Nada encontrado.' : kf ? 'Nenhuma página deste tipo neste caderno.' : 'Nenhuma ministração nesta seção.' }));
     if (!flat) { this.normalizeLevels(items); }
     const sNum = {}; if (!flat) items.forEach(x => { if (Series.is(x)) Series.kids(x, items).forEach((k, i) => sNum[k.id] = i + 1); });
+    const base = items, srt = PageSort.get(); let lastKind; items = PageSort.apply(items, srt, flat); // a numeração das séries vem da ordem de verdade (base)
     const hidden = new Set(); { const stack = []; items.forEach((s, i) => { const lv = flat ? 0 : (s.level || 0); while (stack.length && stack.at(-1).lv >= lv) stack.pop(); if (stack.some(x => x.collapsed)) hidden.add(s.id); stack.push({ lv, collapsed: !!s.collapsed }); }); }
     for (const [idx, s] of items.entries()) {
       if (!flat && hidden.has(s.id)) continue;
-      if (kf && s.sec !== lastSec) { lastSec = s.sec; list.append(el('div', { class: 'pk-sec', text: App.meta.sections.find(x => x.id === s.sec)?.name || '' })); }
+      if (srt?.by === 'kind' && !(s.level > 0) && PageKinds.eff(s) !== lastKind) { lastKind = PageKinds.eff(s); const K = PageKinds.get(lastKind); list.append(el('div', { class: 'pk-sec', text: K ? K[2] + ' ' + K[1] : '▫ Sem tipo' })); }
+      if (kf && !srt && s.sec !== lastSec) { lastSec = s.sec; list.append(el('div', { class: 'pk-sec', text: App.meta.sections.find(x => x.id === s.sec)?.name || '' })); }
       const lv = flat ? 0 : (s.level || 0);
       const hasKids = !flat && items[idx + 1] && (items[idx + 1].level || 0) > lv;
-      const preview = s.passage || htmlToText(s.blocks.find(b => b.type === 'text')?.html || '').slice(0, 60);
+      const preview = srt?.by === 'dur' && PageSort.durText(s) ? PageSort.durText(s) : kf && srt ? App.meta.sections.find(x => x.id === s.sec)?.name : s.passage || htmlToText(s.blocks.find(b => b.type === 'text')?.html || '').slice(0, 60);
       if (this.selMode) {
         const on = this.sel.has(s.id);
         const vis = items.map(x => x.id), myIdx = vis.indexOf(s.id);
@@ -2913,13 +2920,13 @@ const App = {
           el('span', {}, el('div', { class: 'page-title' }, s.title || 'Sem título', Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''), el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : ''))));
         continue;
       }
-      const row = el('div', { class: `page lv${lv}` + (this.cur?.id === s.id ? ' active' : ''), 'data-id': s.id, draggable: 'true', onclick: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return this.startSelect(e.shiftKey && this.cur ? (() => { const v = items.map(x => x.id), i1 = v.indexOf(this.cur.id), i2 = v.indexOf(s.id); return i1 < 0 ? [s.id] : v.slice(Math.min(i1, i2), Math.max(i1, i2) + 1); })() : [this.cur?.id, s.id]); this.open(s.id); },
+      const row = el('div', { class: `page lv${lv}` + (srt?.deep && lv ? ' srt' : '') + (this.cur?.id === s.id ? ' active' : ''), 'data-id': s.id, draggable: 'true', onclick: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return this.startSelect(e.shiftKey && this.cur ? (() => { const v = items.map(x => x.id), i1 = v.indexOf(this.cur.id), i2 = v.indexOf(s.id); return i1 < 0 ? [s.id] : v.slice(Math.min(i1, i2), Math.max(i1, i2) + 1); })() : [this.cur?.id, s.id]); this.open(s.id); },
         ondragstart: e => { e.dataTransfer.setData('text/x-sermon', s.id); e.dataTransfer.effectAllowed = 'copyMove'; document.body.classList.add('dragging'); this._drag = s.id; },
         ondragend: () => { document.body.classList.remove('dragging'); this._drag = null; } },
         hasKids ? el('button', { class: 'pg-tog', title: s.collapsed ? 'Mostrar subpáginas' : 'Recolher subpáginas', text: s.collapsed ? '▸' : '▾', onclick: e => { e.stopPropagation(); this.toggleCollapse(s.id); } }) : el('span', { class: 'pg-tog sp' }),
         el('div', { class: 'pg-main' },
           el('div', { class: 'page-title' }, (Series.is(s) ? '📚 ' : '') + (!flat && sNum[s.id] ? sNum[s.id] + ' · ' : '') + (s.title || 'Sem título') + (s.collapsed && hasKids ? ' …' : ''), Bookmark.has(s) ? el('span', { class: 'bm-ic', title: 'Tem marcador “Continuar daqui”', text: ' 🔖' }) : ''),
-          Book.is(s) ? Book.pageSub(s) : Series.is(s) && !flat ? el('div', { class: 'page-sub sr-sub' }, Series.sub(s, items)) : el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), [s.date ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', preview].filter(Boolean).join(' · '))),
+          Book.is(s) ? Book.pageSub(s) : Series.is(s) && !flat ? el('div', { class: 'page-sub sr-sub' }, Series.sub(s, base)) : el('div', { class: 'page-sub' }, PageKinds.badge(s), Translate.langBadge(s), [s.date && !(srt?.by === 'dur' && PageSort.durText(s)) ? new Date(s.date + 'T12:00').toLocaleDateString(DL()) : '', preview].filter(Boolean).join(' · '))),
         flat ? null : el('button', { class: 'pg-menu icon-btn sm', title: 'Ordem, subpágina, mover…', text: '⋯', onclick: e => { e.stopPropagation(); this.pageMenu(s); } }));
       if (!flat) {
         row.addEventListener('dragover', e => { if (!this._drag || this._drag === s.id) return; e.preventDefault(); const r = row.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2; row.classList.toggle('drop-after', after); row.classList.toggle('drop-before', !after); });
@@ -11036,6 +11043,71 @@ const SecArch = {
       const L = m.sections.filter(s => pick.has(s.id)); this.show = false; this.set(L, true);
       UI.toast(`${L.length} ${L.length > 1 ? 'seções arquivadas' : 'seção arquivada'}`, { label: 'Desfazer', fn: () => this.set(m.sections.filter(s => pick.has(s.id)), false) });
     } }] }); go();
+  },
+};
+
+/* ===== ⇅ Ordenar a lista de páginas: nome, data, duração ou tipo =====
+   É só um jeito de VER a lista: não grava nada nas páginas, então "Minha ordem" volta intacta e quem
+   divide o caderno não percebe. A escolha é lembrada por seção (e por filtro de tipo), neste aparelho.
+   As subpáginas andam junto com a página delas; dentro do grupo só mudam se a pessoa pedir ("deep"). */
+const PageSort = {
+  MODES: {
+    name: ['🔤', 'Nome', 'A → Z', 'Z → A'],
+    date: ['📅', 'Data', 'mais recentes primeiro', 'mais antigas primeiro'],
+    dur: ['⏱', 'Duração', 'mais curtas primeiro', 'mais longas primeiro'],
+    kind: ['🏷', 'Tipo', 'agrupa por tipo', 'agrupa por tipo'],
+  },
+  key() { const kf = PageKinds.filter(); return 'ss-sort-' + (kf ? App.meta.currentNb + ':' + kf : App.meta.currentSec || ''); },
+  inBook() { return Book.isNb(Book.nbOf(App.meta.currentSec)); }, // no livro, a ordem dos capítulos é o próprio livro
+  get() {
+    if (this.inBook()) return null;
+    try { const v = JSON.parse(localStorage.getItem(this.key()) || 'null'); return v && this.MODES[v.by] && !(v.by === 'kind' && PageKinds.filter()) ? v : null; } catch (e) { return null; }
+  },
+  set(v) { try { v ? localStorage.setItem(this.key(), JSON.stringify(v)) : localStorage.removeItem(this.key()); } catch (e) { } App.renderPages(); $('#page-list').scrollTop = 0; },
+  est(s) { return PageKinds.timeMode(s) === 'leitura' ? PageKinds.readMin(s) : Estimate.sermon(s).minutes; },
+  durText(s) { const p = PageKinds.planned(s); return p ? `⏱ ${Estimate.fmt(p)} · texto ≈ ${Estimate.fmt(this.est(s))}` : ''; },
+  kindPos(s) { const i = PAGE_KINDS.findIndex(k => k[0] === PageKinds.eff(s)); return i < 0 ? 99 : i; },
+  apply(items, v, flat) {
+    if (!v) return items;
+    const est = new Map(), e = s => { if (!est.has(s)) est.set(s, this.est(s)); return est.get(s); }, d = v.rev ? -1 : 1;
+    const name = (a, b) => (a.title || '').localeCompare(b.title || '', 'pt-BR', { numeric: true, sensitivity: 'base', ignorePunctuation: true });
+    const recent = (a, b) => (b.date || '').localeCompare(a.date || '');
+    const last = f => (a, b) => !f(a) - !f(b); // sem título, sem data ou sem duração: sempre no fim, nos dois sentidos
+    const cmp = {
+      name: (a, b) => last(x => x.title)(a, b) || d * name(a, b) || recent(a, b),
+      date: (a, b) => last(x => x.date)(a, b) || d * recent(a, b) || name(a, b),
+      dur: (a, b) => last(x => PageKinds.planned(x))(a, b) || d * (PageKinds.planned(a) - PageKinds.planned(b) || e(a) - e(b)) || name(a, b),
+      kind: (a, b) => this.kindPos(a) - this.kindPos(b) || recent(a, b) || name(a, b),
+    }[v.by];
+    if (flat) return [...items].sort(cmp);
+    const roots = [], stack = [];
+    for (const s of items) { const n = { s, lv: s.level || 0, kids: [] }; while (stack.length && stack.at(-1).lv >= n.lv) stack.pop(); (stack.at(-1)?.kids || roots).push(n); stack.push(n); }
+    const out = [], walk = (l, sort) => { if (sort) l.sort((a, b) => cmp(a.s, b.s)); for (const n of l) { out.push(n.s); walk(n.kids, v.deep); } };
+    walk(roots, true); return out;
+  },
+  /* subir, descer e arrastar mexem na ordem manual, que não está à vista enquanto a lista está ordenada */
+  locked() {
+    const v = this.get(); if (!v) return false;
+    UI.toast(`A lista está ordenada por ${this.MODES[v.by][1].toLowerCase()}. Para mudar a posição, volte para a sua ordem.`, { label: 'Voltar', fn: () => this.set(null) }); return true;
+  },
+  paint() {
+    const b = $('#page-sort'); if (!b) return; const v = this.get();
+    b.hidden = this.inBook(); b.classList.toggle('on', !!v);
+    b.textContent = v ? `⇅ ${this.MODES[v.by][1]}${v.by === 'kind' ? '' : v.rev ? ' ↓' : ' ↑'}` : '⇅ Ordenar';
+    b.title = v ? `Ordenado por ${this.MODES[v.by][1].toLowerCase()}: ${this.MODES[v.by][v.rev ? 3 : 2]}` : 'Ordenar as páginas por nome, data, duração ou tipo';
+  },
+  menu(anchor) {
+    $('.mk-menu')?.remove();
+    const v = this.get(), kf = PageKinds.filter(), pages = kf ? PageKinds.filtered(kf) : App.pageList(App.meta.currentSec);
+    const item = (on, ic, label, hint, fn) => el('button', { class: 'mk-item' + (on ? ' on' : ''), onclick: () => { box.remove(); fn(); } }, el('span', { class: 'pk-ic', text: ic }), el('span', { class: 'mk-l', text: label }), el('kbd', { text: hint }));
+    const show = { dur: pages.some(s => PageKinds.planned(s)), kind: !kf };
+    const box = el('div', { class: 'mk-menu pk-menu' }, el('div', { class: 'muted small', style: { padding: '4px 10px' }, text: v && v.by !== 'kind' ? 'Ordenar por — toque de novo para inverter' : 'Ordenar por' }),
+      item(!v, '↕', kf ? 'Por seção' : pages.some(s => s.order != null) ? 'Minha ordem' : 'Ordem padrão', kf || pages.some(s => s.order != null) ? 'como estava' : 'pela data', () => this.set(null)),
+      ...Object.entries(this.MODES).filter(([k]) => show[k] !== false).map(([k, [ic, label, a, z]]) => { const on = v?.by === k; return item(on, ic, label, on && v.rev ? z : a, () => this.set({ by: k, rev: on && k !== 'kind' ? !v.rev : false, deep: v?.deep })); }),
+      v && !kf && pages.some(s => s.level) ? item(false, v.deep ? '☑' : '☐', 'Ordenar também as subpáginas', 'e mensagens das séries', () => this.set({ ...v, deep: !v.deep })) : null);
+    document.body.append(box); const r = anchor.getBoundingClientRect();
+    box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left)) + 'px'; box.style.top = Math.min(r.bottom + 4, innerHeight - box.offsetHeight - 8) + 'px';
+    setTimeout(() => { const off = e => { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
   },
 };
 
